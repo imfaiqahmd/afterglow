@@ -1313,6 +1313,33 @@ body .dock #pbar.min .pbn{width:34px;margin-left:0;opacity:1;transform:none;poin
 
 
 
+
+<style id="v50">
+.qrbox{min-height:calc(min(264px,70vw) + 10px);align-items:center;position:relative}
+.qrbox .qrc{transition:opacity .35s var(--ease),filter .35s var(--ease),transform .45s var(--ease)}
+.qrbox.busy .qrc{opacity:.18;filter:blur(5px);transform:scale(.96)}
+.qrbox .qrc.in{animation:qrIn .6s var(--ease) both}
+@keyframes qrIn{from{opacity:0;filter:blur(6px);transform:scale(.94)}to{opacity:1;filter:none;transform:none}}
+#ps-sub{min-height:2.9em;transition:opacity .17s,transform .17s}
+#ps-sub.sw{opacity:0;transform:translateY(3px)}
+.hint{min-height:1.2em}
+.qrg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 4px 6px}
+.qr{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:14px;background:var(--f1);border:1px solid transparent;font-size:13px;font-weight:600;text-align:left;transition:background .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
+.qr:hover{background:var(--f2);border-color:var(--line);transform:translateY(-1px)}
+.qr .qi{display:flex;width:26px;height:26px;border-radius:9px;align-items:center;justify-content:center;background:var(--f2)}
+#snav{position:fixed;z-index:1201;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .45s var(--ease)}
+#snav.on{opacity:1}
+#snav button{position:absolute;pointer-events:auto;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a1200;background:var(--grad);border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 18px rgba(255,200,90,.35);transition:transform .45s var(--ease),opacity .4s,box-shadow .4s}
+#snav button:hover{transform:scale(1.1)}
+#snav button:active{transform:scale(.94)}
+#snav #sn-p{width:30px;height:30px;margin:-15px 0 0 -15px;background:rgba(30,26,40,.85);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px);opacity:0;pointer-events:none}
+#snav #sn-p.on{opacity:1;pointer-events:auto}
+#snav #sn-n.pop svg{animation:nudge .6s var(--ease)}
+@keyframes nudge{40%{transform:translateX(3px)}}
+[data-theme=light] #snav #sn-p{background:rgba(255,255,255,.9)}
+@media(max-width:719px){.sheet{width:min(340px,calc(100vw - 48px))}}
+.stb.work{opacity:.5;pointer-events:none}
+</style>
 </head>
 <body>
 <div id="map" aria-label="Map"></div><div id="vig"></div>
@@ -1478,8 +1505,8 @@ const REL={Mother:['❤️','Mother','Mutter'],Father:['💙','Father','Vater'],
 const LEGACY={'Best Friend':'Friend','Loved One':'Friend',Other:'Friend'};
 const COUNTRIES=[['US','USA','USA',37.09,-95.71,4],['DE','Germany','Deutschland',51.17,10.45,6],['PK','Pakistan','Pakistan',30.38,69.35,6],['GB','United Kingdom','Vereinigtes Königreich',54.5,-3,6],['FR','France','Frankreich',46.23,2.21,6],['JP','Japan','Japan',36.2,138.25,6],['AU','Australia','Australien',-25.3,134.5,4]];
 const CITIES=[['New York',40.71,-74.01,2.5],['Los Angeles',34.05,-118.24,2.5],['Mexico City',19.43,-99.13,2.5,'Mexiko-Stadt'],['São Paulo',-23.55,-46.63,2.5],['Buenos Aires',-34.6,-58.38,2.5],['London',51.51,-0.13,2.5],['Paris',48.86,2.35,3],['Moscow',55.76,37.62,2.5,'Moskau'],['Cairo',30.04,31.24,2.5,'Kairo'],['Lagos',6.52,3.38,2.5],['Johannesburg',-26.2,28.05,3],['Dubai',25.2,55.27,2.5],['Delhi',28.61,77.21,2.5],['Mumbai',19.08,72.88,3],['Beijing',39.9,116.4,2.5,'Peking'],['Shanghai',31.23,121.47,3],['Tokyo',35.68,139.65,2.5,'Tokio'],['Sydney',-33.87,151.21,2.5],['Istanbul',41.01,28.98,3],['Jakarta',-6.21,106.85,3],['Berlin',52.52,13.4,3],['Karachi',24.86,67.01,3],['Lahore',31.52,74.36,3.5],['Chicago',41.88,-87.63,3.5],['Toronto',43.65,-79.38,3.5],['Bogotá',4.71,-74.07,3.5],['Lima',-12.05,-77.04,3.5],['Madrid',40.42,-3.7,3.5],['Rome',41.9,12.5,3.5,'Rom'],['Nairobi',-1.29,36.82,3.5],['Cape Town',-33.92,18.42,3.5,'Kapstadt'],['Riyadh',24.71,46.68,3.5],['Tehran',35.69,51.39,3.5,'Teheran'],['Dhaka',23.81,90.41,3.5],['Bangkok',13.76,100.5,3.5],['Singapore',1.35,103.82,3.5,'Singapur'],['Manila',14.6,120.98,3.5],['Hong Kong',22.32,114.17,3.5,'Hongkong'],['Seoul',37.57,126.98,3.5],['Melbourne',-37.81,144.96,3.5],['Perth',-31.95,115.86,3.5],['San Francisco',37.77,-122.42,4],['Washington',38.91,-77.04,4],['Miami',25.76,-80.19,4],['Houston',29.76,-95.37,4],['Vancouver',49.28,-123.12,4],['Montreal',45.5,-73.57,4,'Montréal'],['Havana',23.11,-82.37,4,'Havanna'],['Santiago',-33.45,-70.67,4],['Rio de Janeiro',-22.91,-43.17,4],['Caracas',10.48,-66.9,4],['Lisbon',38.72,-9.14,4,'Lissabon'],['Barcelona',41.39,2.17,4],['Milan',45.46,9.19,4,'Mailand'],['Brussels',50.85,4.35,4,'Brüssel'],['Copenhagen',55.68,12.57,4,'Kopenhagen'],['Warsaw',52.23,21.01,4,'Warschau'],['Athens',37.98,23.73,4,'Athen'],['Kyiv',50.45,30.52,4,'Kiew'],['Casablanca',33.57,-7.59,4],['Accra',5.6,-0.19,4],['Addis Ababa',9.03,38.74,4,'Addis Abeba'],['Kinshasa',-4.44,15.27,4],['Baghdad',33.31,44.37,4,'Bagdad'],['Kabul',34.56,69.21,4],['Kolkata',22.57,88.36,4,'Kalkutta'],['Bangalore',12.97,77.59,4,'Bengaluru'],['Colombo',6.93,79.86,4],['Hanoi',21.03,105.85,4],['Kuala Lumpur',3.14,101.69,4],['Taipei',25.03,121.57,4],['Munich',48.14,11.58,4,'München'],['Hamburg',53.55,9.99,4],['Vienna',48.21,16.37,4,'Wien'],['Amsterdam',52.37,4.9,4],['Stockholm',59.33,18.07,4],['Islamabad',33.68,73.05,4],['Osaka',34.69,135.5,4],['Brisbane',-27.47,153.03,4],['Adelaide',-34.93,138.6,4],['Auckland',-36.85,174.76,4],['Dublin',53.35,-6.26,4],['Prague',50.08,14.44,4,'Prag'],['Dortmund',51.51,7.47,4.5],['Cologne',50.94,6.96,4.5,'Köln'],['Frankfurt',50.11,8.68,4.5],['Zürich',47.37,8.54,4.5],['Lyon',45.76,4.84,4.5],['Hobart',-42.88,147.33,4.5],['Darwin',-12.46,130.84,4.5],['Gold Coast',-28.02,153.4,4.5]];
-const T={EN:{tr6t:'About Afterglow',tr6b:'Tap the heart to read what Afterglow is about and why it exists.',tr7t:'Lights counter',tr7b:'Tap the counter to browse every memory on the map. It is the easiest way to start exploring.',cmT:'Comments',cmPh:'Write something kind…',cmNm:'Your name',cmSend:'Send',cmNone:'No comments yet. Leave a few kind words.',cmDel:'Delete comment',intro:'Light the world with your memories',start:'Start',jump:'Jump to',countN:'{n} lights',countSub:'shining worldwide',countLbl:'Lights Shining Worldwide',sCity:'City',sCountry:'Country',sPlace:'Place',openSp:'Open in Spotify',playSp:'Play on Spotify',shLit:'Your candle is lit',rpT:'Report this memory',pmTip:'Create your own map',pmListT:'Your maps',pmNew:'Create a new map',pmK1:'Step 1 of 2',pmK2:'Step 2 of 2',pmT1:'Give your map a title',pmPh1:'For example: For Grandma Rosa',pmT2:'Which places matter?',pmH2:'Choose countries, cities or any place. This is optional.',pmSearch:'Search a country, city or place…',pmQuick:'Quick picks',pmNext:'Next',pmBack:'Back',pmCreate:'Create map',pmDelete:'Delete',pmDel:'Delete this map and its memories from this device?',pmDefault:'My map',pmEnter:'Your private map is ready. Tap Share Memory to add the first light.',pmAdded:'Added to your map.',pmLights:'lights',pmPlaces:'places',countPriv:'Memories In This Circle',pvTag:'View only',psCopy:'Save a copy',psSaved:'Saved to your maps.',psK:'Share your map',psSub:'Anyone with this link or QR code can view this map. Nobody else can see it.',psDl:'Download QR',psBig:'This map is too big for a QR code. Use the link instead.',psNoQR:'The QR code could not be created here. Use the link instead.',psPriv:'The link contains the whole map, so only share it with people you trust.',pvOpened:'You are viewing a private map.',resetView:'Reset view',tipTheme:'Dark / light mode',tipAbout:'About Afterglow',tipLang:'Language',howK:'Quick guide',howT:'How it works',how1t:'Explore',how1b:'Tap any glowing light to read a memory.',how2t:'Find a place',how2b:'Use the search icon to jump to a country or city.',how3t:'Add yours',how3b:'Press Share Memory, tap the map, and light a candle for someone you miss.',howSkip:'Skip',howGo:'Start exploring',quick:'Quick jump',hint:'Tap a glowing light to read a memory',rpAsk:'Report this memory as inappropriate?',rpDone:'Thank you for letting us know.',pubNote:'Your memory will be visible to everyone on the map.',shTitle:'Share this memory with your friends and family',shThis:'Share this candle',shHint:'The link contains the full memory, so anyone who has it can read it.',shCopy:'Copy link',shCopied:'Link copied',shWA:'WhatsApp',shMail:'Email',shMore:'More…',shText:'A candle for {n} on Afterglow',shBad:'This link could not be opened.',shGift:'A candle was shared with you',shPre:'Preview only: share links work once the site is uploaded to its own web address (for example on Netlify).',search:'Search a country, city or memory…',filter:'Filter by name, place or relation…',share:'Share Memory',count:'{n} lights shining worldwide',countS:'{n} lights',listTitle:'All memories',listK:'{n} lights',placeHint:'Tap anywhere on the map to place your light.',gps:'My location',cancel:'Cancel',pTitle:'Our Sacred Purpose',p1:'Afterglow is created to remember loved ones who are gone and light up the world in their honor.',p2:'Light a candle for a mother, father, sibling, partner, friend or companion — wherever they lived, rest, or made you happy. Add a song and a few words.',p3:'Every candle lit on this map carries a song, a reflection, and a persistent flame that never goes out.',fKick:'Light a candle on the map',fTitle:'Dedicate a Memory',lRel:'Relationship',lName:"Loved one's name or title",phName:'e.g. For Mom, To Lucas',change:'Change spot',lPlace:'Place (optional)',phPlace:'e.g. Paris, France',lWhen:'When (optional)',phWhen:'e.g. Summer 2018',lNote:'Your memory',phNote:'Write an unforgettable moment or a tribute…',lTheme:'Flame colour',lSp:'Spotify song (optional)',phSp:'Paste a Spotify link or the embed code',spHint:'In Spotify: Share → Copy link, or Share → Embed track → copy the code. A player with artwork appears below.',badSp:'That Spotify link could not be read.',submit:'Light the Candle',light:'Light it up',lit:'{n} lit',liveT:'A memory was shared in {p}',liveS:'For {n} · tap to view',notFound:'Nothing found. Try another search.',noGps:'Could not get your location.',saved:'Your candle is lit on the map.',pmLight:'light',pmPlace:'place',pcInfo:'Show details',pmSure:'Delete?',pmFirst:'Search the exact place, then tap Share Memory.',pmNeed:'Pick at least one country or city.',pcShare:'Share circle',pcExit:'Close circle',pmTip:'Start a Memory Circle',pmNew:'Start a new circle',pmListT:'Your circles',pmDel:'Delete this circle and its memories from this device?',pmDefault:'Our circle',pcK:'Memory Circle',pcPriv:'Private',pcInv:'Invited',pmTt:'Give your circle a title',pmTw:'Who is this circle for?',pmTy:'What is your name?',pmTp:'Which places matter?',pmTm:'Write your first memory',pmPh1:'In loving memory of …',pmPhY:'Your name',pmPhM:'Write a few words from the heart…',pmHw:'Pick the person you are remembering.',pmHy:'Your name is shown next to the memories you add.',pmHp:'Choose countries, cities or any place.',pmHm:'This becomes the first light in your circle.',pmSkip:'Skip',pmCreate:'Create circle',pcBy:'by {n}',pcLights:'{n} lights',lFrom:'Your name',phFrom:'So your family knows it is you',lPh:'Photos',phAdd:'Add photos',phTerms:'Only add photos you are allowed to share.',phBad:'That photo could not be added.',phQuota:'Not enough space on this device for more photos.',byN:'By {n}',shV:'View only',shC:'Can add memories',shVS:'Anyone with this link or QR code can view this circle. Nobody else can see it.',shCS:'Anyone with this link or QR code can view this circle and add their own memories.',shNoDb:'Preview: memories and photos added by others will reach your circle once the shared database is connected.',pvTagC:'Invited',pmEnter:'Your Memory Circle is ready.',tourOf:'{a} of {b}',tourNext:'Next',tourDone:'Done',tourSkip:'Skip',tourBack:'Back',tr0t:'Welcome to Afterglow',tr0b:'A quick look around. Tap any glowing light on the map to read a memory.',tr1t:'Find a place',tr1b:'Search any country or city and jump straight there.',tr2t:'Reset the view',tr2b:'Back to the whole world with one tap.',tr3t:'Start a Memory Circle',tr3b:'A private map for your family and friends. Share it by link or QR code.',tr4t:'Dark or light',tr4b:'Switch the look whenever you like.',tr5t:'Share a memory',tr5b:'Tap here, then tap the map to light a candle for someone you miss.',replay:'Replay the quick tour'},
-DE:{tr6t:'Über Afterglow',tr6b:'Tippe auf das Herz und lies, worum es bei Afterglow geht.',tr7t:'Lichterzähler',tr7b:'Tippe auf den Zähler, um alle Erinnerungen der Karte zu durchstöbern. So startest du am einfachsten.',cmT:'Kommentare',cmPh:'Schreibe etwas Liebes…',cmNm:'Dein Name',cmSend:'Senden',cmNone:'Noch keine Kommentare. Hinterlasse ein paar liebe Worte.',cmDel:'Kommentar löschen',intro:'Erleuchte die Welt mit deinen Erinnerungen',start:'Starten',jump:'Springe zu',countN:'{n} Lichter',countSub:'leuchten weltweit',countLbl:'Lichter Leuchten Weltweit',sCity:'Stadt',sCountry:'Land',sPlace:'Ort',openSp:'In Spotify öffnen',playSp:'Auf Spotify abspielen',shLit:'Deine Kerze brennt',rpT:'Diese Erinnerung melden',pmTip:'Eigene Karte erstellen',pmListT:'Deine Karten',pmNew:'Neue Karte erstellen',pmK1:'Schritt 1 von 2',pmK2:'Schritt 2 von 2',pmT1:'Gib deiner Karte einen Titel',pmPh1:'Zum Beispiel: Für Oma Rosa',pmT2:'Welche Orte sind wichtig?',pmH2:'Wähle Länder, Städte oder beliebige Orte. Das ist optional.',pmSearch:'Land, Stadt oder Ort suchen…',pmQuick:'Schnellauswahl',pmNext:'Weiter',pmBack:'Zurück',pmCreate:'Karte erstellen',pmDelete:'Löschen',pmDel:'Diese Karte und ihre Erinnerungen von diesem Gerät löschen?',pmDefault:'Meine Karte',pmEnter:'Deine private Karte ist bereit. Tippe auf Erinnerung teilen, um das erste Licht zu setzen.',pmAdded:'Zur Karte hinzugefügt.',pmLights:'Lichter',pmPlaces:'Orte',countPriv:'Erinnerungen In Diesem Kreis',pvTag:'Nur ansehen',psCopy:'Kopie speichern',psSaved:'In deinen Karten gespeichert.',psK:'Teile deine Karte',psSub:'Jeder mit diesem Link oder QR-Code kann diese Karte ansehen. Sonst niemand.',psDl:'QR herunterladen',psBig:'Diese Karte ist zu groß für einen QR-Code. Nutze stattdessen den Link.',psNoQR:'Der QR-Code konnte hier nicht erstellt werden. Nutze stattdessen den Link.',psPriv:'Der Link enthält die ganze Karte. Teile ihn nur mit Menschen, denen du vertraust.',pvOpened:'Du siehst eine private Karte.',resetView:'Ansicht zurücksetzen',tipTheme:'Dunkel / Hell',tipAbout:'Über Afterglow',tipLang:'Sprache',howK:'Kurzanleitung',howT:'So funktioniert’s',how1t:'Entdecken',how1b:'Tippe auf ein leuchtendes Licht, um eine Erinnerung zu lesen.',how2t:'Ort finden',how2b:'Nutze die Suche, um zu einem Land oder einer Stadt zu springen.',how3t:'Deine hinzufügen',how3b:'Tippe auf Erinnerung teilen, dann auf die Karte, und zünde eine Kerze für jemanden an, den du vermisst.',howSkip:'Überspringen',howGo:'Los entdecken',quick:'Schnellsprung',hint:'Tippe auf ein leuchtendes Licht, um eine Erinnerung zu lesen',rpAsk:'Diese Erinnerung als unangemessen melden?',rpDone:'Danke für deine Meldung.',pubNote:'Deine Erinnerung ist für alle auf der Karte sichtbar.',shTitle:'Teile diese Erinnerung mit Freunden und Familie',shThis:'Diese Kerze teilen',shHint:'Der Link enthält die ganze Erinnerung, jeder mit dem Link kann sie lesen.',shCopy:'Link kopieren',shCopied:'Link kopiert',shWA:'WhatsApp',shMail:'E-Mail',shMore:'Mehr…',shText:'Eine Kerze für {n} auf Afterglow',shBad:'Dieser Link konnte nicht geöffnet werden.',shGift:'Eine Kerze wurde mit dir geteilt',shPre:'Nur Vorschau: Teilen-Links funktionieren, sobald die Seite auf einer eigenen Webadresse liegt (zum Beispiel bei Netlify).',search:'Land, Stadt oder Erinnerung suchen…',filter:'Nach Name, Ort oder Beziehung filtern…',share:'Erinnerung teilen',count:'{n} Lichter leuchten weltweit',countS:'{n} Lichter',listTitle:'Alle Erinnerungen',listK:'{n} Lichter',placeHint:'Tippe auf die Karte, um dein Licht zu setzen.',gps:'Mein Standort',cancel:'Abbrechen',pTitle:'Unser Heiliger Zweck',p1:'Afterglow entstand, um geliebter Menschen zu gedenken, die gegangen sind, und die Welt zu ihren Ehren zu erleuchten.',p2:'Zünde eine Kerze an für Mutter, Vater, Geschwister, Partner, Freunde oder Begleiter – dort, wo sie lebten, ruhen oder dich glücklich machten. Füge ein Lied und ein paar Worte hinzu.',p3:'Jede Kerze auf dieser Karte trägt ein Lied, einen Gedanken und eine beständige Flamme, die niemals erlischt.',fKick:'Eine Kerze auf der Karte entzünden',fTitle:'Eine Erinnerung widmen',lRel:'Beziehung',lName:'Name oder Titel',phName:'z. B. Für Mama, An Lucas',change:'Ort ändern',lPlace:'Ort (optional)',phPlace:'z. B. Paris, Frankreich',lWhen:'Wann (optional)',phWhen:'z. B. Sommer 2018',lNote:'Deine Erinnerung',phNote:'Schreibe einen unvergesslichen Moment oder eine Würdigung…',lTheme:'Flammenfarbe',lSp:'Spotify-Lied (optional)',phSp:'Spotify-Link oder Einbettungscode einfügen',spHint:'In Spotify: Teilen → Link kopieren, oder Teilen → Titel einbetten → Code kopieren. Darunter erscheint ein Player mit Cover.',badSp:'Dieser Spotify-Link konnte nicht gelesen werden.',submit:'Kerze entzünden',light:'Erleuchten',lit:'{n} entzündet',liveT:'Eine Erinnerung wurde in {p} geteilt',liveS:'Für {n} · zum Ansehen tippen',notFound:'Nichts gefunden. Versuche eine andere Suche.',noGps:'Standort konnte nicht ermittelt werden.',saved:'Deine Kerze brennt jetzt auf der Karte.',pmSure:'Löschen?',pmFirst:'Suche den genauen Ort und tippe dann auf Erinnerung teilen.',pmNeed:'Wähle mindestens ein Land oder eine Stadt.',pcShare:'Kreis teilen',pcExit:'Kreis schließen',pmLight:'Licht',pmPlace:'Ort',pcInfo:'Details anzeigen',pmTip:'Erinnerungskreis starten',pmNew:'Neuen Kreis starten',pmListT:'Deine Kreise',pmDel:'Diesen Kreis und seine Erinnerungen von diesem Gerät löschen?',pmDefault:'Unser Kreis',pcK:'Erinnerungskreis',pcPriv:'Privat',pcInv:'Eingeladen',pmTt:'Gib deinem Kreis einen Titel',pmTw:'Für wen ist dieser Kreis?',pmTy:'Wie heißt du?',pmTp:'Welche Orte sind wichtig?',pmTm:'Schreibe deine erste Erinnerung',pmPh1:'In liebevoller Erinnerung an …',pmPhY:'Dein Name',pmPhM:'Schreibe ein paar Worte von Herzen…',pmHw:'Wähle die Person, an die du dich erinnerst.',pmHy:'Dein Name steht neben den Erinnerungen, die du hinzufügst.',pmHp:'Wähle Länder, Städte oder beliebige Orte.',pmHm:'Das wird das erste Licht in deinem Kreis.',pmSkip:'Überspringen',pmCreate:'Kreis erstellen',pcBy:'von {n}',pcLights:'{n} Lichter',lFrom:'Dein Name',phFrom:'Damit deine Familie weiß, dass du es bist',lPh:'Fotos',phAdd:'Fotos hinzufügen',phTerms:'Füge nur Fotos hinzu, die du teilen darfst.',phBad:'Dieses Foto konnte nicht hinzugefügt werden.',phQuota:'Auf diesem Gerät ist nicht genug Platz für weitere Fotos.',byN:'Von {n}',shV:'Nur ansehen',shC:'Darf Erinnerungen hinzufügen',shVS:'Jeder mit diesem Link oder QR-Code kann diesen Kreis ansehen. Sonst niemand.',shCS:'Jeder mit diesem Link oder QR-Code kann diesen Kreis ansehen und eigene Erinnerungen hinzufügen.',shNoDb:'Vorschau: Erinnerungen und Fotos von anderen erreichen deinen Kreis, sobald die gemeinsame Datenbank verbunden ist.',pvTagC:'Eingeladen',pmEnter:'Dein Erinnerungskreis ist bereit.',tourOf:'{a} von {b}',tourNext:'Weiter',tourDone:'Fertig',tourSkip:'Überspringen',tourBack:'Zurück',tr0t:'Willkommen bei Afterglow',tr0b:'Ein kurzer Rundgang. Tippe auf ein leuchtendes Licht, um eine Erinnerung zu lesen.',tr1t:'Ort finden',tr1b:'Suche ein Land oder eine Stadt und springe direkt dorthin.',tr2t:'Ansicht zurücksetzen',tr2b:'Mit einem Tipp zurück zur ganzen Welt.',tr3t:'Erinnerungskreis starten',tr3b:'Eine private Karte für Familie und Freunde. Teile sie per Link oder QR-Code.',tr4t:'Dunkel oder hell',tr4b:'Wechsle das Aussehen, wann du möchtest.',tr5t:'Erinnerung teilen',tr5b:'Tippe hier, dann auf die Karte, und zünde eine Kerze für jemanden an, den du vermisst.',replay:'Kurzen Rundgang wiederholen'}};
+const T={EN:{nxT:'Next memory',pvT:'Previous memory',stT:'Download as story',stOk:'Story saved ✨',stWork:'Creating your story…',qrel:'Jump to a memory',noRel:'No memories for this yet',stSub:'Their memory still shines',stLights:'{n} lights lit',tr6t:'About Afterglow',tr6b:'Tap the heart to read what Afterglow is about and why it exists.',tr7t:'Lights counter',tr7b:'Tap the counter to browse every memory on the map. It is the easiest way to start exploring.',cmT:'Comments',cmPh:'Write something kind…',cmNm:'Your name',cmSend:'Send',cmNone:'No comments yet. Leave a few kind words.',cmDel:'Delete comment',intro:'Light the world with your memories',start:'Start',jump:'Jump to',countN:'{n} lights',countSub:'shining worldwide',countLbl:'Lights Shining Worldwide',sCity:'City',sCountry:'Country',sPlace:'Place',openSp:'Open in Spotify',playSp:'Play on Spotify',shLit:'Your candle is lit',rpT:'Report this memory',pmTip:'Create your own map',pmListT:'Your maps',pmNew:'Create a new map',pmK1:'Step 1 of 2',pmK2:'Step 2 of 2',pmT1:'Give your map a title',pmPh1:'For example: For Grandma Rosa',pmT2:'Which places matter?',pmH2:'Choose countries, cities or any place. This is optional.',pmSearch:'Search a country, city or place…',pmQuick:'Quick picks',pmNext:'Next',pmBack:'Back',pmCreate:'Create map',pmDelete:'Delete',pmDel:'Delete this map and its memories from this device?',pmDefault:'My map',pmEnter:'Your private map is ready. Tap Share Memory to add the first light.',pmAdded:'Added to your map.',pmLights:'lights',pmPlaces:'places',countPriv:'Memories In This Circle',pvTag:'View only',psCopy:'Save a copy',psSaved:'Saved to your maps.',psK:'Share your map',psSub:'Anyone with this link or QR code can view this map. Nobody else can see it.',psDl:'Download QR',psBig:'This map is too big for a QR code. Use the link instead.',psNoQR:'The QR code could not be created here. Use the link instead.',psPriv:'The link contains the whole map, so only share it with people you trust.',pvOpened:'You are viewing a private map.',resetView:'Reset view',tipTheme:'Dark / light mode',tipAbout:'About Afterglow',tipLang:'Language',howK:'Quick guide',howT:'How it works',how1t:'Explore',how1b:'Tap any glowing light to read a memory.',how2t:'Find a place',how2b:'Use the search icon to jump to a country or city.',how3t:'Add yours',how3b:'Press Share Memory, tap the map, and light a candle for someone you miss.',howSkip:'Skip',howGo:'Start exploring',quick:'Quick jump',hint:'Tap a glowing light to read a memory',rpAsk:'Report this memory as inappropriate?',rpDone:'Thank you for letting us know.',pubNote:'Your memory will be visible to everyone on the map.',shTitle:'Share this memory with your friends and family',shThis:'Share this candle',shHint:'The link contains the full memory, so anyone who has it can read it.',shCopy:'Copy link',shCopied:'Link copied',shWA:'WhatsApp',shMail:'Email',shMore:'More…',shText:'A candle for {n} on Afterglow',shBad:'This link could not be opened.',shGift:'A candle was shared with you',shPre:'Preview only: share links work once the site is uploaded to its own web address (for example on Netlify).',search:'Search a country, city or memory…',filter:'Filter by name, place or relation…',share:'Share Memory',count:'{n} lights shining worldwide',countS:'{n} lights',listTitle:'All memories',listK:'{n} lights',placeHint:'Tap anywhere on the map to place your light.',gps:'My location',cancel:'Cancel',pTitle:'Our Sacred Purpose',p1:'Afterglow is created to remember loved ones who are gone and light up the world in their honor.',p2:'Light a candle for a mother, father, sibling, partner, friend or companion — wherever they lived, rest, or made you happy. Add a song and a few words.',p3:'Every candle lit on this map carries a song, a reflection, and a persistent flame that never goes out.',fKick:'Light a candle on the map',fTitle:'Dedicate a Memory',lRel:'Relationship',lName:"Loved one's name or title",phName:'e.g. For Mom, To Lucas',change:'Change spot',lPlace:'Place (optional)',phPlace:'e.g. Paris, France',lWhen:'When (optional)',phWhen:'e.g. Summer 2018',lNote:'Your memory',phNote:'Write an unforgettable moment or a tribute…',lTheme:'Flame colour',lSp:'Spotify song (optional)',phSp:'Paste a Spotify link or the embed code',spHint:'In Spotify: Share → Copy link, or Share → Embed track → copy the code. A player with artwork appears below.',badSp:'That Spotify link could not be read.',submit:'Light the Candle',light:'Light it up',lit:'{n} lit',liveT:'A memory was shared in {p}',liveS:'For {n} · tap to view',notFound:'Nothing found. Try another search.',noGps:'Could not get your location.',saved:'Your candle is lit on the map.',pmLight:'light',pmPlace:'place',pcInfo:'Show details',pmSure:'Delete?',pmFirst:'Search the exact place, then tap Share Memory.',pmNeed:'Pick at least one country or city.',pcShare:'Share circle',pcExit:'Close circle',pmTip:'Start a Memory Circle',pmNew:'Start a new circle',pmListT:'Your circles',pmDel:'Delete this circle and its memories from this device?',pmDefault:'Our circle',pcK:'Memory Circle',pcPriv:'Private',pcInv:'Invited',pmTt:'Give your circle a title',pmTw:'Who is this circle for?',pmTy:'What is your name?',pmTp:'Which places matter?',pmTm:'Write your first memory',pmPh1:'In loving memory of …',pmPhY:'Your name',pmPhM:'Write a few words from the heart…',pmHw:'Pick the person you are remembering.',pmHy:'Your name is shown next to the memories you add.',pmHp:'Choose countries, cities or any place.',pmHm:'This becomes the first light in your circle.',pmSkip:'Skip',pmCreate:'Create circle',pcBy:'by {n}',pcLights:'{n} lights',lFrom:'Your name',phFrom:'So your family knows it is you',lPh:'Photos',phAdd:'Add photos',phTerms:'Only add photos you are allowed to share.',phBad:'That photo could not be added.',phQuota:'Not enough space on this device for more photos.',byN:'By {n}',shV:'View only',shC:'Can add memories',shVS:'Anyone with this link or QR code can view this circle. Nobody else can see it.',shCS:'Anyone with this link or QR code can view this circle and add their own memories.',shNoDb:'Preview: memories and photos added by others will reach your circle once the shared database is connected.',pvTagC:'Invited',pmEnter:'Your Memory Circle is ready.',tourOf:'{a} of {b}',tourNext:'Next',tourDone:'Done',tourSkip:'Skip',tourBack:'Back',tr0t:'Welcome to Afterglow',tr0b:'A quick look around. Tap any glowing light on the map to read a memory.',tr1t:'Find a place',tr1b:'Search any country or city and jump straight there.',tr2t:'Reset the view',tr2b:'Back to the whole world with one tap.',tr3t:'Start a Memory Circle',tr3b:'A private map for your family and friends. Share it by link or QR code.',tr4t:'Dark or light',tr4b:'Switch the look whenever you like.',tr5t:'Share a memory',tr5b:'Tap here, then tap the map to light a candle for someone you miss.',replay:'Replay the quick tour'},
+DE:{nxT:'Nächste Erinnerung',pvT:'Vorherige Erinnerung',stT:'Als Story laden',stOk:'Story gespeichert ✨',stWork:'Deine Story wird erstellt…',qrel:'Zu einer Erinnerung springen',noRel:'Dazu gibt es noch keine Erinnerung',stSub:'Ihre Erinnerung leuchtet weiter',stLights:'{n} Lichter entzündet',tr6t:'Über Afterglow',tr6b:'Tippe auf das Herz und lies, worum es bei Afterglow geht.',tr7t:'Lichterzähler',tr7b:'Tippe auf den Zähler, um alle Erinnerungen der Karte zu durchstöbern. So startest du am einfachsten.',cmT:'Kommentare',cmPh:'Schreibe etwas Liebes…',cmNm:'Dein Name',cmSend:'Senden',cmNone:'Noch keine Kommentare. Hinterlasse ein paar liebe Worte.',cmDel:'Kommentar löschen',intro:'Erleuchte die Welt mit deinen Erinnerungen',start:'Starten',jump:'Springe zu',countN:'{n} Lichter',countSub:'leuchten weltweit',countLbl:'Lichter Leuchten Weltweit',sCity:'Stadt',sCountry:'Land',sPlace:'Ort',openSp:'In Spotify öffnen',playSp:'Auf Spotify abspielen',shLit:'Deine Kerze brennt',rpT:'Diese Erinnerung melden',pmTip:'Eigene Karte erstellen',pmListT:'Deine Karten',pmNew:'Neue Karte erstellen',pmK1:'Schritt 1 von 2',pmK2:'Schritt 2 von 2',pmT1:'Gib deiner Karte einen Titel',pmPh1:'Zum Beispiel: Für Oma Rosa',pmT2:'Welche Orte sind wichtig?',pmH2:'Wähle Länder, Städte oder beliebige Orte. Das ist optional.',pmSearch:'Land, Stadt oder Ort suchen…',pmQuick:'Schnellauswahl',pmNext:'Weiter',pmBack:'Zurück',pmCreate:'Karte erstellen',pmDelete:'Löschen',pmDel:'Diese Karte und ihre Erinnerungen von diesem Gerät löschen?',pmDefault:'Meine Karte',pmEnter:'Deine private Karte ist bereit. Tippe auf Erinnerung teilen, um das erste Licht zu setzen.',pmAdded:'Zur Karte hinzugefügt.',pmLights:'Lichter',pmPlaces:'Orte',countPriv:'Erinnerungen In Diesem Kreis',pvTag:'Nur ansehen',psCopy:'Kopie speichern',psSaved:'In deinen Karten gespeichert.',psK:'Teile deine Karte',psSub:'Jeder mit diesem Link oder QR-Code kann diese Karte ansehen. Sonst niemand.',psDl:'QR herunterladen',psBig:'Diese Karte ist zu groß für einen QR-Code. Nutze stattdessen den Link.',psNoQR:'Der QR-Code konnte hier nicht erstellt werden. Nutze stattdessen den Link.',psPriv:'Der Link enthält die ganze Karte. Teile ihn nur mit Menschen, denen du vertraust.',pvOpened:'Du siehst eine private Karte.',resetView:'Ansicht zurücksetzen',tipTheme:'Dunkel / Hell',tipAbout:'Über Afterglow',tipLang:'Sprache',howK:'Kurzanleitung',howT:'So funktioniert’s',how1t:'Entdecken',how1b:'Tippe auf ein leuchtendes Licht, um eine Erinnerung zu lesen.',how2t:'Ort finden',how2b:'Nutze die Suche, um zu einem Land oder einer Stadt zu springen.',how3t:'Deine hinzufügen',how3b:'Tippe auf Erinnerung teilen, dann auf die Karte, und zünde eine Kerze für jemanden an, den du vermisst.',howSkip:'Überspringen',howGo:'Los entdecken',quick:'Schnellsprung',hint:'Tippe auf ein leuchtendes Licht, um eine Erinnerung zu lesen',rpAsk:'Diese Erinnerung als unangemessen melden?',rpDone:'Danke für deine Meldung.',pubNote:'Deine Erinnerung ist für alle auf der Karte sichtbar.',shTitle:'Teile diese Erinnerung mit Freunden und Familie',shThis:'Diese Kerze teilen',shHint:'Der Link enthält die ganze Erinnerung, jeder mit dem Link kann sie lesen.',shCopy:'Link kopieren',shCopied:'Link kopiert',shWA:'WhatsApp',shMail:'E-Mail',shMore:'Mehr…',shText:'Eine Kerze für {n} auf Afterglow',shBad:'Dieser Link konnte nicht geöffnet werden.',shGift:'Eine Kerze wurde mit dir geteilt',shPre:'Nur Vorschau: Teilen-Links funktionieren, sobald die Seite auf einer eigenen Webadresse liegt (zum Beispiel bei Netlify).',search:'Land, Stadt oder Erinnerung suchen…',filter:'Nach Name, Ort oder Beziehung filtern…',share:'Erinnerung teilen',count:'{n} Lichter leuchten weltweit',countS:'{n} Lichter',listTitle:'Alle Erinnerungen',listK:'{n} Lichter',placeHint:'Tippe auf die Karte, um dein Licht zu setzen.',gps:'Mein Standort',cancel:'Abbrechen',pTitle:'Unser Heiliger Zweck',p1:'Afterglow entstand, um geliebter Menschen zu gedenken, die gegangen sind, und die Welt zu ihren Ehren zu erleuchten.',p2:'Zünde eine Kerze an für Mutter, Vater, Geschwister, Partner, Freunde oder Begleiter – dort, wo sie lebten, ruhen oder dich glücklich machten. Füge ein Lied und ein paar Worte hinzu.',p3:'Jede Kerze auf dieser Karte trägt ein Lied, einen Gedanken und eine beständige Flamme, die niemals erlischt.',fKick:'Eine Kerze auf der Karte entzünden',fTitle:'Eine Erinnerung widmen',lRel:'Beziehung',lName:'Name oder Titel',phName:'z. B. Für Mama, An Lucas',change:'Ort ändern',lPlace:'Ort (optional)',phPlace:'z. B. Paris, Frankreich',lWhen:'Wann (optional)',phWhen:'z. B. Sommer 2018',lNote:'Deine Erinnerung',phNote:'Schreibe einen unvergesslichen Moment oder eine Würdigung…',lTheme:'Flammenfarbe',lSp:'Spotify-Lied (optional)',phSp:'Spotify-Link oder Einbettungscode einfügen',spHint:'In Spotify: Teilen → Link kopieren, oder Teilen → Titel einbetten → Code kopieren. Darunter erscheint ein Player mit Cover.',badSp:'Dieser Spotify-Link konnte nicht gelesen werden.',submit:'Kerze entzünden',light:'Erleuchten',lit:'{n} entzündet',liveT:'Eine Erinnerung wurde in {p} geteilt',liveS:'Für {n} · zum Ansehen tippen',notFound:'Nichts gefunden. Versuche eine andere Suche.',noGps:'Standort konnte nicht ermittelt werden.',saved:'Deine Kerze brennt jetzt auf der Karte.',pmSure:'Löschen?',pmFirst:'Suche den genauen Ort und tippe dann auf Erinnerung teilen.',pmNeed:'Wähle mindestens ein Land oder eine Stadt.',pcShare:'Kreis teilen',pcExit:'Kreis schließen',pmLight:'Licht',pmPlace:'Ort',pcInfo:'Details anzeigen',pmTip:'Erinnerungskreis starten',pmNew:'Neuen Kreis starten',pmListT:'Deine Kreise',pmDel:'Diesen Kreis und seine Erinnerungen von diesem Gerät löschen?',pmDefault:'Unser Kreis',pcK:'Erinnerungskreis',pcPriv:'Privat',pcInv:'Eingeladen',pmTt:'Gib deinem Kreis einen Titel',pmTw:'Für wen ist dieser Kreis?',pmTy:'Wie heißt du?',pmTp:'Welche Orte sind wichtig?',pmTm:'Schreibe deine erste Erinnerung',pmPh1:'In liebevoller Erinnerung an …',pmPhY:'Dein Name',pmPhM:'Schreibe ein paar Worte von Herzen…',pmHw:'Wähle die Person, an die du dich erinnerst.',pmHy:'Dein Name steht neben den Erinnerungen, die du hinzufügst.',pmHp:'Wähle Länder, Städte oder beliebige Orte.',pmHm:'Das wird das erste Licht in deinem Kreis.',pmSkip:'Überspringen',pmCreate:'Kreis erstellen',pcBy:'von {n}',pcLights:'{n} Lichter',lFrom:'Dein Name',phFrom:'Damit deine Familie weiß, dass du es bist',lPh:'Fotos',phAdd:'Fotos hinzufügen',phTerms:'Füge nur Fotos hinzu, die du teilen darfst.',phBad:'Dieses Foto konnte nicht hinzugefügt werden.',phQuota:'Auf diesem Gerät ist nicht genug Platz für weitere Fotos.',byN:'Von {n}',shV:'Nur ansehen',shC:'Darf Erinnerungen hinzufügen',shVS:'Jeder mit diesem Link oder QR-Code kann diesen Kreis ansehen. Sonst niemand.',shCS:'Jeder mit diesem Link oder QR-Code kann diesen Kreis ansehen und eigene Erinnerungen hinzufügen.',shNoDb:'Vorschau: Erinnerungen und Fotos von anderen erreichen deinen Kreis, sobald die gemeinsame Datenbank verbunden ist.',pvTagC:'Eingeladen',pmEnter:'Dein Erinnerungskreis ist bereit.',tourOf:'{a} von {b}',tourNext:'Weiter',tourDone:'Fertig',tourSkip:'Überspringen',tourBack:'Zurück',tr0t:'Willkommen bei Afterglow',tr0b:'Ein kurzer Rundgang. Tippe auf ein leuchtendes Licht, um eine Erinnerung zu lesen.',tr1t:'Ort finden',tr1b:'Suche ein Land oder eine Stadt und springe direkt dorthin.',tr2t:'Ansicht zurücksetzen',tr2b:'Mit einem Tipp zurück zur ganzen Welt.',tr3t:'Erinnerungskreis starten',tr3b:'Eine private Karte für Familie und Freunde. Teile sie per Link oder QR-Code.',tr4t:'Dunkel oder hell',tr4b:'Wechsle das Aussehen, wann du möchtest.',tr5t:'Erinnerung teilen',tr5b:'Tippe hier, dann auf die Karte, und zünde eine Kerze für jemanden an, den du vermisst.',replay:'Kurzen Rundgang wiederholen'}};
 /* Verified Spotify tracks */
 const SONG={SF:'4VuS959DSpr82t3qBqCrWG',DF:'7snmvZMLdGGk3l9PcvoYSM',TH:'7utRJ4BeYx85khzP3lKoBX',FY:'1iRVZXmHjxQjJZxQaiaDV6',SY:'2JzZzZUQj3Qff7wapcbKjc',TY:'4BXVbYjEcmq99a7XhZRHbJ',WW:'0X5AlhZuECn39CfLlSiQSZ',OR:'25U7raB3ZSszayTYClh4hF',AH:'2Aqk8Rup7eQN1PoZZ5Ag0j',LV:'3VQ9nDQm9SHRLsSkIe79iJ',LM:'3M8FzayQWtkvOhqMn2V4T2',UW:'0IG6goJ5aYDZDqahHQXjyf',HB:'3pRaLNL3b8x5uBOcsgvdqM',UD:'5JSzcnZbYk3qv3nEn5Bo41',DW:'2PipSitXiPzfQb3BLNJbqo',MW:'3JOVTQ5h8HGFnDdp4VT3MP',LS:'5ihS6UUlyQAfmp48eSkxuQ',HU:'28cnXtME493VX9NOw9cIUh',AW:'2QIRgytDjrugJQXmmCiuN0',GV:'0UKSse3fcKetDzXnXzE1Pv',PI:'1n0ltc27DowwCIrf78lJoC',CP:'7cTo8tkdOyD1dwLUZ5FRgP',CA:'4bg7HCKRlcXMUDdMTWKLkB',TA:'7o9uu2GDtVDr9nsR7ZRN73',BR:'6l8EbYRtQMgKOyc1gcDHF9',AN:'3xZMPZQYETEn4hjor3TR1A',EH:'6PypGyiu0Y2lCDBN1XZEnP',SB:'3SdTKo2uVsxFblQjpScoHy',NW:'18rF49Lgmn0z3JEEzmgQ9C',KF:'7F8RNvTQlvbeBLeenycvN6',DS:'4kdl5LATOjf8q4bvubBlBI',LL:'45rQqSqb95p5lkZy13Tl1u',AM:'15ouqiBsgL12olEwP3COsH',AS:'25u53mEJMoUkHcBWYavOVT',QS:'1GamJtmI6edOMsVPAkqF1b',MR:'4I8Mc5kqPcaK3tWSTNDC70',GW:'5AGRIb9rLGM7jcNzWToZZJ',BK:'2UJPcXRBlQoJmN5bMSTtYF',WG:'20keIseu04RXxVf6ZAbDxZ',DD:'4KIHVjUMQoqFHv0pyY6JAc',AJ:'2WuWLoxxtVzj43tjdEtc63',TM:'0nagtWRTscGisYiKCKvWqk',LG:'6clAHjokFftNtzUjOfH7WK',BH:'4HYQJL9KXFeyiD6klQ5qrt',WY:'6mFkJmJqdDVQ1REhVfGgd1',BB:'5jgFfDIR6FR0gvlA56Nakr',WS:'3ZffCQKLFLUvYM59XKLbVm'};
 /* [name, relation, place, lat, lng, when, note, colour#, song, daysAgo, lights] */
@@ -1833,7 +1860,7 @@ function render(){
   const tgt=pmap?(pg||(pg=L.layerGroup().addTo(map))):cl;
   curList().forEach(m=>{
     const mk=L.marker([m.lat,m.lng],{icon:pinIcon(m.color,'',m.rel),keyboard:true,title:m.name});if(!matchMedia('(hover:none)').matches)mk.bindTooltip(esc(m.name),{direction:'right',offset:[16,0],className:'tt',opacity:1});if(tgt)tgt.addLayer(mk);else mk.addTo(map);
-    mk.on('click',()=>openSheet(m));markers[m.id]=mk;
+    mk.on('click',()=>{navHist=[];navRel=null;navSeen=new Set();openSheet(m)});markers[m.id]=mk;
   });
   drawLines();
   updateCount();
@@ -1882,8 +1909,9 @@ function openSheet(m,keep){
     ${spFrame(m.spotify)}
     ${pmap&&pmap.mem.includes(m)?cmHtml(m):''}
     <div class="row"><span class="mono">${fmtLL(m.lat,m.lng)}</span>
-    <span class="acts"><button class="shb" onclick="openShare('${m.id}')" aria-label="${t('shThis')}" title="${t('shThis')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>${m.remote?`<button class="shb" onclick="reportMem('${m.id}')" aria-label="${t('rpT')}" title="${t('rpT')}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>`:''}<button class="light" onclick="lightUp('${m.id}')">🕯️ <span id="lc">${t('light')} · ${t('lit').replace('{n}',m.lights)}</span></button></span></div>`;
+    <span class="acts"><button class="shb" onclick="openShare('${m.id}')" aria-label="${t('shThis')}" title="${t('shThis')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button class="shb stb" onclick="storyDl('${m.id}')" aria-label="${t('stT')}" title="${t('stT')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6m-3-3l3 3 3-3"/></svg></button>${m.remote?`<button class="shb" onclick="reportMem('${m.id}')" aria-label="${t('rpT')}" title="${t('rpT')}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>`:''}<button class="light" onclick="lightUp('${m.id}')">🕯️ <span id="lc">${t('light')} · ${t('lit').replace('{n}',m.lights)}</span></button></span></div>`;
   $('#sheet').classList.add('show');document.body.classList.add('sheeted');
+  navUpdate();
   if(!keep&&map)map.flyTo([m.lat,m.lng],Math.max(map.getZoom(),7),{duration:1.6,easeLinearity:.2});
 }
 function cmHtml(m){
@@ -1901,7 +1929,161 @@ function cmAdd(){
   saveMaps();openSheet(cur,true);
 }
 function cmDel(id){if(!cur||!pmap||pview)return;cur.comments=(cur.comments||[]).filter(c=>c.id!==id);saveMaps();openSheet(cur,true)}
-function closeSheet(){cur=null;$('#sheet').classList.remove('show');document.body.classList.remove('sheeted');$('#sheet-body').innerHTML=''}
+function closeSheet(){cur=null;navHist=[];navRel=null;navSeen=new Set();navUpdate();$('#sheet').classList.remove('show');document.body.classList.remove('sheeted');$('#sheet-body').innerHTML=''}
+
+/* ===== Next / Previous ===== */
+let navHist=[],navRel=null,navSeen=new Set();
+function navList(){
+  let L=curList();if(navRel)L=L.filter(m=>m.rel===navRel);return L;
+}
+function navNext(){
+  if(!cur)return;const L=navList();if(L.length<2&&!navRel)return;
+  let nx=null;
+  if(pmap){ // private: in the order memories were added
+    const A=[...L].sort((a,b)=>a.ts-b.ts),i=A.indexOf(cur);nx=A[(i+1)%A.length];
+  }else{ // worldwide: closest memory not yet visited, then restart
+    navSeen.add(cur.id);
+    let C=L.filter(m=>m!==cur&&!navSeen.has(m.id));
+    if(!C.length){navSeen=new Set([cur.id]);C=L.filter(m=>m!==cur)}
+    let bd=1e18;C.forEach(m=>{const d=hav(cur.lat,cur.lng,m.lat,m.lng);if(d<bd){bd=d;nx=m}});
+  }
+  if(!nx||nx===cur)return;
+  navHist.push(cur.id);openSheet(nx);
+  const b=$('#sn-n');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+}
+function navPrev(){
+  const id=navHist.pop();if(!id)return;
+  const m=curList().find(x=>x.id===id);if(m){navSeen.delete(m.id);openSheet(m)}
+}
+function navUpdate(){
+  let n=$('#snav');
+  if(!n){
+    n=document.createElement('div');n.id='snav';
+    n.innerHTML=`<button id="sn-p" onclick="navPrev()" aria-label="${t('pvT')}" title="${t('pvT')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="sn-n" onclick="navNext()" aria-label="${t('nxT')}" title="${t('nxT')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    document.body.appendChild(n);
+    if(window.ResizeObserver)new ResizeObserver(navUpdate).observe($('#sheet'));
+    addEventListener('resize',navUpdate);
+  }
+  const sh=$('#sheet'),open=cur&&sh.classList.contains('show')&&navList().length>(navRel?0:1);
+  n.classList.toggle('on',!!open);
+  $('#sn-n').setAttribute('aria-label',t('nxT'));$('#sn-p').setAttribute('aria-label',t('pvT'));
+  $('#sn-p').classList.toggle('on',navHist.length>0);
+  if(!open)return;
+  const r=sh.getBoundingClientRect(),x=r.right,y=r.top+r.height/2;
+  $('#sn-n').style.cssText=`left:${x}px;top:${y}px`;
+  $('#sn-p').style.cssText=`left:${x}px;top:${y-40}px`;
+}
+document.addEventListener('keydown',e=>{if(!cur||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowRight')navNext();else if(e.key==='ArrowLeft')navPrev()});
+
+/* ===== Download as story (1080x1920) ===== */
+async function loadImg(src){
+  return new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+}
+async function spMeta(sUrl){
+  const p=sp(sUrl);if(!p)return null;
+  const out={p,title:'',img:null};
+  try{
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+    const r=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/'+p.t+'/'+p.id),{signal:ctl.signal});
+    const j=await r.json();out.title=j.title||'';
+    if(j.thumbnail_url){
+      try{out.img=await loadImg(j.thumbnail_url)}catch(e){
+        try{const b=await (await fetch(j.thumbnail_url)).blob();out.img=await createImageBitmap(b)}catch(e2){}
+      }
+    }
+  }catch(e){}
+  return out;
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrapText(c,text,maxW){
+  const out=[];String(text).split('\n').forEach(par=>{
+    let line='';par.split(/(\s+)/).forEach(w=>{
+      if(c.measureText(line+w).width>maxW&&line.trim()){out.push(line.trim());line=w.trimStart()}else line+=w;
+      while(c.measureText(line).width>maxW){let k=line.length-1;while(k>1&&c.measureText(line.slice(0,k)).width>maxW)k--;out.push(line.slice(0,k));line=line.slice(k)}
+    });out.push(line.trim());
+  });return out;
+}
+async function storyDl(id){
+  const m=curList().find(x=>x.id===id);if(!m)return;
+  const btn=document.querySelector('.stb');if(btn)btn.classList.add('work');toast(t('stWork'));
+  try{
+    try{await Promise.all([document.fonts.load('800 80px Inter'),document.fonts.load('500 40px Inter'),document.fonts.load('400 40px Inter')])}catch(e){}
+    const [meta,ph]=await Promise.all([spMeta(m.spotify),(m.photos&&m.photos[0])?loadImg(m.photos[0]).catch(()=>null):null]);
+    const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+    const F="Inter,'Helvetica Neue',Arial,sans-serif",col=m.color||'#ffc857',r=REL[m.rel]||REL.Friend;
+    // background
+    let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c0b14');g.addColorStop(1,'#050509');c.fillStyle=g;c.fillRect(0,0,W,H);
+    g=c.createRadialGradient(W/2,420,0,W/2,420,900);g.addColorStop(0,col+'55');g.addColorStop(.5,col+'18');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,W,H);
+    g=c.createRadialGradient(W/2,1700,0,W/2,1700,700);g.addColorStop(0,'#ffc85722');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,W,H);
+    let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    for(let i=0;i<110;i++){c.fillStyle=`rgba(255,235,190,${.08+rnd()*.35})`;c.beginPath();c.arc(rnd()*W,rnd()*H,.8+rnd()*2.2,0,7);c.fill()}
+    c.textBaseline='alphabetic';
+    // wordmark
+    c.fillStyle='#ffc857';c.font=`800 34px ${F}`;c.textAlign='center';
+    if('letterSpacing' in c)c.letterSpacing='12px';c.fillText('AFTERGLOW',W/2+6,130);if('letterSpacing' in c)c.letterSpacing='0px';
+    c.fillStyle='rgba(255,255,255,.45)';c.font=`500 28px ${F}`;c.fillText(t('stSub'),W/2,178);
+    const bottomY=1750,ct=document.createElement('canvas');ct.width=W;ct.height=H;const k=ct.getContext('2d');k.textBaseline='alphabetic';let top=250;const wrapT=(txt,w)=>wrapText(k,txt,w);
+    // spotify card
+    const hasSp=!!meta,spH=hasSp?280:0;
+    // photo
+    if(ph){
+      const pw=920,pH=520;k.save();rr(k,80,top,pw,pH,40);k.clip();
+      const sc=Math.max(pw/ph.width,pH/ph.height),dw=ph.width*sc,dh=ph.height*sc;k.drawImage(ph,80+(pw-dw)/2,top+(pH-dh)/2,dw,dh);k.restore();
+      k.strokeStyle='rgba(255,255,255,.18)';k.lineWidth=2;rr(k,80,top,pw,pH,40);k.stroke();top+=pH+50;
+    }else top+=40;
+    // badge
+    const tag=`${r[0]}  ${r[lang==='EN'?1:2]}`;k.font=`700 34px ${F}`;const tw=k.measureText(tag).width+64;
+    k.textAlign='left';k.fillStyle=col+'33';rr(k,80,top,tw,70,35);k.fill();k.strokeStyle=col+'aa';k.lineWidth=2;rr(k,80,top,tw,70,35);k.stroke();
+    k.fillStyle='#fff';k.fillText(tag,112,top+47);top+=70+44;
+    // name
+    k.fillStyle='#fff';k.font=`800 84px ${F}`;let nl=wrapText(k,m.name,920).slice(0,2);
+    nl.forEach((l,i)=>k.fillText(l,80,top+70+i*96));top+=nl.length*96+10;
+    // meta
+    const mt=[m.place&&'📍 '+m.place,m.by&&t('byN').replace('{n}',m.by),m.when].filter(Boolean).join('  ·  ');
+    k.font=`500 34px ${F}`;k.fillStyle='rgba(255,255,255,.62)';
+    if(mt){wrapText(k,mt,920).slice(0,2).forEach((l,i)=>k.fillText(l,80,top+44+i*46));top+=(Math.min(2,wrapText(k,mt,920).length))*46+10}
+    top+=36;
+    // note card
+    const avail=1660-top-(hasSp?spH+60:0);let fs=48,lines;
+    for(;fs>=30;fs-=2){k.font=`400 ${fs}px ${F}`;lines=wrapText(k,'“'+m.note+'”',840);if(lines.length*(fs*1.45)+80<=avail)break}
+    const maxL=Math.max(2,Math.floor((avail-80)/(fs*1.45)));
+    if(lines.length>maxL){lines=lines.slice(0,maxL);lines[maxL-1]=lines[maxL-1].replace(/\s*\S*$/,'')+'…”'}
+    const nh=lines.length*fs*1.45+80;
+    k.fillStyle='rgba(255,255,255,.07)';rr(k,80,top,920,nh,36);k.fill();
+    k.save();rr(k,80,top,920,nh,36);k.clip();k.fillStyle=col;k.fillRect(80,top,8,nh);k.restore();
+    k.fillStyle='rgba(255,255,255,.94)';k.font=`400 ${fs}px ${F}`;
+    lines.forEach((l,i)=>k.fillText(l,128,top+40+fs*1.1+i*fs*1.45));
+    // spotify card
+    let endY=top+nh;
+    if(hasSp){const spY=top+nh+60;endY=spY+spH;
+      k.fillStyle='rgba(255,255,255,.09)';rr(k,80,spY,920,spH,44);k.fill();k.strokeStyle='rgba(255,255,255,.14)';k.lineWidth=2;rr(k,80,spY,920,spH,44);k.stroke();
+      const as=210,ax=80+35,ay=spY+(spH-as)/2;
+      k.save();rr(k,ax,ay,as,as,22);k.clip();
+      if(meta.img)k.drawImage(meta.img,ax,ay,as,as);
+      else{const gg=k.createLinearGradient(ax,ay,ax+as,ay+as);gg.addColorStop(0,col);gg.addColorStop(1,'#2a1f4a');k.fillStyle=gg;k.fillRect(ax,ay,as,as);k.fillStyle='rgba(255,255,255,.9)';k.font=`700 110px ${F}`;k.textAlign='center';k.fillText('♪',ax+as/2,ay+as/2+38);k.textAlign='left'}
+      k.restore();
+      const tx=ax+as+36,tmax=920-35-as-36-40;
+      k.fillStyle='#1ed760';k.beginPath();k.arc(tx+16,spY+78,16,0,7);k.fill();k.fillStyle='#000';k.font=`800 20px ${F}`;k.textAlign='center';k.fillText('♪',tx+16,spY+85);k.textAlign='left';
+      k.fillStyle='#1ed760';k.font=`700 28px ${F}`;k.fillText('Spotify',tx+44,spY+88);
+      k.fillStyle='#fff';k.font=`700 44px ${F}`;
+      const ttl=meta.title||(meta.p.t==='track'?'♪':'Spotify');
+      wrapText(k,ttl,tmax).slice(0,2).forEach((l,i,a)=>k.fillText(a.length>1&&i===1&&wrapText(k,ttl,tmax).length>2?l.replace(/\s*\S*$/,'')+'…':l,tx,spY+150+i*54));
+      k.fillStyle='rgba(255,255,255,.5)';k.font=`500 26px ${F}`;k.fillText(lang==='EN'?'The song they loved':'Das Lied, das sie liebten',tx,spY+spH-34);
+    }
+    {const dy=Math.max(0,Math.min(120,((1660-250)-(endY-250))/2));c.drawImage(ct,0,dy)}
+    // footer
+    c.textAlign='center';c.fillStyle='rgba(255,255,255,.8)';c.font=`600 34px ${F}`;
+    c.fillText('🕯️  '+t('stLights').replace('{n}',m.lights),W/2,bottomY+10);
+    c.fillStyle='rgba(255,255,255,.4)';c.font=`500 26px ${F}`;
+    c.fillText('imfaiqahmd.github.io/afterglow',W/2,bottomY+62);
+    const blob=await new Promise(rs=>cv.toBlob(rs,'image/png'));
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='afterglow-'+(m.name||'memory').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'-story.png';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast(t('stOk'));
+  }catch(e){console.error(e);toast('✕')}
+  if(btn)btn.classList.remove('work');
+}
 function lightUp(id){
   const m=curList().find(x=>x.id===id);if(!m)return;
   m.lights++;if(pmap&&pmap.mem.includes(m)){if(!pview)saveMaps()}else save();chime();if(m.remote&&DB())sb('rpc/light_up',{method:'POST',body:JSON.stringify({p_id:m.id})}).catch(()=>{});$('#lc').textContent=`${t('light')} · ${t('lit').replace('{n}',m.lights)}`;aura(m.color);
@@ -1919,7 +2101,7 @@ function renderList(){
   const rows=[...curList()].sort((a,b)=>b.ts-a.ts).filter(m=>!q||(m.name+' '+m.place+' '+(REL[m.rel]||['','','']).slice(1).join(' ')).toLowerCase().includes(q));
   $('#lst').innerHTML=rows.map(m=>`<button class="li" style="--c:${m.color}" onclick="pickMem('${m.id}')"><span class="lb">${relIcon(m.rel,16)}</span><div><b>${esc(m.name)}</b><span>${(REL[m.rel]||REL.Friend)[lang==='EN'?1:2]}${m.place?' · '+esc(m.place):''}</span></div><small>${ago(m.ts)}</small></button>`).join('')||'<p class="meta" style="padding:14px">—</p>';
 }
-function pickMem(id){const m=curList().find(x=>x.id===id);closeList();if(m)openSheet(m)}
+function pickMem(id){const m=curList().find(x=>x.id===id);closeList();navHist=[];navRel=null;navSeen=new Set();if(m)openSheet(m)}
 
 /* Australia notice every 10 s */
 function liveTick(){
@@ -2331,13 +2513,19 @@ async function openMapShare(){
 }
 async function psSet(mode){
   psMode=mode;$('#ps-v').classList.toggle('on',mode==='v');$('#ps-c').classList.toggle('on',mode==='c');
-  $('#ps-sub').textContent=t(mode==='c'?'shCS':'shVS');
-  $('#ps-qr').innerHTML='';$('#ps-note').textContent='';
+  const sub=$('#ps-sub'),qb=$('#ps-qr'),seq=++psSeq;
+  sub.classList.add('sw');
+  setTimeout(()=>{if(seq===psSeq){sub.textContent=t(mode==='c'?'shCS':'shVS');sub.classList.remove('sw')}},170);
+  qb.classList.add('busy');$('#ps-note').textContent='';
   const code=await encodeMap(pmap,mode==='c');
-  if(psMode!==mode)return;
+  if(seq!==psSeq)return;
   const url=(SITE_URL||location.href.split('#')[0])+'#map='+code;
-  $('#ps-l').value=url;drawQR(url);
+  $('#ps-l').value=url;
+  await new Promise(r=>setTimeout(r,230));
+  if(seq!==psSeq)return;
+  drawQR(url);qb.classList.remove('busy');
 }
+let psSeq=0;
 function closePS(){const e=$('#pshare');if(e)e.classList.remove('show')}
 function drawQR(url){
   const box=$('#ps-qr'),note=$('#ps-note');box.innerHTML='';note.textContent='';psCv=null;
@@ -2347,7 +2535,7 @@ function drawQR(url){
     const cv=document.createElement('canvas');cv.width=cv.height=sz;
     const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,sz,sz);c.fillStyle='#000';
     for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))c.fillRect((k+4)*cell,(r+4)*cell,cell,cell);
-    cv.className='qrc';cv.style.width=cv.style.height='min(264px,70vw)';box.appendChild(cv);psCv=cv;
+    cv.className='qrc in';cv.style.width=cv.style.height='min(264px,70vw)';box.appendChild(cv);psCv=cv;
   }catch(e){note.textContent=t(typeof qrcode==='undefined'?'psNoQR':'psBig')}
 }
 function downloadQR(){if(!psCv)return;const a=document.createElement('a');a.href=psCv.toDataURL('image/png');a.download='afterglow-map.png';document.body.appendChild(a);a.click();a.remove()}
@@ -2533,10 +2721,10 @@ function renderSg(){
   if(!sgItems.length){
     if($('#srch').classList.contains('open')&&!$('#q').value.trim()){
       if(pmap&&pmap.places&&pmap.places.length){
-        el.innerHTML='<p class="qkt">'+t('quick')+'</p><div class="qkg">'+pmap.places.map((p,i)=>'<button type="button" class="qk" onmousedown="event.preventDefault()" onclick="circleJump('+i+')"><span style="font-size:18px">📍</span><span>'+esc(p.n)+'</span></button>').join('')+'</div>';
+        el.innerHTML='<p class="qkt">'+t('quick')+'</p><div class="qkg">'+pmap.places.map((p,i)=>'<button type="button" class="qk" onmousedown="event.preventDefault()" onclick="circleJump('+i+')"><span style="font-size:18px">📍</span><span>'+esc(p.n)+'</span></button>').join('')+'</div>'+relChips();
         el.classList.add('on');return;
       }
-      el.innerHTML='<p class="qkt">'+t('quick')+'</p><div class="qkg">'+QUICK.map(i=>'<button type="button" class="qk" onmousedown="event.preventDefault()" onclick="quickJump('+i+')">'+flag(COUNTRIES[i][0],26,18)+'<span>'+COUNTRIES[i][lang==='EN'?1:2]+'</span></button>').join('')+'</div>';
+      el.innerHTML='<p class="qkt">'+t('quick')+'</p><div class="qkg">'+QUICK.map(i=>'<button type="button" class="qk" onmousedown="event.preventDefault()" onclick="quickJump('+i+')">'+flag(COUNTRIES[i][0],26,18)+'<span>'+COUNTRIES[i][lang==='EN'?1:2]+'</span></button>').join('')+'</div>'+relChips();
       el.classList.add('on');return;
     }
     el.classList.remove('on');el.innerHTML='';return;
@@ -2545,6 +2733,14 @@ function renderSg(){
   el.classList.add('on');
 }
 const QUICK=[1,2,0,3];
+const QREL=['Mother','Father','Friend','Mentor'];
+function relChips(){return '<p class="qkt">'+t('qrel')+'</p><div class="qrg">'+QREL.map(r=>'<button type="button" class="qr" onmousedown="event.preventDefault()" onclick="relJump(\''+r+'\')"><span class="qi">'+relIcon(r,18)+'</span><span>'+REL[r][lang==='EN'?1:2].replace(':in','')+'</span></button>').join('')+'</div>'}
+function relJump(r){
+  const L=curList().filter(m=>m.rel===r).sort((a,b)=>a.ts-b.ts);
+  if(!L.length){toast(t('noRel'));return}
+  hideSg();$('#srch').classList.remove('open');$('#q').blur();$('#q').value='';
+  navHist=[];navSeen=new Set();navRel=r;openSheet(L[0]);
+}
 function quickJump(i){fly(i);hideSg();$('#srch').classList.remove('open');$('#q').blur();$('#q').value=''}
 function hideSg(){const el=$('#sg');if(el){el.classList.remove('on')}}
 function pickSg(i){const it=sgItems[i];if(!it)return;hideSg();$('#q').blur();$('#q').value=it.label;it.go()}
