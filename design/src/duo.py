@@ -14,8 +14,10 @@ silver=gmap(lum,[(0,(10,10,13)),(0.30,(58,60,68)),(0.55,(128,131,142)),(0.80,(19
 yy,xx=np.mgrid[0:h,0:w]
 left=(xx<1282)|((xx<1430)&(yy>1000-554+0))   # y offset: crop top was 554
 # crop top offset: original dangling finger y>985 -> in crop 985-554=431
-left=(xx<1282)|((xx<1430)&(yy>431))
-Lm=left.astype(np.float32)[...,None]
+poly=np.array([(1262,393),(1300,372),(1350,342),(1433,296),(1470,272),(2576,0),(2576,773),(1380,773),(1380,430),(1330,418),(1273,430)],np.int32)
+rm=np.zeros((h,w),np.uint8); cv2.fillPoly(rm,[poly],255)
+left=rm==0
+Lm=cv2.GaussianBlur(left.astype(np.float32),(0,0),1.2)[...,None]
 Lm=cv2.GaussianBlur(Lm,(0,0),1.5)[...,None] if False else Lm
 col=gold*Lm+silver*(1-Lm)
 # particles
@@ -27,20 +29,20 @@ rnd=random.Random(4)
 ys,xs=np.where((a>200)&left)
 glow=np.zeros((H2,w),np.float32); dots=np.zeros((H2,w),np.float32)
 # sparks drift down-left/up from left hand
-sel=rnd.sample(range(len(ys)),900)
+sel=rnd.sample(range(len(ys)),1000)
 for i in sel:
     y,x=ys[i],xs[i]
     d=abs(rnd.gauss(0,1))
     px=x-rnd.uniform(0,330)*d**.7+rnd.gauss(0,25); py=y+PAD+rnd.uniform(-140,300)*d**.8
     if not(0<px<w and 0<py<H2): continue
-    r=rnd.choice([2,2,3,3,4,5,7,10])*1.8
-    v=rnd.uniform(.5,1)
+    r=rnd.choice([1,1,1,2,2,2,3,4])*1.1
+    v=rnd.uniform(.3,.7)
     cv2.circle(dots,(int(px),int(py)),int(r),v,-1,cv2.LINE_AA)
-    cv2.circle(glow,(int(px),int(py)),int(r*2.6),v*.55,-1,cv2.LINE_AA)
+    cv2.circle(glow,(int(px),int(py)),int(r*2),v*.2,-1,cv2.LINE_AA)
 # a few near the touch point
 for _ in range(70):
-    px=1280+rnd.gauss(0,170); py=402+PAD+rnd.gauss(0,150); r=rnd.choice([2,3,4,6])*1.8
-    cv2.circle(dots,(int(px),int(py)),int(r),rnd.uniform(.6,1),-1,cv2.LINE_AA); cv2.circle(glow,(int(px),int(py)),int(r*2.6),.4,-1,cv2.LINE_AA)
+    px=1280+rnd.gauss(0,170); py=402+PAD+rnd.gauss(0,150); r=rnd.choice([1,1,2,3])*1.1
+    cv2.circle(dots,(int(px),int(py)),int(r),rnd.uniform(.3,.7),-1,cv2.LINE_AA); cv2.circle(glow,(int(px),int(py)),int(r*2),.15,-1,cv2.LINE_AA)
 glow=cv2.GaussianBlur(glow,(0,0),9); dots=cv2.GaussianBlur(dots,(0,0),1.1)
 gc=np.array([36,191,251])/255.
 # composite particles under the hands: particles layer premult

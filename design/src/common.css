@@ -15,3 +15,4 @@ html,body{background:#000}
 .gold{color:#fbbf24}
 .wm{font-family:HG;font-weight:500;letter-spacing:-.01em}
 .wm b{font-weight:500;color:#fbbf24}
+@font-face{font-family:LoraR;font-weight:400 700;src:url(fonts/Lora-Variable.ttf)}
