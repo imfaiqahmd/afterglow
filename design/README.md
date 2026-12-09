@@ -1,7 +1,7 @@
 # Afterglow promo designs
 
 Everything below is built from the high-res hand artwork (one hand gold, one grey, gold dust). Previews are on this page; click a file for full size.
-Not yet print-ready: no 3 mm bleed, no CMYK. The QR codes are placeholders until the real links exist. Test-scan a printed proof.
+Not yet print-ready: no 3 mm bleed, no CMYK. The QR codes on the cards are placeholders until the real links exist. Test-scan a printed proof.
 
 ## 1. NFC cards (85.6 x 54 mm and 54 x 85.6 mm)
 
@@ -13,11 +13,17 @@ Not yet print-ready: no 3 mm bleed, no CMYK. The QR codes are placeholders until
 |---|---|
 | <img src="nfc-cards/vertical/front.png" width="190"> | <img src="nfc-cards/vertical/back-pattern.png" width="190"> |
 
-## 2. A4 bus-stop poster
+## 2. A4 posters (no QR code)
 
-| Light (main) | Dark |
-|---|---|
-| <img src="poster/poster-light.png" width="300"> | <img src="poster/poster-dark.png" width="300"> |
+Soft silhouette series in the amber theme. Caption under each figure.
+
+| Man | Woman | Father | Mother |
+|---|---|---|---|
+| <img src="posters/silhouette-man.png" width="210"> | <img src="posters/silhouette-woman.png" width="210"> | <img src="posters/silhouette-father.png" width="210"> | <img src="posters/silhouette-mother.png" width="210"> |
+
+| Cat | Dog | Hands (light) | Hands (dark) |
+|---|---|---|---|
+| <img src="posters/silhouette-cat.png" width="210"> | <img src="posters/silhouette-dog.png" width="210"> | <img src="posters/hands-light.png" width="210"> | <img src="posters/hands-dark.png" width="210"> |
 
 ## 3. Website feature banner (bento, 2400 x 1350)
 
@@ -26,8 +32,9 @@ Not yet print-ready: no 3 mm bleed, no CMYK. The QR codes are placeholders until
 ## 4. Mockups
 
 <img src="mockups/nfc-cards-pattern-backs.jpg" width="440"> <img src="mockups/nfc-cards-hands-fronts.jpg" width="440">
-<img src="mockups/nfc-cards-flat-lay.jpg" width="440"> <img src="mockups/poster-on-wall.jpg" width="440">
-<img src="mockups/poster-bus-stop-night.jpg" width="440"> <img src="mockups/banner-in-browser.jpg" width="440">
+<img src="mockups/nfc-cards-flat-lay.jpg" width="440"> <img src="mockups/banner-in-browser.jpg" width="440">
+<img src="mockups/poster-series-on-wall.jpg" width="440"> <img src="mockups/poster-series-gallery.jpg" width="440">
+<img src="mockups/poster-series-printed.jpg" width="440">
 
 ## Other folders
 - `stickers/`: older circle and rounded sticker sets (still the old hand artwork, to be redone).
