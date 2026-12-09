@@ -96,10 +96,7 @@ const slides=[
  ['img/poster-billboard-memory.jpg','Billboard · Someone left a memory here','Portrait poster version'],
  ['img/bento-banner.jpg','Feature banner','Bento layout'],
  ['img/nfc-flat-lay.jpg','NFC cards · Flat lay','Landscape and vertical'],
- ['img/sticker-night-pole.jpg','Sticker mockup · Street pole','Night, three stickers'],
  ['img/sticker-night-peel.jpg','Sticker mockup · Peeling corner','Close-up'],
- ['img/sticker-night-letter.jpg','Sticker mockup · Letterbox','Night'],
- ['img/sticker-night-cab.jpg','Sticker mockup · Utility cabinet','Night, five stickers'],
  ['img/sticker-circle-1-pattern.png','Sticker · Circle 1','Pattern + orb'],
  ['img/sticker-circle-2-hands.png','Sticker · Circle 2','Hands'],
  ['img/sticker-circle-3-ring-text.png','Sticker · Circle 3','Memories in rings'],
@@ -164,10 +161,12 @@ function build(){
 }
 build();
 const $=s=>document.querySelector(s);
-document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');form=b.dataset.f;$('#alt').style.display=form==='land'?'':'none';build()});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');form=b.dataset.f;$('#alt').style.display=form==='land'?'':'none';build();fit()});
 $('#flip').onclick=()=>{flipped=!flipped;target=flipped?Math.PI:0};
 $('#alt').onclick=e=>{variant=variant==='pattern'?'together':'pattern';e.target.textContent='Back: '+(variant==='pattern'?'Pattern':'Together');build()};
-function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function fit(){const t=Math.tan(cam.fov*Math.PI/360),land=form==='land',k=land?1.2:.9,hw=(land?85.6:54)*k/2+12,hh=(land?54:85.6)*k/2+12;
+  const d=Math.max(hh/t,hw/(t*cam.aspect),140)*1.04;cam.position.setLength(d);ctl.minDistance=d*.55;ctl.maxDistance=d*1.6;ctl.update()}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit()}
 addEventListener('resize',size);size();
 (function loop(t){requestAnimationFrame(loop);
   const idle=!ctl.__active;
