@@ -22,7 +22,7 @@ h2{font-weight:200;font-size:clamp(30px,5vw,52px);letter-spacing:-.02em;margin:8
 p.lead{color:var(--mut);max-width:560px;margin-bottom:26px}
 /* slideshow */
 .show{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
-.stage{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 60% at 50% 50%,rgba(251,191,36,.08),transparent)}
+.stage{aspect-ratio:16/10;height:auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 60% at 50% 50%,rgba(251,191,36,.08),transparent)}
 .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(7,7,10,.65);color:var(--gold);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
@@ -82,7 +82,7 @@ const slides=[
  ['img/nfc-vertical.jpg','NFC card · Vertical','Front and back'],
  ['img/nfc-landscape.jpg','NFC card · Landscape','Front and back'],
  ['img/poster-a4.jpg','A4 poster · Dark','Light a memory.'],
- ['img/poster-bus-stop.jpg','A4 poster at a bus stop','Night mockup'],
+ ['img/poster-bus-stop.jpg','A4 poster at a bus stop','Night photo mockup'],
  ['img/bento-banner.jpg','Feature banner','Bento layout'],
  ['img/banner-browser.jpg','Feature banner in browser','Mockup'],
  ['img/nfc-flat-lay.jpg','NFC cards · Flat lay','Landscape and vertical']
