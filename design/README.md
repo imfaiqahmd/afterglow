@@ -38,3 +38,9 @@ Type: Hanken Grotesk, IBM Plex Mono, Lora. Colours: #07070a black, #fbbf24 gold.
 Slideshow of all promo material + interactive 3D NFC cards: https://imfaiqahmd.github.io/afterglow/gallery/
 
 New in this round: `posters/poster-dark.png` (gold + grey hands with glow), `mockups/nfc-vertical-front-back.jpg`, `mockups/nfc-landscape-front-back.jpg`, `mockups/poster-bus-stop-night.jpg`.
+
+
+## Stickers (QR on every one, line: "Someone left a memory here.")
+3 circle + 3 rounded-square, transparent PNG 1800 x 1800 in `stickers/`.
+
+<img src="stickers/preview.jpg" width="760">
