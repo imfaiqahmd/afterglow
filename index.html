@@ -1975,7 +1975,10 @@ function navUpdate(){
   if(cur.color)n.style.setProperty('--a',cur.color);
   const r=sh.getBoundingClientRect();
   n.style.left=r.right+'px';n.style.top=(r.top+r.height/2)+'px';
-  n.style.backgroundSize='100% '+r.height+'px';n.style.backgroundPosition='0 '+(-(r.height/2-n.offsetHeight/2))+'px';
+  const cs=getComputedStyle(sh);
+  n.style.backgroundImage=cs.backgroundImage;n.style.backgroundSize=r.width+'px '+r.height+'px';n.style.backgroundRepeat='no-repeat';
+  n.style.backgroundPosition=(-r.width)+'px '+(-(r.height/2-n.offsetHeight/2))+'px';
+  n.style.webkitBackdropFilter=n.style.backdropFilter=cs.backdropFilter;n.style.borderColor=cs.borderTopColor;
 }
 document.addEventListener('keydown',e=>{if(!cur||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowRight')navNext();else if(e.key==='ArrowLeft')navPrev()});
 
