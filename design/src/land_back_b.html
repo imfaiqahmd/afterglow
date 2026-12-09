@@ -1,28 +1,18 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
 <style>
-:root{--g:linear-gradient(135deg,#fff3c4 0,#fcd34d 38%,#f0a912 70%,#b8760a 100%);--line:#f3e2ad}
-.card{width:856px;height:540px;background:#0a0a0d}
-.bg{position:absolute;inset:0;background:radial-gradient(45% 45% at 50% 46%,rgba(251,191,36,.12),transparent 70%),radial-gradient(60% 70% at 90% 100%,rgba(251,191,36,.14),transparent 65%)}
-.frame{position:absolute;inset:18px;border:2px solid rgba(243,226,173,.75);border-radius:34px}
-.sp{position:absolute;border-radius:50%;background:#ffe08a;box-shadow:0 0 8px 2px rgba(251,191,36,.45)}
-.stack{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:610px;display:flex;flex-direction:column;gap:34px}
-.row{display:flex;align-items:center;justify-content:space-between;height:62px}
-.cell{width:128px;display:flex;align-items:center}
-.cell.l{justify-content:flex-start;gap:10px}.cell.r{justify-content:flex-end}
-.w{flex:1;text-align:center;font-family:LoraR;font-weight:500;font-size:50px;letter-spacing:-.02em;color:#fff;line-height:1;white-space:nowrap}
-.w em{font-style:italic;color:#fbbf24;font-weight:500}
-.ic{width:58px;height:58px;border-radius:19px;background:var(--g);border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 22px rgba(251,191,36,.25),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(120,70,0,.25)}
-.ic.c{border-radius:50%}
-.pill{height:58px;width:116px;border-radius:30px;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--line)}
-.pill.g{background:var(--g);box-shadow:0 0 22px rgba(251,191,36,.25),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(120,70,0,.25)}
+.card{width:856px;height:540px;background:#09090c}
+.bg{position:absolute;inset:0;background:radial-gradient(50% 55% at 50% 48%,rgba(251,191,36,.14),transparent 70%),radial-gradient(60% 70% at 92% 100%,rgba(251,191,36,.14),transparent 65%)}
+.frame{position:absolute;inset:18px;border:2px solid rgba(243,226,173,.7);border-radius:34px}
+.qs{position:absolute;inset:0;filter:blur(2.4px)}
+.q{position:absolute;font-family:LoraI;font-style:italic;color:#f3e2ad;line-height:1.25}
+.veil{position:absolute;inset:0;background:radial-gradient(34% 40% at 50% 50%,rgba(9,9,12,.82),rgba(9,9,12,.35) 70%,transparent)}
+.stack{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-family:LoraR;font-weight:500;font-size:74px;line-height:1.08;letter-spacing:-.025em;color:#fff}
+.stack em{font-style:italic;color:#fbbf24}
+.stack span{display:block}
 .foot{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:9.5px;color:#8f8b7d}
 .foot i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fbbf24;margin-right:10px;box-shadow:0 0 10px 2px rgba(251,191,36,.6)}
 </style>
-<div class=card><div class=bg></div><div class=frame></div><i class=sp style="left:70px;top:70px;width:4px;height:4px;opacity:0.8"></i><i class=sp style="left:790px;top:110px;width:3px;height:3px;opacity:0.6"></i><i class=sp style="left:60px;top:400px;width:3px;height:3px;opacity:0.5"></i><i class=sp style="left:800px;top:330px;width:4px;height:4px;opacity:0.8"></i><i class=sp style="left:130px;top:490px;width:3px;height:3px;opacity:0.5"></i><i class=sp style="left:720px;top:480px;width:3px;height:3px;opacity:0.6"></i><i class=sp style="left:400px;top:46px;width:3px;height:3px;opacity:0.5"></i>
-<div class=stack>
- <div class=row><div class="cell l"><div class=ic><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 20s-7-4.4-9-8.6C1.700 8.300 3.600 5 6.800 5c1.800 0 3.200 1 4 2.400h2.400C14 6 15.400 5 17.200 5c3.200 0 5.100 3.300 3.800 6.400C19 15.600 12 20 12 20z" fill="#1a1204"/></svg></div><div class=ic><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 21c4-4.500 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2.500 6.500 6.500 11z"/><circle cx="12" cy="10" r="2.200" fill="#1a1204"/></svg></div></div><div class=w>Together</div><div class="cell r"><div class="pill g"><img src=logo_dark.svg width=34 height=34></div></div></div>
- <div class=row><div class="cell l"><div class="ic c"><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.500 3.500 3.500 14.500 0 18M12 3c-3.500 3.500-3.500 14.500 0 18"/></svg></div><div class="ic c"><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 5h16v11H9l-5 4z"/></svg></div></div><div class=w>We <em>remember</em></div><div class="cell r"><div class=pill><svg width=62 height=22 viewBox="0 0 76 24" fill="none" stroke="#f3e2ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h70M60 3l12 9-12 9"/></svg></div></div></div>
- <div class=row><div class="cell l"><div class="ic c"><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 3c3 3.500 5 6 5 9a5 5 0 0 1-10 0c0-1.800.8-3 2-4 .2 1.500.8 2 1.500 2.300C10 8 10.500 5.500 12 3z" fill="#1a1204"/></svg></div><div class=ic><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="#1a1204"/><circle cx="17.500" cy="16" r="2.500" fill="#1a1204"/></svg></div></div><div class=w><em>Always</em></div><div class="cell r"><div class="pill g"><svg width=44 height=30 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-3-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1 6-4s4-4 6-4a4 4 0 0 1 0 8c-2 0-4-1-6-4z"/></svg></div></div></div>
-</div>
+<div class=card><div class=bg></div><div class=qs><div class=q style="left:46px;top:72px;width:190px;font-size:22px;opacity:0.5">“Still hear him laughing.”</div><div class=q style="left:46px;top:200px;width:190px;font-size:24px;opacity:0.42">“A good soul. Always.”</div><div class=q style="left:46px;top:330px;width:190px;font-size:21px;opacity:0.5">“Late night talks, endless coffee.”</div><div class=q style="left:634px;top:64px;width:180px;font-size:20px;opacity:0.45">“He fixed my bike and never asked for a thing.”</div><div class=q style="left:634px;top:204px;width:180px;font-size:22px;opacity:0.42">“He taught me to stay calm.”</div><div class=q style="left:634px;top:330px;width:180px;font-size:21px;opacity:0.5">“Thank you for everything, Mama.”</div><div class=q style="left:0px;top:40px;width:856px;font-size:20px;opacity:0.4;text-align:center">“Sunday kitchen, radio on.”</div><div class=q style="left:0px;top:436px;width:856px;font-size:19px;opacity:0.38;text-align:center">“She never let anyone leave hungry.”</div></div><div class=veil></div><div class=frame></div>
+<div class=stack><span>Together.</span><span>Remember.</span><span><em>Always.</em></span></div>
 <div class="foot mono"><i></i>Afterglow · Light a memory</div>
 <div class=grain style="background:url(grain.svg);opacity:.4"></div></div>
