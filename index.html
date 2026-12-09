@@ -1339,8 +1339,9 @@ body .dock #pbar.min .pbn{width:34px;margin-left:0;opacity:1;transform:none;poin
 @media(max-width:719px){.sheet{width:min(340px,calc(100vw - 72px))}}
 .stb.work{opacity:.5;pointer-events:none}
 .pmode .shb.stb{display:flex}
-body.placing form#srch{display:block;top:calc(var(--st) + 132px)}
-@media(min-width:720px){body.placing form#srch{top:calc(var(--st) + 84px)}}
+body.placing form#srch{display:block}
+.placing .banner{transition:none;margin:0;max-width:none;right:auto}
+.placing .banner p{flex:1 1 100%}
 #snav{background-repeat:no-repeat;background-image:linear-gradient(180deg,color-mix(in srgb,var(--a,#fbbf24) 16%,var(--sh1)),color-mix(in srgb,var(--a,#fbbf24) 8%,var(--sh2)) 62%)}
 </style>
 </head>
@@ -2604,8 +2605,16 @@ async function autoPlace(ll){
 }
 
 /* Pin placement */
-function startPlacing(){closeSheet();$('#live').classList.remove('show');placing=true;document.body.classList.add('placing');$('#q').value='';sgItems=[];hideSg();$('#srch').classList.add('open');setTimeout(()=>{try{$('#q').focus({preventScroll:true})}catch(e){}},350)}
-function stopPlacing(){placing=false;document.body.classList.remove('placing');$('#srch').classList.remove('open');hideSg();if(tmp&&!$('#form').classList.contains('show')){map.removeLayer(tmp);tmp=null}}
+function bannerFollow(){
+  const b=document.querySelector('.banner');if(!b)return;
+  if(!placing){b.style.cssText='';return}
+  const f=$('#srch'),sg=$('#sg'),sc=f.querySelector('.scb').getBoundingClientRect();
+  const bot=sg&&sg.classList.contains('on')?sg.getBoundingClientRect().bottom:sc.bottom;
+  b.style.left=sc.left+'px';b.style.width=sc.width+'px';b.style.top=(bot+10)+'px';
+  requestAnimationFrame(bannerFollow);
+}
+function startPlacing(){closeSheet();$('#live').classList.remove('show');placing=true;document.body.classList.add('placing');$('#q').value='';sgItems=[];hideSg();$('#srch').classList.add('open');requestAnimationFrame(bannerFollow);setTimeout(()=>{try{$('#q').focus({preventScroll:true})}catch(e){}},350)}
+function stopPlacing(){placing=false;document.body.classList.remove('placing');bannerFollow();$('#srch').classList.remove('open');hideSg();if(tmp&&!$('#form').classList.contains('show')){map.removeLayer(tmp);tmp=null}}
 function dropPin(ll){
   pick=ll;if(tmp)map.removeLayer(tmp);
   tmp=L.marker(ll,{icon:pinIcon('#ffffff','tmp'),interactive:false}).addTo(map);
