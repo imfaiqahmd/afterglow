@@ -1,20 +1,22 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
 .card{width:794px;height:1123px;background:#07070a}
-.halo{position:absolute;left:-100px;top:150px;width:994px;height:900px;background:radial-gradient(50% 50% at 50% 52%,rgba(251,191,36,.30),rgba(251,191,36,.10) 45%,transparent 72%)}
-.halo2{position:absolute;left:150px;top:620px;width:494px;height:300px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,150,.22),transparent 70%)}
-.sil{position:absolute;left:137px;top:200px;width:520px;color:#fbbf24;filter:drop-shadow(0 0 22px rgba(251,191,36,.45))}
+.win{position:absolute;left:77px;top:150px;width:640px;height:700px;border-radius:4px;overflow:hidden;background:radial-gradient(70% 60% at 52% 38%,#e8aa2e 0,#a8721a 38%,#4a3010 70%,#17100a 100%)}
+.win:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(7,7,10,.85)}
+.sil{position:absolute;left:50px;top:60px;width:540px;filter:blur(2.2px)}
 .sil svg{display:block;width:100%;height:auto;overflow:visible}
-.ground{position:absolute;left:157px;width:480px;top:764px;height:2px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.6),transparent)}
+.sil2{filter:blur(14px);opacity:.5}
 .logo{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:26px}
 .logo img{width:34px;height:34px}
-.cap{position:absolute;left:0;right:0;top:850px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
+.cap{position:absolute;left:0;right:0;top:905px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
 .cap em{font-family:LoraI;font-style:italic;color:#fbbf24}
 .mark{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:10.5px;color:#8a7a52}
-</style><div class=card><div class=halo></div><div class=halo2></div>
-<div class=sil><svg viewBox="0 0 460 520" fill="url(#g)"><defs><linearGradient id=g x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#ffe08a"/><stop offset=.55 stop-color="#fbbf24"/><stop offset=1 stop-color="#c98408"/></linearGradient></defs><g transform="translate(230 0)"><circle cx="0" cy="38" r="25"/><path d="M-10 58H10L12 82H-12Z"/><path d="M-44 96Q-44 78 -24 76L24 76Q44 78 44 96L40 262Q0 272 -40 262Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M-52 100L-60 236" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="23" fill="none"/><ellipse cx="-61" cy="252" rx="11" ry="15"/><path d="M52 100L60 236" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="23" fill="none"/><ellipse cx="61" cy="252" rx="11" ry="15"/><path d="M-20 262L-24 478" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="36" fill="none"/><path d="M20 262L24 478" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="36" fill="none"/><path d="M-42 478H-8L-4 498H-52Q-52 484 -42 478Z"/><path d="M42 478H8L4 498H52Q52 484 42 478Z"/></g></svg></div>
-<div class=ground></div>
+</style><div class=card><div class=win>
+<div class=sil style="opacity:.0"></div>
+<div class="sil sil2"><svg viewBox="0 0 460 500" fill="#07070a"><path d="M160 118C150 52 212 28 252 56C274 72 274 100 268 120L282 152L268 158L271 170L266 177L270 186L264 199L254 211L242 217L240 240C276 252 332 272 366 330L384 500H36L56 340C84 284 140 262 176 246L180 212C168 194 160 160 160 118Z"/></svg></div>
+<div class=sil><svg viewBox="0 0 460 500" fill="#07070a"><path d="M160 118C150 52 212 28 252 56C274 72 274 100 268 120L282 152L268 158L271 170L266 177L270 186L264 199L254 211L242 217L240 240C276 252 332 272 366 330L384 500H36L56 340C84 284 140 262 176 246L180 212C168 194 160 160 160 118Z"/></svg></div>
+<div class=grain style="background:url(../grain.svg);opacity:.5"></div></div>
 <div class="logo wm"><img src=../logo.svg><span>After<b>glow</b></span></div>
 <div class=cap>Some light never <em>goes out.</em></div>
 <div class="mark mono">Light a memory</div>
-<div class=grain style="background:url(../grain.svg);opacity:.4"></div></div>
+<div class=grain style="background:url(../grain.svg);opacity:.35"></div></div>

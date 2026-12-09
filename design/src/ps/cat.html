@@ -1,25 +1,24 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
 .card{width:794px;height:1123px;background:#07070a}
-.halo{position:absolute;left:-100px;top:150px;width:994px;height:900px;background:radial-gradient(50% 50% at 50% 52%,rgba(251,191,36,.30),rgba(251,191,36,.10) 45%,transparent 72%)}
-.halo2{position:absolute;left:150px;top:620px;width:494px;height:300px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,150,.22),transparent 70%)}
-.sil{position:absolute;left:137px;top:200px;width:520px;color:#fbbf24;filter:drop-shadow(0 0 22px rgba(251,191,36,.45))}
+.win{position:absolute;left:77px;top:150px;width:640px;height:700px;border-radius:4px;overflow:hidden;background:radial-gradient(70% 60% at 52% 38%,#e8aa2e 0,#a8721a 38%,#4a3010 70%,#17100a 100%)}
+.win:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(7,7,10,.85)}
+.sil{position:absolute;left:50px;top:60px;width:540px;filter:blur(2.2px)}
 .sil svg{display:block;width:100%;height:auto;overflow:visible}
-.ground{position:absolute;left:157px;width:480px;top:764px;height:2px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.6),transparent)}
+.sil2{filter:blur(14px);opacity:.5}
 .logo{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:26px}
 .logo img{width:34px;height:34px}
-.cap{position:absolute;left:0;right:0;top:850px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
+.cap{position:absolute;left:0;right:0;top:905px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
 .cap em{font-family:LoraI;font-style:italic;color:#fbbf24}
 .mark{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:10.5px;color:#8a7a52}
-</style><div class=card><div class=halo></div><div class=halo2></div>
-<div class=sil><svg viewBox="0 0 460 520" fill="url(#g)"><defs><linearGradient id=g x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#ffe08a"/><stop offset=.55 stop-color="#fbbf24"/><stop offset=1 stop-color="#c98408"/></linearGradient></defs><g>
-<path d="M192 96L194 18Q198 10 206 16L248 62Z"/><path d="M250 62L292 16Q300 10 304 18L306 96Z"/>
-<ellipse cx="249" cy="104" rx="62" ry="56"/>
-<path d="M214 144Q150 220 140 340Q132 470 176 500H318Q350 496 346 462Q338 420 318 392Q304 300 292 144Z"/>
-<path d="M326 486Q420 500 430 410Q438 340 392 316" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="26" fill="none"/>
-</g></svg></div>
-<div class=ground></div>
+</style><div class=card><div class=win>
+<div class=sil style="opacity:.0"></div>
+<div class="sil sil2"><svg viewBox="0 0 460 500" fill="#07070a"><path d="M120 500C112 400 140 330 200 300C190 290 184 270 188 246C192 214 186 190 190 170L184 96L226 134C246 126 274 126 294 134L338 98L336 172C348 192 352 216 336 240L372 256L338 262C346 276 340 296 322 306C348 340 366 410 360 500Z"/>
+<path d="M340 214L420 196M342 224L424 232M340 234L412 262M120 400" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/></svg></div>
+<div class=sil><svg viewBox="0 0 460 500" fill="#07070a"><path d="M120 500C112 400 140 330 200 300C190 290 184 270 188 246C192 214 186 190 190 170L184 96L226 134C246 126 274 126 294 134L338 98L336 172C348 192 352 216 336 240L372 256L338 262C346 276 340 296 322 306C348 340 366 410 360 500Z"/>
+<path d="M340 214L420 196M342 224L424 232M340 234L412 262M120 400" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/></svg></div>
+<div class=grain style="background:url(../grain.svg);opacity:.5"></div></div>
 <div class="logo wm"><img src=../logo.svg><span>After<b>glow</b></span></div>
 <div class=cap>Small paws. <em>Lasting light.</em></div>
 <div class="mark mono">Light a memory</div>
-<div class=grain style="background:url(../grain.svg);opacity:.4"></div></div>
+<div class=grain style="background:url(../grain.svg);opacity:.35"></div></div>

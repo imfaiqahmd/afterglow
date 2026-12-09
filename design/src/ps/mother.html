@@ -1,20 +1,24 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
 .card{width:794px;height:1123px;background:#07070a}
-.halo{position:absolute;left:-100px;top:150px;width:994px;height:900px;background:radial-gradient(50% 50% at 50% 52%,rgba(251,191,36,.30),rgba(251,191,36,.10) 45%,transparent 72%)}
-.halo2{position:absolute;left:150px;top:620px;width:494px;height:300px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,150,.22),transparent 70%)}
-.sil{position:absolute;left:137px;top:200px;width:520px;color:#fbbf24;filter:drop-shadow(0 0 22px rgba(251,191,36,.45))}
+.win{position:absolute;left:77px;top:150px;width:640px;height:700px;border-radius:4px;overflow:hidden;background:radial-gradient(70% 60% at 52% 38%,#e8aa2e 0,#a8721a 38%,#4a3010 70%,#17100a 100%)}
+.win:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px rgba(7,7,10,.85)}
+.sil{position:absolute;left:-30px;top:120px;width:700px;filter:blur(2.2px)}
 .sil svg{display:block;width:100%;height:auto;overflow:visible}
-.ground{position:absolute;left:157px;width:480px;top:764px;height:2px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.6),transparent)}
+.sil2{filter:blur(14px);opacity:.5}
 .logo{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:26px}
 .logo img{width:34px;height:34px}
-.cap{position:absolute;left:0;right:0;top:850px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
+.cap{position:absolute;left:0;right:0;top:905px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
 .cap em{font-family:LoraI;font-style:italic;color:#fbbf24}
 .mark{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:10.5px;color:#8a7a52}
-</style><div class=card><div class=halo></div><div class=halo2></div>
-<div class=sil><svg viewBox="0 0 460 520" fill="url(#g)"><defs><linearGradient id=g x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#ffe08a"/><stop offset=.55 stop-color="#fbbf24"/><stop offset=1 stop-color="#c98408"/></linearGradient></defs><g transform="translate(150 0)"><circle cx="0" cy="40" r="23"/><path d="M-24 34Q-30 24 -22 12Q0 -4 22 12Q30 24 24 34L26 96Q10 100 0 88Q-10 100 -26 96Z"/><path d="M-8 58H8L10 82H-10Z"/><path d="M-32 94Q-32 80 -16 78L16 78Q32 80 32 94L26 178L66 372Q0 384 -66 372L-26 178Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M-38 98L-48 212" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" fill="none"/><ellipse cx="-49" cy="226" rx="9" ry="13"/><path d="M38 98L66 200" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" fill="none"/><ellipse cx="70" cy="214" rx="9" ry="12"/><path d="M-14 372L-16 486" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="19" fill="none"/><path d="M14 372L16 486" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="19" fill="none"/><path d="M-26 484H-7L-4 498H-34Q-34 488 -26 484Z"/><path d="M26 484H7L4 498H34Q34 488 26 484Z"/></g><g transform="translate(272 498)"><circle cx="0" cy="-236" r="23"/><path d="M-6 -214H6V-202H-6Z"/><path d="M-24 -196Q0 -206 24 -196L22 -108H-22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M-9 -110L-10 -10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="15" fill="none"/><path d="M9 -110L10 -10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="15" fill="none"/><path d="M-18 -10H-3L0 2H-26Z"/><path d="M18 -10H3L0 2H26Z"/><path d="M-20 -190L-60 -246" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="13" fill="none"/></g></svg></div>
-<div class=ground></div>
+</style><div class=card><div class=win>
+<div class=sil style="opacity:.0"></div>
+<div class="sil sil2"><svg viewBox="0 0 760 500" fill="#07070a"><path d="M142 118C140 56 196 30 238 52C262 64 268 96 262 120L274 150L263 155L266 166L261 172L265 181L258 195L248 207L238 213L238 238C262 262 312 276 348 334L372 500H44L70 346C92 292 138 272 170 250L176 214C168 238 160 262 150 292C138 326 112 330 100 338C128 292 136 214 142 118Z"/>
+<path d="M150 90C170 40 230 36 250 70L262 120L220 120C200 100 170 96 150 130Z" /><g transform="translate(660 130) scale(-.8 .8)"><path d="M146 150C142 100 188 84 224 104C244 116 246 142 240 160L250 186L240 190L243 200L238 205L241 213L234 224L224 232L212 237L212 258C232 270 262 280 280 320L290 500H70L82 330C98 290 136 274 160 262L164 230C152 214 148 180 146 150Z"/></g></svg></div>
+<div class=sil><svg viewBox="0 0 760 500" fill="#07070a"><path d="M142 118C140 56 196 30 238 52C262 64 268 96 262 120L274 150L263 155L266 166L261 172L265 181L258 195L248 207L238 213L238 238C262 262 312 276 348 334L372 500H44L70 346C92 292 138 272 170 250L176 214C168 238 160 262 150 292C138 326 112 330 100 338C128 292 136 214 142 118Z"/>
+<path d="M150 90C170 40 230 36 250 70L262 120L220 120C200 100 170 96 150 130Z" /><g transform="translate(660 130) scale(-.8 .8)"><path d="M146 150C142 100 188 84 224 104C244 116 246 142 240 160L250 186L240 190L243 200L238 205L241 213L234 224L224 232L212 237L212 258C232 270 262 280 280 320L290 500H70L82 330C98 290 136 274 160 262L164 230C152 214 148 180 146 150Z"/></g></svg></div>
+<div class=grain style="background:url(../grain.svg);opacity:.5"></div></div>
 <div class="logo wm"><img src=../logo.svg><span>After<b>glow</b></span></div>
 <div class=cap>Her light <em>became ours.</em></div>
 <div class="mark mono">Light a memory</div>
-<div class=grain style="background:url(../grain.svg);opacity:.4"></div></div>
+<div class=grain style="background:url(../grain.svg);opacity:.35"></div></div>
