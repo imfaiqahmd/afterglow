@@ -25,8 +25,8 @@ p.lead{color:var(--mut);max-width:560px;margin-bottom:26px}
 .stage{aspect-ratio:16/10;height:auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 60% at 50% 50%,rgba(251,191,36,.08),transparent)}
 .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(7,7,10,.65);color:var(--gold);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
-.arrow:hover{border-color:var(--gold)}.prev{left:14px}.next{right:14px}
+.arrow{transition:opacity .6s;position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(7,7,10,.65);color:var(--gold);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.arrow:hover{border-color:var(--gold)}.show.idle .arrow{opacity:0;pointer-events:none}.prev{left:14px}.next{right:14px}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--line);gap:14px;flex-wrap:wrap}
 .cap{font-size:15px}.cap small{display:block;color:var(--mut);font-size:12px}
 .bar a{color:var(--gold);font-size:12px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:99px}
@@ -84,7 +84,6 @@ const slides=[
  ['img/poster-a4.jpg','A4 poster · Dark','Light a memory.'],
  ['img/poster-bus-stop.jpg','A4 poster at a bus stop','Night photo mockup'],
  ['img/bento-banner.jpg','Feature banner','Bento layout'],
- ['img/banner-browser.jpg','Feature banner in browser','Mockup'],
  ['img/nfc-flat-lay.jpg','NFC cards · Flat lay','Landscape and vertical']
 ];
 let i=0;const si=document.getElementById('si'),sc=document.getElementById('sc'),dl=document.getElementById('dl'),th=document.getElementById('th');
@@ -97,6 +96,9 @@ addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowR
 let x0=null;const st=document.querySelector('.stage');st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
 go(0);
+let tm;const ssEl=document.getElementById('ss');
+function wake(){ssEl.classList.remove('idle');clearTimeout(tm);tm=setTimeout(()=>ssEl.classList.add('idle'),2000)}
+['mousemove','touchstart','click'].forEach(e=>ssEl.addEventListener(e,wake,{passive:true}));addEventListener('keydown',wake);wake();
 </script>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
