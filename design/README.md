@@ -44,3 +44,8 @@ New in this round: `posters/poster-dark.png` (gold + grey hands with glow), `moc
 3 circle + 2 rounded-square, transparent PNG 1800 x 1800 in `stickers/`.
 
 <img src="stickers/preview.jpg" width="760">
+
+## Brand kit (bento, 2400 x 1350)
+<img src="banner/brand-kit.png" width="900">
+
+Source: `src/brand.html`.

@@ -1,0 +1,78 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+:root{--g:#fbbf24;--ink:#f4f1e8;--mut:#a9a597;--tile:#101013}
+.card{width:1600px;height:900px;background:#060608;position:relative;overflow:hidden}
+.bg{position:absolute;inset:0;background:radial-gradient(50% 60% at 18% 0%,rgba(251,191,36,.10),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(251,191,36,.07),transparent 70%)}
+.grid{position:absolute;inset:32px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:16px}
+.t{position:relative;overflow:hidden;border-radius:30px;background:var(--tile);border:1px solid rgba(255,255,255,.08)}
+.pad{position:absolute;inset:0;padding:26px 28px}
+.lab{font-size:10.5px;color:var(--g)}
+h3{font-weight:500;font-size:25px;letter-spacing:-.02em;line-height:1.12;margin-top:10px}
+h3 em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g)}
+.H{grid-column:1/3;grid-row:1/3}.L{grid-column:3;grid-row:1}.G{grid-column:3;grid-row:2}.C{grid-column:4;grid-row:1/3}.T{grid-column:1/3;grid-row:3}.S{grid-column:3/5;grid-row:3}
+/* hero */
+.H .rings{position:absolute;left:50%;top:44%;width:720px;height:720px;transform:translate(-50%,-50%);opacity:.9;-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 96%)}
+.H .halo{position:absolute;left:50%;top:44%;width:760px;height:760px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(251,191,36,.30),rgba(251,191,36,0) 66%)}
+.H .orb{position:absolute;left:50%;top:44%;width:190px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3c9 0,#fcd34d 38%,#f0a912 72%,#b8760a 100%);box-shadow:inset -10px -14px 30px rgba(120,60,0,.35),0 0 90px rgba(251,191,36,.5)}
+.H .orb img{position:absolute;inset:18%;width:64%;height:64%}
+.H .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,8,.95) 0,rgba(6,6,8,.6) 24%,transparent 46%)}
+.H .big{position:absolute;left:36px;bottom:58px;font-size:84px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.H .big b{font-weight:300;color:var(--g)}
+.H .sub{position:absolute;left:38px;bottom:30px;line-height:1;font-size:15px;color:#cfcabb;font-weight:300}
+.H .tag{position:absolute;right:34px;bottom:30px;line-height:1}
+/* logo */
+.L .row{display:flex;align-items:center;gap:18px;position:absolute;left:28px;bottom:34px}
+.ib{width:76px;height:76px;border-radius:23px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fcd34d,#d98a0b);box-shadow:0 8px 26px rgba(251,191,36,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.ib img{width:68%;height:68%}
+.ic{width:76px;height:76px;border-radius:23px;display:flex;align-items:center;justify-content:center;background:#08080b;border:1px solid rgba(251,191,36,.35)}
+.ic img{width:62%;height:62%}
+.wm{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:400;letter-spacing:-.01em}.wm img{width:32px;height:32px}.wm b{color:var(--g);font-weight:400}
+/* glow */
+.G .orb2{position:absolute;right:-10px;top:-10px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95) 0,rgba(251,191,36,.5) 14%,rgba(251,191,36,.16) 36%,rgba(251,191,36,0) 66%)}
+.G .grad{position:absolute;left:28px;right:28px;bottom:26px;height:54px;border-radius:16px;background:linear-gradient(90deg,#ffe9a8,#fbbf24 45%,#d98a0b);box-shadow:0 0 30px rgba(251,191,36,.3)}
+.G .gl{position:absolute;left:28px;bottom:90px;font-size:12px;color:var(--mut)}
+/* colour */
+.C .pad{padding:26px 22px 22px;display:flex;flex-direction:column}
+.sw{flex:1;display:flex;margin-top:12px;gap:14px;align-items:stretch;min-height:0}
+.sw:first-of-type{margin-top:14px}
+.chipc{width:84px;border-radius:18px;flex:none;border:1px solid rgba(255,255,255,.12)}
+.sw .n{align-self:center}.sw b{display:block;font-size:17px;font-weight:500;letter-spacing:-.01em}.sw span{display:block;font-family:PM;font-size:10.5px;letter-spacing:.08em;color:var(--mut);margin-top:5px;line-height:1.5}
+/* type */
+.T .cols{position:absolute;left:28px;right:28px;top:62px;bottom:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ty{border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);position:relative;padding:18px 20px}
+.ty .aa{font-size:84px;line-height:1;letter-spacing:-.04em}
+.ty .nm{position:absolute;left:20px;bottom:46px;font-size:17px;font-weight:500}
+.ty .rl{position:absolute;left:20px;bottom:20px;font-size:10px;color:var(--mut)}
+.ty .sm{font-size:12px;color:var(--mut);position:absolute;right:20px;top:20px;font-family:PM;letter-spacing:.14em}
+/* signature */
+.S .cells{position:absolute;left:28px;right:28px;top:62px;bottom:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cell{border-radius:22px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#08080b}
+.cell .cap{position:absolute;left:14px;bottom:12px;font-size:9.5px;color:#cdbf95;z-index:3}
+.cell .gr{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.9;background:url(grain.svg)}
+</style>
+<body><div class=card><div class=bg></div>
+<div class=grid>
+ <div class="t H"><img class=rings src=stk/rings_cc.svg><div class=halo></div><div class=orb><img src=logo_dark.svg></div><div class=veil></div>
+  <div class=pad><div class="lab mono">Brand kit · 2026</div></div>
+  <div class=big>After<b>glow</b></div><div class=sub>Light a memory. Leave it on the map.</div><div class="tag mono lab" style="font-size:10.5px">Black · Gold · Light</div></div>
+ <div class="t L"><div class=pad><div class="lab mono">Logo</div></div>
+  <div class=row><div class=ib><img src=logo_dark.svg></div><div class=ic><img src=logo.svg></div><div class=wm><img src=logo.svg><span>After<b>glow</b></span></div></div></div>
+ <div class="t G"><div class=orb2></div><div class=pad><div class="lab mono">Glow</div></div><div class=gl>Soft gold, never flat</div><div class=grad></div></div>
+ <div class="t C"><div class=pad><div class="lab mono">Colour</div>
+  <div class=sw><div class=chipc style="background:#07070a"></div><div class=n><b>Night</b><span>#07070A<br>7 · 7 · 10</span></div></div>
+  <div class=sw><div class=chipc style="background:linear-gradient(135deg,#fcd34d,#fbbf24 50%,#d98a0b)"></div><div class=n><b>Gold</b><span>#FBBF24<br>251 · 191 · 36</span></div></div>
+  <div class=sw><div class=chipc style="background:#ffe9a8"></div><div class=n><b>Glow</b><span>#FFE9A8<br>255 · 233 · 168</span></div></div>
+  <div class=sw><div class=chipc style="background:#f3e2ad"></div><div class=n><b>Cream</b><span>#F3E2AD<br>243 · 226 · 173</span></div></div>
+  <div class=sw><div class=chipc style="background:linear-gradient(135deg,#e8e8ec,#9b9ba3)"></div><div class=n><b>Silver</b><span>#C9C9CF<br>201 · 201 · 207</span></div></div>
+  <div class=sw><div class=chipc style="background:#f4f1e8"></div><div class=n><b>Ink</b><span>#F4F1E8<br>244 · 241 · 232</span></div></div></div></div>
+ <div class="t T"><div class=pad><div class="lab mono">Typography</div></div><div class=cols>
+  <div class=ty><div class=sm>HEADLINES</div><div class=aa style="font-family:HG;font-weight:300;margin-top:6px">Aa</div><div class=nm>Hanken Grotesk</div><div class="rl mono">Light 300 · headlines</div></div>
+  <div class=ty><div class=sm>LABELS</div><div class=aa style="font-family:PM;font-size:68px;margin-top:12px;letter-spacing:-.02em">Aa</div><div class=nm>IBM Plex Mono</div><div class="rl mono">Small caps · tracked</div></div>
+  <div class=ty><div class=sm>ACCENT</div><div class=aa style="font-family:LoraI;font-style:italic;color:var(--g);margin-top:6px">Aa</div><div class=nm>Lora Italic</div><div class="rl mono">Gold accent words</div></div></div></div>
+ <div class="t S"><div class=pad><div class="lab mono">Signature elements</div></div><div class=cells>
+  <div class=cell><img src=hands_duo.png style="position:absolute;width:330px;left:-96px;top:12px"><div style="position:absolute;left:34px;top:60px;width:130px;height:130px;background:radial-gradient(circle,rgba(255,236,170,.9) 0,rgba(251,191,36,.4) 16%,rgba(251,191,36,0) 66%)"></div><div class=gr></div><div class="cap mono">Hands</div></div>
+  <div class=cell><img src=stk/rings_cc.svg style="position:absolute;width:300px;left:-80px;top:-60px;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 98%)"><div style="position:absolute;left:50%;top:42%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3c9,#fcd34d 38%,#f0a912 72%,#b8760a);box-shadow:0 0 30px rgba(251,191,36,.5)"></div><div class="cap mono">Wave rings</div></div>
+  <div class=cell style="background:radial-gradient(80% 70% at 30% 25%,rgba(251,191,36,.28),#0c0b0a 70%)"><div class=gr style="opacity:.7;mix-blend-mode:overlay"></div><div class="cap mono">Grain</div></div>
+  <div class=cell style="display:flex;align-items:center;justify-content:center"><div class=ib style="width:78px;height:78px;border-radius:24px"><img src=logo_dark.svg></div><div class="cap mono">Gold icon box</div></div>
+ </div></div>
+</div></div>
