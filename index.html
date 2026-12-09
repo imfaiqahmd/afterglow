@@ -766,6 +766,8 @@ select.in option{background:var(--sh1);color:var(--ink)}
 .in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.2)}
 textarea.in{resize:vertical;min-height:110px}
 .hint{font-size:11.5px;color:var(--mute);margin-top:5px}
+.cpd{color:var(--gold);font-size:14px;font-weight:700;text-align:center;margin:12px 0 0;transition:opacity .5s;animation:cpIn .4s var(--ease) both}
+@keyframes cpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .pv{margin-top:10px}.pv iframe{margin-bottom:0}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw input{position:absolute;opacity:0}
@@ -785,7 +787,8 @@ textarea.in{resize:vertical;min-height:110px}
 .pin:hover i{transform:scale(1.45)}
 .pin b{position:absolute;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--c);opacity:0;animation:ring 3.6s var(--d,0s) infinite cubic-bezier(.22,1,.36,1);pointer-events:none}
 .pin.tmp i{background:var(--ink)}
-#aura{position:fixed;inset:0;z-index:1150;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+#aura{position:fixed;inset:0;z-index:1150;pointer-events:none;opacity:0}
+
 #toast{position:fixed;z-index:1300;left:50%;bottom:calc(var(--sb) + 150px);transform:translateX(-50%);padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease);max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 body.sheeted .dock{opacity:0;pointer-events:none}
@@ -1463,7 +1466,7 @@ body.placing form#srch{display:block}
     <h2 id="sh-t" style="margin-bottom:6px"></h2>
     <p class="meta" id="sh-n" style="margin-bottom:16px"></p>
     
-    <input id="sh-l" class="lh" readonly aria-hidden="true" tabindex="-1"><button class="btn gold" style="width:100%;min-height:52px;font-size:16px" onclick="copyLink()" data-i="shCopy"></button>
+    <input id="sh-l" class="lh" readonly aria-hidden="true" tabindex="-1"><button class="btn gold" style="width:100%;min-height:52px;font-size:16px" onclick="copyLink(this)" data-i="shCopy"></button>
     
     <p class="hint" data-i="shHint"></p>
   </div>
@@ -1492,7 +1495,7 @@ body.placing form#srch{display:block}
     <div class="qrbox" id="ps-qr"></div>
     <p class="hint" id="ps-note"></p>
     <input id="ps-l" class="lh" readonly aria-hidden="true" tabindex="-1">
-    <div class="hact"><button class="btn ghost" style="border:1px solid var(--line)" onclick="downloadQR()" data-i="psDl"></button><button class="btn gold" onclick="copyMapLink()" data-i="shCopy"></button></div>
+    <div class="hact"><button class="btn ghost" style="border:1px solid var(--line)" onclick="downloadQR()" data-i="psDl"></button><button class="btn gold" onclick="copyMapLink(this)" data-i="shCopy"></button></div>
     <p class="hint" style="margin-top:12px" data-i="psPriv"></p>
   </div>
 </div>
@@ -1715,7 +1718,12 @@ function openShare(id,fresh){
   $('#share').classList.add('show');
 }
 function closeShare(){$('#share').classList.remove('show')}
-function copyLink(){
+function copiedNote(btn){
+  try{const host=btn.parentNode.classList.contains('hact')?btn.parentNode:btn;const old=host.parentNode.querySelector('.cpd');if(old)old.remove();
+  const p=document.createElement('p');p.className='cpd';p.setAttribute('role','status');p.textContent='✓ '+t('shCopied');host.insertAdjacentElement('afterend',p);setTimeout(()=>{p.style.opacity=0;setTimeout(()=>p.remove(),500)},2600)}catch(e){}
+}
+function copyLink(btn){
+  if(btn)copiedNote(btn);
   const i=$('#sh-l');i.select();i.setSelectionRange(0,99999);
   const ok=()=>toast(t('shCopied')),old=()=>{try{document.execCommand('copy');ok()}catch(e){}};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(i.value).then(ok,old);else old();
@@ -2138,8 +2146,9 @@ function lightUp(id){
   m.lights++;if(pmap&&pmap.mem.includes(m)){if(!pview)saveMaps()}else save();chime();if(m.remote&&DB())sb('rpc/light_up',{method:'POST',body:JSON.stringify({p_id:m.id})}).catch(()=>{});$('#lc').textContent=`${t('light')} · ${t('lit').replace('{n}',m.lights)}`;aura(m.color);
 }
 function aura(c){
-  const a=$('#aura');a.style.background=`radial-gradient(circle at center,${c}bb 0%,${c}33 45%,transparent 75%)`;a.style.opacity=1;
-  setTimeout(()=>a.style.opacity=0,900);
+  const a=$('#aura');a.style.background=`radial-gradient(circle at center,${c}bb 0%,${c}33 45%,transparent 75%)`;const st=performance.now(),D=2600,e=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;a.style.opacity=0;a.style.transform='scale(.7)';
+  (function step(n){const k=Math.min(1,(n-st)/D),o=k<.38?e(k/.38):1-e((k-.38)/.62);a.style.opacity=o;a.style.transform='scale('+(.7+.42*k)+')';if(k<1)requestAnimationFrame(step);else{a.style.opacity=0;a.style.transform=''}})(st)
+  ;
 }
 
 /* All memories list */
@@ -2578,7 +2587,8 @@ function drawQR(url){
   }catch(e){note.textContent=t(typeof qrcode==='undefined'?'psNoQR':'psBig')}
 }
 function downloadQR(){if(!psCv)return;const a=document.createElement('a');a.href=psCv.toDataURL('image/png');a.download='afterglow-map.png';document.body.appendChild(a);a.click();a.remove()}
-function copyMapLink(){
+function copyMapLink(btn){
+  if(btn)copiedNote(btn);
   const i=$('#ps-l');i.select();i.setSelectionRange(0,999999);
   const ok=()=>toast(t('shCopied')),old=()=>{try{document.execCommand('copy');ok()}catch(e){}};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(i.value).then(ok,old);else old();
