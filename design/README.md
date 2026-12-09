@@ -19,8 +19,6 @@ Soft silhouette series in the amber theme. Caption under each figure.
 
 | Man | Woman | Father | Mother |
 |---|---|---|---|
-| <img src="posters/silhouette-man.png" width="210"> | <img src="posters/silhouette-woman.png" width="210"> | <img src="posters/silhouette-father.png" width="210"> | <img src="posters/silhouette-mother.png" width="210"> |
-
 | Cat | Dog | Hands (light) | Hands (dark) |
 |---|---|---|---|
 | <img src="posters/silhouette-cat.png" width="210"> | <img src="posters/silhouette-dog.png" width="210"> |   |   |
@@ -33,9 +31,6 @@ Soft silhouette series in the amber theme. Caption under each figure.
 
 <img src="mockups/nfc-cards-pattern-backs.jpg" width="440"> <img src="mockups/nfc-cards-hands-fronts.jpg" width="440">
 <img src="mockups/nfc-cards-flat-lay.jpg" width="440"> <img src="mockups/banner-in-browser.jpg" width="440">
-<img src="mockups/poster-series-on-wall.jpg" width="440"> <img src="mockups/poster-series-gallery.jpg" width="440">
-<img src="mockups/poster-series-printed.jpg" width="440">
-
 ## Other folders
 - `stickers/`: older circle and rounded sticker sets (still the old hand artwork, to be redone).
 - `src/`: HTML sources, hand cut-outs, pattern generator, render script.
