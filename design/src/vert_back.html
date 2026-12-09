@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+.card{width:540px;height:856px}
+.bg{position:absolute;inset:0;background:radial-gradient(70% 45% at 65% 38%,rgba(251,191,36,.20),rgba(251,191,36,0) 62%),radial-gradient(60% 30% at 0% 100%,rgba(251,191,36,.07),transparent 70%),#08080b}
+.waves{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 72%);mask-image:linear-gradient(180deg,#000 38%,transparent 72%)}
+.halo{position:absolute;left:150px;top:130px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.55) 0,rgba(251,191,36,.28) 18%,rgba(251,191,36,.10) 38%,rgba(251,191,36,0) 68%)}
+.orb{position:absolute;left:294px;top:274px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3c9 0,#fcd34d 38%,#f0a912 72%,#b8760a 100%);box-shadow:inset -8px -10px 22px rgba(120,60,0,.35)}
+.orb img{position:absolute;inset:20px;width:72px;height:72px}
+.tag{position:absolute;left:44px;top:46px;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.tag i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 12px 2px rgba(251,191,36,.7)}
+.quote{position:absolute;left:44px;top:566px;width:360px;font-size:20px;font-weight:300;line-height:1.52;color:#ebe7da}
+.rule{position:absolute;left:44px;top:716px;width:90px;border-top:1px solid rgba(251,191,36,.28);padding-top:14px;font-size:9.5px;color:#8f8b7d;white-space:nowrap}
+.foot{position:absolute;left:44px;bottom:40px;font-size:9.5px;color:#a9a597;display:flex;align-items:center;gap:12px}
+.foot svg{width:22px;height:22px}
+.qr{position:absolute;right:44px;bottom:38px;width:74px;height:74px;padding:7px;border-radius:12px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.04)}
+.qr img{width:100%;height:100%}
+</style>
+<div class=card>
+ <div class=bg></div><img class=waves src=waves_vert.svg>
+ <div class=halo></div><div class=orb><img src=logo_dark.svg></div>
+ <div class=tag><i></i>Light a memory</div>
+ <div class=quote>Jason was a good soul, always the first to help and the last to leave. We want to share his good memories with everyone he touched.</div>
+ <div class="rule mono">52.5200° N · 13.4050° E</div>
+ <div class="foot mono"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M10.5 6a8.5 8.5 0 0 1 0 12"/><path d="M14 3.5a12 12 0 0 1 0 17"/></svg>Tap or scan<br>his private map</div>
+ <div class=qr><img src=qr-gold.svg></div>
+ <div class=grain style="background:url(grain.svg)"></div>
+</div>

@@ -1,0 +1,89 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+:root{--g:#fbbf24;--ink:#f4f1e8;--mut:#a9a597;--tile:#101013}
+.card{width:1600px;height:900px;background:#060608}
+.bg{position:absolute;inset:0;background:radial-gradient(50% 60% at 18% 0%,rgba(251,191,36,.10),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(251,191,36,.07),transparent 70%)}
+.grid{position:absolute;inset:32px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:16px}
+.t{position:relative;overflow:hidden;border-radius:30px;background:var(--tile);border:1px solid rgba(255,255,255,.08)}
+.pad{position:absolute;inset:0;padding:26px 28px}
+.lab{font-size:10.5px;color:var(--g)}
+h3{font-weight:500;font-size:25px;letter-spacing:-.02em;line-height:1.12;margin-top:10px}
+h3 em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g)}
+p{font-size:14.5px;line-height:1.45;color:var(--mut);margin-top:10px;font-weight:300}
+svg{display:block}
+/* A */
+.A{grid-column:1/3;grid-row:1/3}.B{grid-column:3;grid-row:1}.C{grid-column:3;grid-row:2}.D{grid-column:4;grid-row:1/3}.G{grid-column:1/3;grid-row:3}.E{grid-column:3;grid-row:3}.F{grid-column:4;grid-row:3}
+.A .map{position:absolute;inset:0;background:url(map_dark.jpg) -270px -136px/1500px auto}
+.A .ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,8,.96) 0,rgba(6,6,8,.78) 30%,rgba(6,6,8,.0) 62%),linear-gradient(90deg,rgba(6,6,8,.5),transparent 50%)}
+.A .logo{display:flex;align-items:center;gap:10px;font-size:22px}
+.A .logo img{width:30px;height:30px}
+.A .big{position:absolute;left:34px;bottom:96px;font-size:64px;font-weight:300;letter-spacing:-.035em;line-height:1}
+.A .big em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g);letter-spacing:-.02em}
+.A .sub{position:absolute;left:36px;bottom:50px;font-size:17px;color:#cfcabb;font-weight:300}
+.chip{position:absolute;right:26px;bottom:34px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px}
+.chip b{font-size:20px;font-weight:600;color:#ffe08a}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px 3px rgba(251,191,36,.7)}
+/* B key */
+.B{background:linear-gradient(150deg,#fcd34d 0,#f5a914 55%,#d9830a 100%);border:none;color:#1a1204}
+.B .lab{color:#1a1204;opacity:.7}
+.B p{color:rgba(26,18,4,.72)}
+.B h3 em{color:#1a1204}
+.badge{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#1a1204;color:#fcd34d;font-size:9.5px}
+.av{position:absolute;right:26px;bottom:24px;display:flex}
+.av i{width:34px;height:34px;border-radius:50%;border:3px solid #f7b319;margin-left:-10px}
+.qrb{position:absolute;left:28px;bottom:24px;width:84px;height:84px;padding:9px;border-radius:18px;background:#fff7e0}.qrb img{width:100%;height:100%}
+.lock{position:absolute;right:26px;bottom:72px;width:46px;height:46px;border-radius:15px;background:#1a1204;display:flex;align-items:center;justify-content:center}
+/* C */
+.C .orb{position:absolute;right:-30px;top:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.9) 0,rgba(251,191,36,.45) 12%,rgba(251,191,36,.14) 34%,rgba(251,191,36,0) 66%)}
+.C .core{position:absolute;right:34px;top:26px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#fbbf24 60%,#d98a0b);box-shadow:inset -3px -3px 8px rgba(120,60,0,.4)}
+.btn{position:absolute;left:28px;right:28px;bottom:26px;height:50px;border-radius:99px;background:#2fd08a;color:#06150e;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16px}
+/* D */
+.D .ph{position:absolute;left:50%;transform:translateX(-50%);top:104px;width:264px;height:490px;border-radius:34px;border:6px solid #2a2a31;background:#000 url(story_s.jpg) top center/100% auto no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 60px rgba(251,191,36,.12)}
+.D .dl{position:absolute;left:28px;right:28px;bottom:26px;height:46px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;font-weight:500}
+/* E */
+.E .pl{position:absolute;left:26px;right:26px;bottom:26px;height:86px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;gap:14px;align-items:center;padding:12px}
+.E .cv{width:62px;height:62px;border-radius:12px;background:#d3425f;display:flex;align-items:center;justify-content:center;flex:none}
+.E .cv i{width:34px;height:34px;border-radius:50%;background:#1e1a3a}
+.E .sp{font-size:10.5px;color:#1ed760;font-weight:600;letter-spacing:.04em}
+.E .tt{font-size:16px;font-weight:500;margin-top:2px}
+.E .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.18);margin-top:10px;position:relative}
+.E .bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:2px;background:#fff}
+/* F */
+.F .pins{position:absolute;left:26px;right:26px;bottom:26px;display:flex;flex-wrap:wrap;gap:8px}
+.F .pins span{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 12px 7px 9px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.F .pins i{width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 0 10px 2px var(--c)}
+/* G */
+.G .steps{position:absolute;left:28px;right:28px;bottom:24px;top:92px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.G .st{border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);padding:16px 18px;position:relative}
+.G .n{font-family:PM;font-size:11px;color:var(--g);letter-spacing:.16em}
+.G .st h4{font-weight:500;font-size:20px;margin-top:30px;letter-spacing:-.01em}
+.G .st small{font-size:13.5px;color:var(--mut);font-weight:300;display:block;margin-top:4px}
+.G .st svg{position:absolute;right:16px;top:14px}
+.G h3{margin-top:0}
+</style>
+<div class=card><div class=bg></div>
+<div class=grid>
+ <div class="t A"><div class=map></div><div class=ov></div>
+  <div class=pad><div class="logo wm"><img src=logo.svg><span>After<b>glow</b></span></div></div>
+  <div class=big>Light a <em>memory.</em></div><div class=sub>Leave it on the map.</div>
+  <div class=chip><i></i><b>74</b><span>lights shining<br>worldwide</span></div>
+ </div>
+ <div class="t B"><div class=pad><div class="lab mono">Key feature</div><h3>Private <em>Memory Circles</em></h3><p>A map just for your people. Share by link or QR.</p></div>
+  <div class="lock"><svg width=22 height=22 viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <div class=qrb><img src=qr-dark.svg></div><div class=av><i style="background:#2fd08a"></i><i style="background:#6f8cff"></i><i style="background:#a78bfa"></i><i style="background:#ff6b57"></i></div></div>
+ <div class="t D"><div class=pad><div class="lab mono">Share</div><h3>Save it as a <em>story</em></h3></div><div class=ph></div>
+  </div>
+ <div class="t C"><div class=orb></div><div class=core><svg width=26 height=26 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.500 5 6 5 9a5 5 0 0 1-10 0c0-1.800.8-3 2-4 .2 1.500.8 2 1.500 2.300C10 8 10.500 5.500 12 3z" fill="#1a1204"/></svg></div><div class=pad><div class="lab mono">Together</div><h3>One tap.<br><em>One more</em> flame.</h3></div><div class=btn>Light it up · 33 lit</div></div>
+ <div class="t G"><div class=pad><div class="lab mono">Add a memory</div><h3 style="margin-top:10px">Three steps. <em>One light.</em></h3></div>
+  <div class=steps>
+   <div class=st><svg width=26 height=26 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg><div class=n>01</div><h4>Search a place</h4><small>Any city, street or landmark</small></div>
+   <div class=st><svg width=26 height=26 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-4.500 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2.500 6.500 6.500 11z"/><circle cx="12" cy="10" r="2.200"/></svg><div class=n>02</div><h4>Place your pin</h4><small>Right where it happened</small></div>
+   <div class=st><svg width=26 height=26 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/></svg><div class=n>03</div><h4>Write your words</h4><small>Add their song, if you like</small></div>
+  </div></div>
+ <div class="t E"><div class=pad><div class="lab mono">Music</div><h3>Dedicate <em>a song.</em></h3></div>
+  <div class=pl><div class=cv><i></i></div><div style="flex:1"><div class=sp>● Spotify</div><div class=tt>The song they loved</div><div class=bar></div></div></div></div>
+ <div class="t F"><div class=pad><div class="lab mono">Relations</div><h3>Every bond, <em>its own colour.</em></h3></div>
+  <div class=pins><span style="--c:#ff6b57"><i></i>Mother</span><span style="--c:#6f8cff"><i></i>Father</span><span style="--c:#2fd08a"><i></i>Friend</span><span style="--c:#a78bfa"><i></i>Mentor</span><span style="--c:#ff8a3d"><i></i>Cousin</span><span style="--c:#fbbf24"><i></i>Teacher</span></div></div>
+</div>
+<div class=grain style="background:url(grain.svg);opacity:.3"></div>
+</div>

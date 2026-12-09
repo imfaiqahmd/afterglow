@@ -1,0 +1,17 @@
+@font-face{font-family:HG;font-weight:200;src:url(fonts/hanken-grotesk-latin-200-normal.woff2)}
+@font-face{font-family:HG;font-weight:300;src:url(fonts/hanken-grotesk-latin-300-normal.woff2)}
+@font-face{font-family:HG;font-weight:300;font-style:italic;src:url(fonts/hanken-grotesk-latin-300-italic.woff2)}
+@font-face{font-family:HG;font-weight:400;src:url(fonts/hanken-grotesk-latin-400-normal.woff2)}
+@font-face{font-family:HG;font-weight:500;src:url(fonts/hanken-grotesk-latin-500-normal.woff2)}
+@font-face{font-family:HG;font-weight:600;src:url(fonts/hanken-grotesk-latin-600-normal.woff2)}
+@font-face{font-family:PM;font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:PM;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:LoraI;font-style:italic;font-weight:400 700;src:url(fonts/Lora-Italic-Variable.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+.card{position:relative;overflow:hidden;background:#07070a;font-family:HG,sans-serif;color:#f4f1e8}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55}
+.mono{font-family:PM,monospace;letter-spacing:.22em;text-transform:uppercase}
+.gold{color:#fbbf24}
+.wm{font-family:HG;font-weight:500;letter-spacing:-.01em}
+.wm b{font-weight:500;color:#fbbf24}
