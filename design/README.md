@@ -41,6 +41,6 @@ New in this round: `posters/poster-dark.png` (gold + grey hands with glow), `moc
 
 
 ## Stickers (QR on every one, line: "Someone left a memory here.")
-3 circle + 3 rounded-square, transparent PNG 1800 x 1800 in `stickers/`.
+3 circle + 2 rounded-square, transparent PNG 1800 x 1800 in `stickers/`.
 
 <img src="stickers/preview.jpg" width="760">

@@ -14,7 +14,7 @@ def page(name,cls,body): open(f'stk/{name}.html','w').write(css+f'<div class="st
 Q=lambda l,t,s:f'<div class=qr style="left:{l}px;top:{t}px;width:{s}px;height:{s}px"><img src=../qr-gold.svg></div>'
 halo=lambda x,y,s,a=.28:f'<div class=g1 style="left:{x-s/2}px;top:{y-s/2}px;width:{s}px;height:{s}px;background:radial-gradient(circle,rgba(251,191,36,{a}),rgba(251,191,36,0) 68%)"></div>'
 veil=lambda x,y,w,h,a=.82:f'<div style="position:absolute;left:{x-w/2}px;top:{y-h/2}px;width:{w}px;height:{h}px;background:radial-gradient(50% 50% at 50% 50%,rgba(7,7,10,{a}) 0,rgba(7,7,10,{a*.75}) 55%,rgba(7,7,10,0) 100%)"></div>'
-def orb(s): return f'<div class=orb style="left:{300-s/2}px;top:{300-s/2}px;width:{s}px;height:{s}px"><img src=../logo_dark.svg></div>'
+def orb(s,cx=300,cy=300): return f'<div class=orb style="left:{cx-s/2}px;top:{cy-s/2}px;width:{s}px;height:{s}px"><img src=../logo_dark.svg></div>'
 # circle 1: orb always centred
 page('circle-1-pattern','c',halo(300,300,540)+'<img class=bgw src=rings_cc.svg>'+orb(100)+veil(300,120,380,150)+veil(300,480,300,200)+
  '<div class="center line" style="top:78px;font-size:35px">Someone left a<br><em>memory here.</em></div>'+Q(244,412,112)+'<div class="center mono" style="top:540px;font-size:9px">Scan to read it</div>')
@@ -34,14 +34,12 @@ def fill(n,off):
 def tring(id,r,fs,ls,col,off):
     L=2*math.pi*r-3;n=int(L/(fs*0.6+ls))
     return ring(id,r,fill(n,off),fs,ls,round(L),col)
-rs=[(268,10.5,3.2,'#e6d7a8',0),(242,10,3.0,'#d2c293',3),(216,9.5,2.8,'#bcab7b',6),(190,9,2.6,'#9a8c63',9),(164,8.5,2.4,'#7a6e4d',12)]
+rs=[(270,13,3.6,'#f0e2b4',0),(240,12.5,3.4,'#e6d7a8',3),(210,12,3.2,'#d6c691',6),(180,11.5,3.0,'#bfae7c',9)]
 cid='<svg viewBox="0 0 600 600" style="position:absolute;inset:0">'+''.join(tring('c%d'%i,*p) for i,p in enumerate(rs))+'</svg>'
-page('circle-3-ring-text','c',halo(300,300,500,.3)+'<img class=bgw src=rings_m.svg style="opacity:.25">'+cid+Q(222,222,156))
+page('circle-3-ring-text','c',halo(300,300,500,.3)+'<img class=bgw src=rings_m.svg style="opacity:.25">'+cid+Q(204,204,192))
 # rounded
-page('rounded-1-pattern','r',halo(300,300,560)+'<img class=bgw src=rings_cc.svg>'+orb(100)+veil(190,505,420,240)+veil(480,505,220,220)+
+page('rounded-1-pattern','r',halo(375,225,560)+'<img class=bgw src=rings_cc.svg style="transform:translate(75px,-75px)">'+orb(100,375,225)+veil(190,505,420,240)+veil(480,505,220,220)+
  '<div class=mono style="position:absolute;left:62px;top:58px"><span style="color:#fbbf24">●</span>&nbsp; Light a memory</div>'+
  '<div class="line" style="position:absolute;left:62px;bottom:78px;font-size:38px;width:330px">Someone left a <em>memory here.</em></div>'+Q(418,434,120)+'<div class=mono style="position:absolute;left:62px;bottom:46px;font-size:9px;line-height:1">Scan to read it</div>')
 page('rounded-2-hands','r',halo(300,125,460,.22)+'<img class=bgw src=rings_h.svg style="--my:21%"><div class="g1 gl"></div><img class=hands src=../hands_duo.png><div class="g1 gl2"></div>'+veil(190,505,420,240,.7)+
  '<div class="line" style="position:absolute;left:62px;bottom:78px;font-size:38px;width:330px">Someone left a <em>memory here.</em></div>'+Q(418,434,120)+'<div class=mono style="position:absolute;left:62px;bottom:46px;font-size:9px;line-height:1">Scan to read it</div>')
-page('rounded-3-qr','r',halo(300,330,520,.26)+'<img class=bgw src=rings_m.svg style="top:40px">'+
- '<div class="center line" style="top:62px;font-size:36px">Someone left a <em>memory here.</em></div>'+Q(190,178,220)+'<div class="center mono" style="top:530px">Scan to read it</div>')
