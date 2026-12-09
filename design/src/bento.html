@@ -24,15 +24,14 @@ svg{display:block}
 .chip b{font-size:20px;font-weight:600;color:#ffe08a}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px 3px rgba(251,191,36,.7)}
 /* B key */
-.B{background:linear-gradient(150deg,#fcd34d 0,#f5a914 55%,#d9830a 100%);border:none;color:#1a1204}
-.B .lab{color:#1a1204;opacity:.7}
-.B p{color:rgba(26,18,4,.72)}
-.B h3 em{color:#1a1204}
-.badge{position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#1a1204;color:#fcd34d;font-size:9.5px}
-.av{position:absolute;right:26px;bottom:24px;display:flex}
-.av i{width:34px;height:34px;border-radius:50%;border:3px solid #f7b319;margin-left:-10px}
-.qrb{position:absolute;left:28px;bottom:24px;width:84px;height:84px;padding:9px;border-radius:18px;background:#fff7e0}.qrb img{width:100%;height:100%}
-.lock{position:absolute;right:26px;bottom:72px;width:46px;height:46px;border-radius:15px;background:#1a1204;display:flex;align-items:center;justify-content:center}
+
+.B .feat{position:absolute;inset:10px;border-radius:24px;border:1.5px solid rgba(251,191,36,.85);background:radial-gradient(90% 80% at 100% 100%,rgba(251,191,36,.20),transparent 70%),linear-gradient(160deg,rgba(251,191,36,.10),rgba(251,191,36,.02));box-shadow:0 0 34px rgba(251,191,36,.22),inset 0 0 30px rgba(251,191,36,.08)}
+.B .pad{inset:10px;padding:20px 22px}
+.badge{display:none;position:absolute;right:20px;top:20px;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#1a1204;color:#fcd34d;font-size:9.5px}
+.av{position:absolute;right:34px;bottom:34px;display:flex}
+.av i{width:34px;height:34px;border-radius:50%;border:3px solid #15130c;margin-left:-10px}
+.qrb{position:absolute;left:34px;bottom:34px;width:84px;height:84px;padding:9px;border-radius:18px;background:#fff7e0}.qrb img{width:100%;height:100%}
+.lock{position:absolute;right:34px;bottom:82px;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#fcd34d,#d98a0b);display:flex;align-items:center;justify-content:center}
 /* C */
 .C .orb{position:absolute;right:-30px;top:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.9) 0,rgba(251,191,36,.45) 12%,rgba(251,191,36,.14) 34%,rgba(251,191,36,0) 66%)}
 .C .core{position:absolute;right:34px;top:26px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#fbbf24 60%,#d98a0b);box-shadow:inset -3px -3px 8px rgba(120,60,0,.4)}
@@ -68,8 +67,8 @@ svg{display:block}
   <div class=big>Light a <em>memory.</em></div><div class=sub>Leave it on the map.</div>
   <div class=chip><i></i><b>74</b><span>lights shining<br>worldwide</span></div>
  </div>
- <div class="t B"><div class=pad><div class="lab mono">Key feature</div><h3>Private <em>Memory Circles</em></h3><p>A map just for your people. Share by link or QR.</p></div>
-  <div class="lock"><svg width=22 height=22 viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+ <div class="t B"><div class=feat></div><div class=pad><div class="lab mono">Key feature</div><h3>Private <em>Memory Circles</em></h3><p>A map just for your people. Share by link or QR.</p></div>
+  <div class="lock"><svg width=22 height=22 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
   <div class=qrb><img src=qr-dark.svg></div><div class=av><i style="background:#2fd08a"></i><i style="background:#6f8cff"></i><i style="background:#a78bfa"></i><i style="background:#ff6b57"></i></div></div>
  <div class="t D"><div class=pad><div class="lab mono">Share</div><h3>Save it as a <em>story</em></h3></div><div class=ph></div>
   </div>
