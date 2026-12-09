@@ -2085,7 +2085,7 @@ async function storyDl(id){
      k.fillStyle=col+'2e';rr(k,80+bs+30,top+bs/2-33,tw,66,33);k.fill();k.strokeStyle=col+'99';k.lineWidth=2;rr(k,80+bs+30,top+bs/2-33,tw,66,33);k.stroke();
      k.fillStyle='#fff';k.fillText(tag,80+bs+58,top+bs/2+11);top+=bs+46;}
     // name
-    k.fillStyle='#fff';k.font=`800 84px ${F}`;let nl=wrapText(k,m.name,920).slice(0,2);
+    k.fillStyle='#fff';k.font=`800 84px ${F}`;let nl=wrapText(k,m.name,920);if(nl.length>2){nl=nl.slice(0,2);nl[1]=nl[1].replace(/\s*\S*$/,'')+'…'}
     nl.forEach((l,i)=>k.fillText(l,80,top+70+i*96));top+=nl.length*96+10;
     // meta
     const mt=[m.place&&'📍 '+m.place,m.by&&t('byN').replace('{n}',m.by),m.when].filter(Boolean).join('  ·  ');
