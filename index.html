@@ -1154,17 +1154,17 @@ nav#rail .rt{width:44px;height:44px}
 .lg.on:hover{background:var(--f2)}
 .hr .btn.lang::after{display:none}
 @media(max-width:719px){.hr .lg{width:36px;height:36px;padding:0;border-radius:50%}}
-/* phones: lift the bottom controls so Netlify's badge never covers them */
+/* phones: bottom controls sit close to the screen edge */
 @media(max-width:719px){
- .dock{bottom:calc(var(--sb) + 62px)}
- #live{bottom:calc(var(--sb) + 62px + 56px + 10px)}
- .sheet{bottom:calc(var(--sb) + 58px);max-height:calc(100dvh - 160px)}
- .card{padding-bottom:calc(var(--sb) + 64px)}
+ .dock{bottom:calc(var(--sb) + 14px)}
+ #live{bottom:calc(var(--sb) + 14px + 56px + 10px)}
+ .sheet{bottom:calc(var(--sb) + 10px);max-height:calc(100dvh - 110px)}
+ .card{padding-bottom:calc(var(--sb) + 24px)}
 }
 @media(max-width:719px) and (max-height:560px){
- .dock{bottom:calc(var(--sb) + 56px)}
- #live{bottom:calc(var(--sb) + 126px)}
- .sheet{bottom:calc(var(--sb) + 52px);max-height:calc(100dvh - 130px)}
+ .dock{bottom:calc(var(--sb) + 10px)}
+ #live{bottom:calc(var(--sb) + 76px)}
+ .sheet{bottom:calc(var(--sb) + 8px);max-height:calc(100dvh - 90px)}
 }
 </style>
 <style id="v23">
