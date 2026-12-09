@@ -41,3 +41,9 @@ Soft silhouette series in the amber theme. Caption under each figure.
 - `src/`: HTML sources, hand cut-outs, pattern generator, render script.
 
 Type: Hanken Grotesk, IBM Plex Mono, Lora. Colours: #07070a black, #fbbf24 gold.
+
+
+## Gallery (separate page, not linked from the main site)
+Slideshow of all promo material + interactive 3D NFC cards: https://imfaiqahmd.github.io/afterglow/gallery/
+
+New in this round: `posters/poster-dark.png` (gold + grey hands with glow), `mockups/nfc-vertical-front-back.jpg`, `mockups/nfc-landscape-front-back.jpg`, `mockups/poster-bus-stop-night.jpg`.

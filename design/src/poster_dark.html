@@ -29,15 +29,16 @@
 .dark .sc{color:#a9a597}
 .light-only{display:block}.dark .light-only{display:none}
 .dark-only{display:none}.dark .dark-only{display:block}
-</style>
+.glowA{position:absolute;left:114px;top:189px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,1) 0,rgba(255,214,110,.75) 6%,rgba(251,191,36,.45) 16%,rgba(251,191,36,.17) 34%,rgba(251,191,36,0) 62%)}.glowB{position:absolute;left:294px;top:369px;width:200px;height:200px;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,236,170,.85) 0,rgba(251,191,36,.35) 35%,rgba(251,191,36,0) 70%)}.dark .hands{filter:none}</style>
 <div class="card dark">
  <div class=bg></div>
- <img class="waves light-only" src=waves_post_light.svg><img class="waves dark-only" src=waves_post_dark.svg>
- <img class="silh" src=hands_glow.png>
- <div class=bloom></div>
- <img class="hands light-only" src=hands_duo.png style="top:174px"><img class="hands dark-only" src=hands_duo.png style="top:174px;-webkit-mask-image:none">
- <div class="logo wm"><img class=light-only src=logo.svg><img class=dark-only src=logo.svg><span>After<b>glow</b></span></div>
+ <img class="waves" src=waves_post_dark.svg>
+ <div class=glowA></div>
+ <img class="hands" src=hands_duo.png style="top:174px">
+ <div class=glowB></div>
+ <div class="logo wm"><img src=logo.svg><span>After<b>glow</b></span></div>
  <div class=h>Light a <em>memory.</em></div>
  <div class=s>Leave it on the map.</div>
-  <div class=grain style="background:url(grain.svg);opacity:.35"></div>
+ <div class=foot><div class=qr><img src=qr-gold.svg></div><div class="sc mono">Scan to light yours</div></div>
+ <div class=grain style="background:url(grain.svg);opacity:.35"></div>
 </div>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Afterglow Design Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400&family=IBM+Plex+Mono:wght@400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--gold:#fbbf24;--cream:#f3e2ad;--line:rgba(251,191,36,.18);--mut:#a9a597}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#f4f1e8;font-family:'Hanken Grotesk',sans-serif;font-weight:300;line-height:1.5}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+em{font-family:Lora,serif;font-style:italic;color:var(--gold)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line)}
+header b{font-weight:400;font-size:20px}header b span{color:var(--gold)}
+nav{display:flex;gap:22px}nav a{color:var(--mut);text-decoration:none;font-size:13px}nav a:hover{color:var(--gold)}
+section{padding:56px 28px;max-width:1320px;margin:0 auto}
+h2{font-weight:200;font-size:clamp(30px,5vw,52px);letter-spacing:-.02em;margin:8px 0 10px}
+p.lead{color:var(--mut);max-width:560px;margin-bottom:26px}
+/* slideshow */
+.show{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+.stage{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:radial-gradient(60% 60% at 50% 50%,rgba(251,191,36,.08),transparent)}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(7,7,10,.65);color:var(--gold);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.arrow:hover{border-color:var(--gold)}.prev{left:14px}.next{right:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--line);gap:14px;flex-wrap:wrap}
+.cap{font-size:15px}.cap small{display:block;color:var(--mut);font-size:12px}
+.bar a{color:var(--gold);font-size:12px;text-decoration:none;border:1px solid var(--line);padding:7px 14px;border-radius:99px}
+.thumbs{display:flex;gap:10px;margin-top:14px;overflow-x:auto;padding-bottom:6px}
+.thumbs button{flex:0 0 120px;aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;background:#000 center/cover;cursor:pointer;opacity:.55;transition:.2s}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--gold)}
+/* 3d */
+.v3{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(70% 70% at 50% 40%,#1b1608,#07070a)}
+#c3{width:100%;height:min(66vh,620px);display:block;cursor:grab;touch-action:none}
+#c3:active{cursor:grabbing}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);align-items:center}
+.ctl button{font:inherit;font-size:13px;color:#f4f1e8;background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer}
+.ctl button.on{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.ctl button:hover{border-color:var(--gold)}
+.ctl .sp{flex:1}.hint{color:var(--mut);font-size:12px}
+footer{padding:40px 28px;text-align:center;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:700px){nav{display:none}section{padding:40px 16px}.stage{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header><b>After<span>glow</span> <span class="mono" style="margin-left:10px">Design gallery</span></b>
+<nav><a href="#show">Slideshow</a><a href="#cards">3D cards</a></nav></header>
+
+<section id="show">
+  <div class="mono">Promotional materials</div>
+  <h2>Everything, <em>one place.</em></h2>
+  <p class="lead">NFC cards, posters, mockups and the feature banner. Use the arrows, your keyboard (← →) or swipe.</p>
+  <div class="show" id="ss">
+    <div class="stage"><img id="si" alt=""></div>
+    <button class="arrow prev" aria-label="Previous">‹</button><button class="arrow next" aria-label="Next">›</button>
+    <div class="bar"><div class="cap" id="sc"></div><a id="dl" download>Download</a></div>
+  </div>
+  <div class="thumbs" id="th"></div>
+</section>
+
+<section id="cards">
+  <div class="mono">Interactive</div>
+  <h2>Hold the card <em>in 3D.</em></h2>
+  <p class="lead">Drag to rotate, scroll or pinch to zoom. Flip it to see the back.</p>
+  <div class="v3"><canvas id="c3"></canvas>
+    <div class="ctl">
+      <button data-f="land" class="on">Landscape</button><button data-f="vert">Vertical</button>
+      <button id="flip">Flip card</button>
+      <button id="alt" data-v="pattern">Back: Pattern</button>
+      <span class="sp"></span><span class="hint">Drag · Zoom · Flip</span>
+    </div>
+  </div>
+</section>
+<footer>Afterglow · Light a memory · Design preview</footer>
+
+<script>
+const slides=[
+ ['img/nfc-vertical.jpg','NFC card · Vertical','Front and back'],
+ ['img/nfc-landscape.jpg','NFC card · Landscape','Front and back'],
+ ['img/poster-a4.jpg','A4 poster · Dark','Light a memory.'],
+ ['img/poster-bus-stop.jpg','A4 poster at a bus stop','Night mockup'],
+ ['img/bento-banner.jpg','Feature banner','Bento layout'],
+ ['img/banner-browser.jpg','Feature banner in browser','Mockup'],
+ ['img/nfc-flat-lay.jpg','NFC cards · Flat lay','Landscape and vertical']
+];
+let i=0;const si=document.getElementById('si'),sc=document.getElementById('sc'),dl=document.getElementById('dl'),th=document.getElementById('th');
+slides.forEach((s,k)=>{const b=document.createElement('button');b.style.backgroundImage=`url(${s[0]})`;b.onclick=()=>go(k);th.appendChild(b)});
+function go(k){i=(k+slides.length)%slides.length;const s=slides[i];si.style.animation='none';si.offsetHeight;si.style.animation='';si.src=s[0];si.alt=s[1];
+ sc.innerHTML=`${s[1]}<small>${s[2]} · ${i+1}/${slides.length}</small>`;dl.href=s[0];dl.setAttribute('download',s[0].split('/').pop());
+ [...th.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+document.querySelector('.prev').onclick=()=>go(i-1);document.querySelector('.next').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+let x0=null;const st=document.querySelector('.stage');st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
+go(0);
+</script>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/RoomEnvironment.js';
+const cv=document.getElementById('c3');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.5;
+const cam=new THREE.PerspectiveCamera(32,2,1,1000);cam.position.set(0,0,170);
+const key=new THREE.DirectionalLight(0xfff0d6,2.2);key.position.set(-60,80,120);scene.add(key);
+const rim=new THREE.DirectionalLight(0xfbbf24,1.2);rim.position.set(90,20,-80);scene.add(rim);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=90;ctl.maxDistance=260;ctl.autoRotate=false;
+const L=new THREE.TextureLoader(),an=r.capabilities.getMaxAnisotropy();
+const tx=n=>{const t=L.load('tex/'+n+'.jpg');t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=an;return t};
+function rr(w,h,rad){const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+rad,y);s.lineTo(x+w-rad,y);s.absarc(x+w-rad,y+rad,rad,-Math.PI/2,0);s.lineTo(x+w,y+h-rad);s.absarc(x+w-rad,y+h-rad,rad,0,Math.PI/2);s.lineTo(x+rad,y+h);s.absarc(x+rad,y+h-rad,rad,Math.PI/2,Math.PI);s.lineTo(x,y+rad);s.absarc(x+rad,y+rad,rad,Math.PI,Math.PI*1.5);return s}
+let card=null,flipped=false,form='land',variant='pattern',target=0;
+function build(){
+  if(card){scene.remove(card);card.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+  const land=form==='land',w=land?85.6:54,h=land?54:85.6,T=.9,k=land?1.2:.9;
+  const front=land?'nfc-card-front':'nfc-card-front-vertical';
+  const back=land?(variant==='together'?'nfc-card-together':'nfc-card-back'):'nfc-card-back-vertical';
+  const sh=rr(w,h,3.2),g=new THREE.Group();
+  const core=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false,curveSegments:24}),new THREE.MeshStandardMaterial({color:0x111114,roughness:.45,metalness:.3}));
+  core.position.z=-T/2;g.add(core);
+  const face=(t,z,flip)=>{const geo=new THREE.ShapeGeometry(sh,24),p=geo.attributes.position,uv=geo.attributes.uv;
+    for(let i=0;i<p.count;i++){let u=(p.getX(i)+w/2)/w;uv.setXY(i,u,(p.getY(i)+h/2)/h)}
+    const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tx(t),roughness:.5,metalness:.05,envMapIntensity:.5}));m.position.z=z;if(flip)m.rotation.y=Math.PI;return m};
+  g.add(face(front,T/2+.02,false));g.add(face(back,-T/2-.02,true));
+  g.scale.setScalar(k);card=g;card.rotation.y=flipped?Math.PI:0;target=card.rotation.y;scene.add(card);
+}
+build();
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');form=b.dataset.f;$('#alt').style.display=form==='land'?'':'none';build()});
+$('#flip').onclick=()=>{flipped=!flipped;target=flipped?Math.PI:0};
+$('#alt').onclick=e=>{variant=variant==='pattern'?'together':'pattern';e.target.textContent='Back: '+(variant==='pattern'?'Pattern':'Together');build()};
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+(function loop(t){requestAnimationFrame(loop);
+  const idle=!ctl.__active;
+  card.rotation.y+=(target-card.rotation.y)*.08;
+  card.position.y=Math.sin(t/1200)*1.2;
+  ctl.update();r.render(scene,cam)})(0);
+ctl.addEventListener('start',()=>ctl.__active=1);
+</script>
+</body>
+</html>
