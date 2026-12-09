@@ -1,12 +1,36 @@
 # Afterglow promo designs
 
-Everything is rebuilt from the high-res hand artwork. PNG exports (cards at 2568 px, poster 2382 x 3369 px = A4 at about 288 dpi, banner 2400 x 1350). Not yet print-ready: no bleed, no CMYK. Test-scan every QR code from a printed proof. The QR codes are placeholders until the real private-map links exist.
+Everything below is built from the high-res hand artwork (one hand gold, one grey, gold dust). Previews are on this page; click a file for full size.
+Not yet print-ready: no 3 mm bleed, no CMYK. The QR codes are placeholders until the real links exist. Test-scan a printed proof.
 
-- `nfc-cards/`: 85.6 x 54 mm landscape and 54 x 85.6 mm vertical. Front: gold hands, name, dates (sample text). Back: wave-line pattern, light type, no dates. `nfc-card-back-alt-stickers.png` is the sticker-style landscape back ("Together. We remember. Always.").
-- `poster/`: A4 bus-stop poster, light (main) and dark.
-- `banner/`: landscape bento banner of the website features.
-- `mockups/`: 3D card renders, poster on a wall and in a lit bus-stop panel, banner in a browser.
-- `src/`: HTML sources, hand cut-outs, pattern generator (`assets.py`), render script (`render.js`).
-- `stickers-circle/`, `stickers-rounded/`: earlier sticker sets (still the old hand artwork).
+## 1. NFC cards (85.6 x 54 mm and 54 x 85.6 mm)
 
-Type: Hanken Grotesk (light weights), IBM Plex Mono, Lora Italic. Colours: #07070a, #fbbf24.
+| Landscape front | Landscape back (pattern) | Landscape back (Together. Remember. Always.) |
+|---|---|---|
+| <img src="nfc-cards/landscape/front.png" width="300"> | <img src="nfc-cards/landscape/back-pattern.png" width="300"> | <img src="nfc-cards/landscape/back-together-remember.png" width="300"> |
+
+| Vertical front | Vertical back (pattern) |
+|---|---|
+| <img src="nfc-cards/vertical/front.png" width="190"> | <img src="nfc-cards/vertical/back-pattern.png" width="190"> |
+
+## 2. A4 bus-stop poster
+
+| Light (main) | Dark |
+|---|---|
+| <img src="poster/poster-light.png" width="300"> | <img src="poster/poster-dark.png" width="300"> |
+
+## 3. Website feature banner (bento, 2400 x 1350)
+
+<img src="banner/bento-banner.png" width="900">
+
+## 4. Mockups
+
+<img src="mockups/nfc-cards-pattern-backs.jpg" width="440"> <img src="mockups/nfc-cards-hands-fronts.jpg" width="440">
+<img src="mockups/nfc-cards-flat-lay.jpg" width="440"> <img src="mockups/poster-on-wall.jpg" width="440">
+<img src="mockups/poster-bus-stop-night.jpg" width="440"> <img src="mockups/banner-in-browser.jpg" width="440">
+
+## Other folders
+- `stickers/`: older circle and rounded sticker sets (still the old hand artwork, to be redone).
+- `src/`: HTML sources, hand cut-outs, pattern generator, render script.
+
+Type: Hanken Grotesk, IBM Plex Mono, Lora. Colours: #07070a black, #fbbf24 gold.
