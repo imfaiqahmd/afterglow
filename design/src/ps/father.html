@@ -1,21 +1,20 @@
 <!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
-.card{width:794px;height:1123px;background:#fffdf8;color:#1c1608}
-.bg{position:absolute;inset:0;background:radial-gradient(75% 55% at 50% 38%,#ffeab8 0,#fff5dc 45%,#fffdf8 100%)}
-.sil{position:absolute;color:#f2b632}
+.card{width:794px;height:1123px;background:#07070a}
+.halo{position:absolute;left:-100px;top:150px;width:994px;height:900px;background:radial-gradient(50% 50% at 50% 52%,rgba(251,191,36,.30),rgba(251,191,36,.10) 45%,transparent 72%)}
+.halo2{position:absolute;left:150px;top:620px;width:494px;height:300px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,226,150,.22),transparent 70%)}
+.sil{position:absolute;left:137px;top:200px;width:520px;color:#fbbf24;filter:drop-shadow(0 0 22px rgba(251,191,36,.45))}
 .sil svg{display:block;width:100%;height:auto;overflow:visible}
-.s1{left:-51px;top:170px;width:896px;filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 84%);mask-image:linear-gradient(180deg,#000 52%,transparent 84%)}
-.s2{left:-173px;top:120px;width:1140px;filter:blur(70px);opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 90%);mask-image:linear-gradient(180deg,#000 55%,transparent 90%)}
-.streak{position:absolute;left:-200px;top:520px;width:1200px;height:240px;background:linear-gradient(90deg,transparent,rgba(120,70,0,.10) 45%,transparent);transform:rotate(-24deg);filter:blur(30px)}
+.ground{position:absolute;left:157px;width:480px;top:764px;height:2px;background:linear-gradient(90deg,transparent,rgba(251,191,36,.6),transparent)}
 .logo{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:26px}
-.logo img{width:34px;height:34px}.logo b{color:#e0a010}
-.cap{position:absolute;left:0;right:0;top:880px;text-align:center;font-family:HG;font-weight:300;font-size:31px;letter-spacing:-.01em;color:#1c1608;line-height:1.3}
-.cap em{font-family:LoraI;font-style:italic;color:#c98408}
+.logo img{width:34px;height:34px}
+.cap{position:absolute;left:0;right:0;top:850px;text-align:center;font-family:HG;font-weight:300;font-size:33px;letter-spacing:-.01em;color:#f3e2ad;line-height:1.3}
+.cap em{font-family:LoraI;font-style:italic;color:#fbbf24}
 .mark{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:10.5px;color:#8a7a52}
-</style>
-<div class=card><div class=bg></div>
-<div class="sil s2"><svg viewBox="-80 0 560 520" fill="currentColor"><g transform="translate(-78 0) scale(.92)"><path d="M60 520C70 430 115 350 172 318L168 268C146 246 134 212 134 168C134 104 172 60 224 60C264 60 290 86 294 128C296 142 298 152 300 160C312 176 320 186 322 190C318 196 306 198 300 200C302 206 304 210 300 216C302 224 300 232 294 238C288 250 276 256 266 262L268 296C300 312 350 336 372 380C392 420 396 470 398 520Z"/></g><circle cx="334" cy="286" r="40"/><path d="M314 316L354 316L358 340L310 340Z"/><path d="M246 520C246 430 280 356 334 336C388 356 420 430 420 520Z"/></svg></div><div class="sil s1"><svg viewBox="-80 0 560 520" fill="currentColor"><g transform="translate(-78 0) scale(.92)"><path d="M60 520C70 430 115 350 172 318L168 268C146 246 134 212 134 168C134 104 172 60 224 60C264 60 290 86 294 128C296 142 298 152 300 160C312 176 320 186 322 190C318 196 306 198 300 200C302 206 304 210 300 216C302 224 300 232 294 238C288 250 276 256 266 262L268 296C300 312 350 336 372 380C392 420 396 470 398 520Z"/></g><circle cx="334" cy="286" r="40"/><path d="M314 316L354 316L358 340L310 340Z"/><path d="M246 520C246 430 280 356 334 336C388 356 420 430 420 520Z"/></svg></div><div class=streak></div>
+</style><div class=card><div class=halo></div><div class=halo2></div>
+<div class=sil><svg viewBox="0 0 460 520" fill="url(#g)"><defs><linearGradient id=g x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#ffe08a"/><stop offset=.55 stop-color="#fbbf24"/><stop offset=1 stop-color="#c98408"/></linearGradient></defs><g transform="translate(150 0)"><circle cx="0" cy="38" r="25"/><path d="M-10 58H10L12 82H-12Z"/><path d="M-44 96Q-44 78 -24 76L24 76Q44 78 44 96L40 262Q0 272 -40 262Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M-52 100L-60 236" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="23" fill="none"/><ellipse cx="-61" cy="252" rx="11" ry="15"/><path d="M52 100L88 238" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="23" fill="none"/><ellipse cx="90" cy="254" rx="11" ry="13"/><path d="M-20 262L-24 478" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="36" fill="none"/><path d="M20 262L24 478" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="36" fill="none"/><path d="M-42 478H-8L-4 498H-52Q-52 484 -42 478Z"/><path d="M42 478H8L4 498H52Q52 484 42 478Z"/></g><g transform="translate(292 498)"><circle cx="0" cy="-236" r="22"/><circle cx="-28" cy="-224" r="9"/><circle cx="28" cy="-224" r="9"/><path d="M-6 -216H6V-204H-6Z"/><path d="M-17 -204Q0 -210 17 -204L14 -160L36 -92Q0 -84 -36 -92L-14 -160Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M-9 -96L-10 -8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" fill="none"/><path d="M9 -96L10 -8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" fill="none"/><path d="M-17 -10H-4L0 2H-24Z"/><path d="M17 -10H4L0 2H24Z"/><path d="M-16 -190L-50 -238" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" fill="none"/></g></svg></div>
+<div class=ground></div>
 <div class="logo wm"><img src=../logo.svg><span>After<b>glow</b></span></div>
-<div class=cap>Held once. Remembered <em>always.</em></div>
+<div class=cap>Held once. <em>Remembered always.</em></div>
 <div class="mark mono">Light a memory</div>
-<div class=grain style="background:url(../grain.svg);opacity:.35"></div></div>
+<div class=grain style="background:url(../grain.svg);opacity:.4"></div></div>

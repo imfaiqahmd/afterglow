@@ -23,7 +23,7 @@ Soft silhouette series in the amber theme. Caption under each figure.
 
 | Cat | Dog | Hands (light) | Hands (dark) |
 |---|---|---|---|
-| <img src="posters/silhouette-cat.png" width="210"> | <img src="posters/silhouette-dog.png" width="210"> | <img src="posters/hands-light.png" width="210"> | <img src="posters/hands-dark.png" width="210"> |
+| <img src="posters/silhouette-cat.png" width="210"> | <img src="posters/silhouette-dog.png" width="210"> |   |   |
 
 ## 3. Website feature banner (bento, 2400 x 1350)
 
