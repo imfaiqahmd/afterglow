@@ -13,15 +13,11 @@ Not yet print-ready: no 3 mm bleed, no CMYK. The QR codes on the cards are place
 |---|---|
 | <img src="nfc-cards/vertical/front.png" width="190"> | <img src="nfc-cards/vertical/back-pattern.png" width="190"> |
 
-## 2. A4 posters (no QR code)
+## 2. A4 poster
 
-Soft silhouette series in the amber theme. Caption under each figure.
+<img src="posters/poster-dark.png" width="320">
 
-| Man | Woman | Father | Mother |
-|---|---|---|---|
-| Cat | Dog | Hands (light) | Hands (dark) |
-|---|---|---|---|
-| <img src="posters/silhouette-cat.png" width="210"> | <img src="posters/silhouette-dog.png" width="210"> |   |   |
+Silhouette series was removed for now (still in git history); to be redone.
 
 ## 3. Website feature banner (bento, 2400 x 1350)
 
