@@ -83,7 +83,7 @@ for i,(k,d) in enumerate(P.items()):
     h=h.replace('SLpx',f"{s['l']}px").replace('STpx',f"{s['t']}px").replace('SWpx',f"{s['w']}px").replace('RX1',rx[0]).replace('RX2',rx[1])
     h=h.replace('DUST',dust).replace('LOGO',LOGO)
     h=h.replace('CAP','<span>'+d['cap']+'</span>')
-    h=h.replace('FLAT','-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 97%)' if d.get('flat') else '')
+    h=h.replace('FLAT','-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0,#000 78%,rgba(0,0,0,.35) 100%)' if d.get('flat') else '')
     gw=s['w']*1.25;gy=s['t']+s['w']*S[d['key']]['h']
     h=h.replace('GROUND',f'<div style="position:absolute;z-index:3;left:{s["l"]+s["w"]/2-gw/2:.0f}px;top:{gy:.0f}px;width:{gw:.0f}px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,226,140,.75),transparent);box-shadow:0 0 22px 4px rgba(251,191,36,.35)"></div>' if False else '')
     rg=''
