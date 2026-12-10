@@ -318,3 +318,4 @@
 .wgrid.gm{grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr)}
 .wgrid.gm .wframe.dev-m{max-width:400px}
 @media(max-width:900px){.wgrid.gd .wpanel{display:block}.wgrid.gd .wpanel .wleg{margin-top:14px}.wgrid.gm{grid-template-columns:1fr}}
+.wpanel .pr,.wpanel .tk,.wpop .pr,.wpop .tk{display:none!important}

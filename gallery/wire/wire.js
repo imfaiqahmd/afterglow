@@ -221,8 +221,8 @@ function select(id){
   h.textContent=st.mode==='ux'?'Structure first':'Then the finish';
   p.textContent=st.mode==='ux'?'This wireframe shows only structure: what is on the screen, how big it is and where it sits. Hover any box for its name, click it for the full reasoning.':'The same layout with colour, type and glow applied. Hover (or tap) any element to see why it looks the way it does, and scroll down for the full colour and type reasoning.';return}
  var r=R[id],d=r[st.mode];k.textContent=st.mode.toUpperCase()+' · '+r.n;h.textContent=r.n;p.textContent=d.w;
- if(st.mode==='ux')pr.innerHTML=d.p.map(function(x){return'<span>'+x+'</span>'}).join('');
- else{var t=(d.tk||[]).map(function(c){return'<i><u style="--c:'+c[0]+'"></u>'+c[1]+'</i>'});if(d.f)t.push('<i><u style="--c:transparent"></u>'+d.f+'</i>');tk.innerHTML=t.join('')}}
+ 
+ }
 var stage=$('.wstage'),tip=document.createElement('div'),pop=document.createElement('div');
 tip.className='wtip';tip.setAttribute('role','tooltip');pop.className='wpop';pop.setAttribute('role','dialog');stage.appendChild(tip);stage.appendChild(pop);
 function short(id){var w=R[id][st.mode].w,m=w.match(/^(.*?[.!?])(\s|$)/),s=m?m[1]:w;return s.length>120?s.slice(0,117)+'…':s}
@@ -238,8 +238,8 @@ function showTip(b){var id=b.dataset.id;if(!R[id]||pop.classList.contains('on'))
  tip.innerHTML='<b>'+R[id].n+'</b><span>'+short(id)+'</span><em>Click for more</em>';tip.classList.add('on');place(tip,b,['above','below','right','left'])}
 function closePop(){pop.classList.remove('on')}
 function openPop(id){var b=wf.querySelector('.wb[data-id="'+id+'"]');if(!b||!R[id])return;hideTip();var r=R[id],d=r[st.mode],extra='';
- if(st.mode==='ux')extra='<div class="pr">'+d.p.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>';
- else{var t=(d.tk||[]).map(function(c){return'<i><u style="--c:'+c[0]+'"></u>'+c[1]+'</i>'});if(d.f)t.push('<i><u style="--c:transparent"></u>'+d.f+'</i>');extra='<div class="tk">'+t.join('')+'</div>'}
+ 
+ 
  pop.innerHTML='<button type="button" class="x" aria-label="Close">✕</button><div class="mono k">'+st.mode.toUpperCase()+' · '+r.n+'</div><h4>'+r.n+'</h4><p>'+d.w+'</p>'+extra;
  pop.classList.add('on');place(pop,b,['right','left','below','above'])}
 wf.addEventListener('mouseover',function(e){var b=e.target.closest('.wb[data-id]');if(b)showTip(b)});
