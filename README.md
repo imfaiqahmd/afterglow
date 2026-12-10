@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://imfaiqahmd.github.io/afterglow/"><strong>Open the live map →</strong></a>
   &nbsp;·&nbsp;
-  <a href="media/Afterglow_Launch_Film.mp4">Launch film</a> · <a href="media/Afterglow_Launch_Film_Vertical.mp4">Vertical cut (1080×1920)</a>
+  <a href="media/Afterglow_Concept.pdf">Concept PDF</a> · <a href="media/Afterglow_Launch_Film.mp4">Launch film</a> · <a href="media/Afterglow_Launch_Film_Vertical.mp4">Vertical cut (1080×1920)</a>
 </p>
 
 <p align="center"><img src="docs/map.jpg" alt="Afterglow world map with glowing memory lights" width="900"></p>
