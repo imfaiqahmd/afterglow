@@ -2,7 +2,7 @@ import json,random,math,os
 S=json.load(open('silhouettes.json'))
 LOGO='<img src=../logo.svg>'
 P={
- 'woman':dict(cap='Every light was once a <em>person.</em>',key='woman2',
+ 'woman':dict(cap='Every light<br>was once a <em>person.</em>',key='woman2',
    sil=dict(l=110,t=250,w=560),light=(630,345),lr=430,rim='r',rays=0,
    top=['Her laugh is still in the hallway.','Every Sunday is hers.','Call me when you land.'],
    bot=['She hummed while she cooked.','The kitchen still smells of her.','She taught me how to stay.']),
@@ -22,7 +22,7 @@ T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 .dust{position:absolute;inset:0;pointer-events:none}
 .logo{position:absolute;top:66px;left:56px;display:flex;justify-content:flex-start;align-items:center;gap:12px;font-size:26px;z-index:5}
 .logo img{width:36px;height:36px}
-.cap{position:absolute;left:56px;width:560px;bottom:56px;height:104px;display:flex;align-items:flex-end;font-family:HG;font-weight:300;font-size:48px;letter-spacing:-.03em;line-height:1.08;z-index:5}
+.cap{position:absolute;left:56px;width:600px;bottom:56px;height:128px;display:flex;align-items:flex-end;font-family:HG;font-weight:300;font-size:64px;letter-spacing:-.03em;line-height:1.1;transform:translateY(6px);z-index:5}
 .cap em{font-family:LoraI;font-style:italic;font-weight:400;color:#fbbf24;letter-spacing:-.02em}
 .q{position:absolute;z-index:4;font-family:LoraI;font-style:italic;font-size:21px;color:#f3e2ad;white-space:nowrap}
 .rg{position:absolute;border-radius:50%;border:1px solid rgba(251,191,36,.5);pointer-events:none}
