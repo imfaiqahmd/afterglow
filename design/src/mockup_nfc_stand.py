@@ -51,7 +51,14 @@ for lo,hi in [(0,515),(515,760)]:
 # card 1 stand (back)
 img=card(img,back,[(247,125),(615,64),(640,275),(282,339)])
 # card 2 back (under card 4)
-img=card(img,back,[(807,202),(1136,265),(1086,389),(757,326)])
+Q0=np.float32([(807,202),(1136,265),(1086,389),(757,326)]);cc=Q0.mean(0)
+def xf(ang,dx,dy):
+    c,s_=np.cos(np.radians(ang)),np.sin(np.radians(ang));Rm=np.float32([[c,-s_],[s_,c]])
+    return [tuple((Rm@(p-cc))+cc+np.float32([dx,dy])) for p in Q0]
+for face,ang,dx,dy,g in [(front,12,-38,22,.8),(back,-8,26,14,.85),(front,6,-14,26,.9),(back,-3,8,8,.95),(back,0,0,0,1.0)]:
+    qq=xf(ang,dx,dy)
+    img=card(img,back,[(x,y+3) for x,y in qq],gain=.25)
+    img=card(img,face,qq,gain=g)
 # card 3 front: occluded by phone + thumb/fingers
 phone=poly([(592,478),(606,440),(640,416),(700,394),(770,384),(806,391),(832,420),(900,520),(1000,660),(1060,756),(700,756),(688,700),(650,615),(612,535)])
 hsv=cv2.cvtColor(base,cv2.COLOR_BGR2HSV)
@@ -62,9 +69,12 @@ skin=np.clip((skin>.45).astype(np.float32),0,1);skin=cv2.GaussianBlur(cv2.morpho
 thumb=poly([(318,606),(346,590),(372,596),(396,624),(402,690),(380,712),(340,700),(322,660)])
 occ=np.clip(phone+skin+thumb,0,1)
 img=card(img,front,[(317,461),(716,367),(779,599),(384,703)],occl=occ)
+gm=np.zeros((H,W),np.float32);cv2.fillPoly(gm,[np.int32([(765,408),(822,408),(826,458),(772,458)])],1);gm=cv2.GaussianBlur(gm,(0,0),5)[...,None]
+dark=img[490:500,725:735].reshape(-1,3).mean(0)
+img=(img*(1-gm)+dark*gm).astype(np.uint8)
 n=cv2.imread('/tmp/nfc/notif.png',cv2.IMREAD_UNCHANGED)
 nh,nw=n.shape[:2]
-q=[(645.7,500.3),(799.7,434.3),(829,475.3),(675,541.3)]
+q=[(640,502),(792,437),(821,477),(669,543)]
 M=cv2.getPerspectiveTransform(np.float32([[0,0],[nw,0],[nw,nh],[0,nh]]),np.float32(q))
 Nw=cv2.warpPerspective(n,M,(W,H),flags=cv2.INTER_AREA)
 a=(Nw[...,3:4].astype(np.float32)/255)
