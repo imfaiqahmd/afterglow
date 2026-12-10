@@ -29,7 +29,7 @@ def poly(pts):
     m=np.zeros((H,W),np.float32);cv2.fillPoly(m,[np.int32(pts)],1);return cv2.GaussianBlur(m,(0,0),1.0)
 img=base.copy()
 # erase the old notification first (inpaint smooth dark screen)
-nm=np.zeros((H,W),np.uint8);cv2.fillPoly(nm,[np.int32([(619,470),(828,410),(852,458),(646,546)])],255)
+nm=np.zeros((H,W),np.uint8);cv2.fillPoly(nm,[np.int32([(619,470),(802,419),(822,462),(646,546)])],255)
 img=cv2.inpaint(img,nm,6,cv2.INPAINT_TELEA)
 # card 1 stand (back)
 img=card(img,back,[(247,125),(615,64),(640,275),(282,339)])
@@ -50,7 +50,7 @@ img=card(img,front,[(317,461),(716,367),(779,599),(384,703)],occl=occ)
 # new notification
 n=cv2.imread('/tmp/nfc/notif.png',cv2.IMREAD_UNCHANGED)
 nh,nw=n.shape[:2]
-q=[(640,484),(808,436),(836,486),(668,538)]
+q=[(640,484),(814,431),(842,481),(668,534)]
 M=cv2.getPerspectiveTransform(np.float32([[0,0],[nw,0],[nw,nh],[0,nh]]),np.float32(q))
 Nw=cv2.warpPerspective(n,M,(W,H),flags=cv2.INTER_AREA)
 a=(Nw[...,3:4].astype(np.float32)/255)
