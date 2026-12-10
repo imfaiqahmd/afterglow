@@ -14,10 +14,10 @@ P={
    sil=dict(l=170,t=175,w=560),light=(140,235),lr=430,rim='l',rays=0,
    top=['Best walk of my day.','Still waiting by the door.','I miss your presence.'],
    bot=['I still hear paws in the hallway.','Every sofa has your shape.','You never once left my side.']),
- 'cat':dict(cap='Still here,<br>in a softer <em>light.</em>',key='cat2',flat=1,
+ 'cat':dict(cap='Nine lives.<br>Forever <em>glowing.</em>',key='cat2',flat=1,
    sil=dict(l=255,t=230,w=420),light=(610,330),lr=430,rim='r',rays=0,
    top=['Her spot on the bed is hers.','Soft steps down the hall.','I still hear your purring.'],
-   bot=['Still, I miss you at 3 a.m.','She chose me. I just said yes.','Warm on the windowsill.']),
+   bot=['She knocked my glass off the table. Every time.','She chose me. I just said yes.','Warm on the windowsill.']),
 }
 T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
@@ -83,7 +83,7 @@ for i,(k,d) in enumerate(P.items()):
     h=h.replace('SLpx',f"{s['l']}px").replace('STpx',f"{s['t']}px").replace('SWpx',f"{s['w']}px").replace('RX1',rx[0]).replace('RX2',rx[1])
     h=h.replace('DUST',dust).replace('LOGO',LOGO)
     h=h.replace('CAP','<span>'+d['cap']+'</span>')
-    h=h.replace('FLAT','-webkit-mask-image:none;mask-image:none' if d.get('flat') else '')
+    h=h.replace('FLAT','-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 97%)' if d.get('flat') else '')
     gw=s['w']*1.25;gy=s['t']+s['w']*S[d['key']]['h']
     h=h.replace('GROUND',f'<div style="position:absolute;z-index:3;left:{s["l"]+s["w"]/2-gw/2:.0f}px;top:{gy:.0f}px;width:{gw:.0f}px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,226,140,.75),transparent);box-shadow:0 0 22px 4px rgba(251,191,36,.35)"></div>' if False else '')
     rg=''
