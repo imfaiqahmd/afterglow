@@ -10,6 +10,14 @@ P={
    sil=dict(l=140,t=235,w=520),light=(165,430),lr=440,rim='l',rays=1,
    top=['Dad jokes included.','We still say it his way.','He was my first hero.'],
    bot=['I still call, just to hear his voice.','His chair still faces the window.','He never said goodbye. Only “see you.”']),
+ 'dog':dict(cap='Good dogs<br>become <em>light.</em>',key='dog2',flat=1,
+   sil=dict(l=170,t=175,w=560),light=(140,235),lr=430,rim='l',rays=0,
+   top=['Best walk of my day.','Still waiting by the door.','Good boy. Always.'],
+   bot=['I still hear paws in the hallway.','Every sofa has your shape.','You never once left my side.']),
+ 'cat':dict(cap='Nine lives.<br>Forever <em>glowing.</em>',key='cat2',flat=1,
+   sil=dict(l=255,t=230,w=420),light=(610,330),lr=430,rim='r',rays=0,
+   top=['3 a.m. purring.','Her spot on the bed is hers.','Soft steps down the hall.'],
+   bot=['The sun still finds her place.','She chose me. I just said yes.','Warm on the windowsill.']),
 }
 T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
@@ -43,10 +51,11 @@ T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <div class=bloom style="left:@BLX@px;top:@BLY@px;width:@BLW@px;height:@BLW@px;background:radial-gradient(circle,rgba(255,248,215,.95) 0,rgba(255,226,140,.8) 7%,rgba(251,191,36,.46) 20%,rgba(251,191,36,.16) 40%,rgba(251,191,36,0) 66%)"></div>
 <img class=fog src=smoke.png style="left:@FX@px;top:@FY@px;width:1200px;height:1200px;-webkit-mask-image:radial-gradient(circle at @MX@px @MY@px,#000 0,transparent 430px);mask-image:radial-gradient(circle at @MX@px @MY@px,#000 0,transparent 430px);opacity:.55;transform:@FT@">
 RAYS
-<svg class=sil style="left:SLpx;top:STpx;width:SWpx" viewBox="VB">
+<svg class=sil style="left:SLpx;top:STpx;width:SWpx;FLAT" viewBox="VB">
 <defs><linearGradient id=rim x1=RX1 y1=0 x2=RX2 y2=0><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".45" stop-color="#fbbf24" stop-opacity=".25"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient></defs>
 <path d="SILD" fill="#050507"/>
 </svg>
+GROUND
 <div class=dust>DUST</div>
 <div class="logo wm">LOGO<span>After<b>glow</b></span></div>
 RINGS
@@ -74,6 +83,9 @@ for i,(k,d) in enumerate(P.items()):
     h=h.replace('SLpx',f"{s['l']}px").replace('STpx',f"{s['t']}px").replace('SWpx',f"{s['w']}px").replace('RX1',rx[0]).replace('RX2',rx[1])
     h=h.replace('DUST',dust).replace('LOGO',LOGO)
     h=h.replace('CAP','<span>'+d['cap']+'</span>')
+    h=h.replace('FLAT','-webkit-mask-image:none;mask-image:none' if d.get('flat') else '')
+    gw=s['w']*1.25;gy=s['t']+s['w']*S[d['key']]['h']
+    h=h.replace('GROUND',f'<div style="position:absolute;z-index:3;left:{s["l"]+s["w"]/2-gw/2:.0f}px;top:{gy:.0f}px;width:{gw:.0f}px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,226,140,.75),transparent);box-shadow:0 0 22px 4px rgba(251,191,36,.35)"></div>' if d.get('flat') else '')
     rg=''
     for n,r in enumerate([150,235,330,440,560]):
         rg+=f'<div class=rg style="left:{lx-r}px;top:{ly-r}px;width:{2*r}px;height:{2*r}px;opacity:{[.75,.55,.38,.24,.14][n]}"></div>'
