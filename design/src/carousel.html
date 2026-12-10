@@ -1,0 +1,163 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+:root{--g:#fbbf24;--ink:#f4f1e8;--mut:#a9a597;--tile:#101013}
+body{background:#000;display:flex;flex-direction:column;gap:0}
+.card{width:1080px;height:1350px;background:#060608;flex:none}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 40% at 15% 0%,rgba(251,191,36,.11),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(251,191,36,.08),transparent 70%)}
+.grid{position:absolute;inset:36px;display:grid;gap:18px}
+.t{position:relative;overflow:hidden;border-radius:40px;background:var(--tile);border:1px solid rgba(255,255,255,.08)}
+.pad{position:absolute;inset:0;padding:40px 44px}
+.lab{font-size:17px;color:var(--g)}
+h3{font-weight:500;font-size:58px;letter-spacing:-.025em;line-height:1.06;margin-top:16px}
+h3 em,h2 em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g)}
+p{font-size:26px;line-height:1.4;color:var(--mut);margin-top:16px;font-weight:300}
+svg{display:block}
+.pg{position:absolute;right:40px;top:36px;font-family:PM;font-size:15px;letter-spacing:.2em;color:#8e8a7c}
+.pg b{color:var(--g);font-weight:500}
+.dots{display:flex;gap:8px;align-items:center}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.on{width:30px;border-radius:6px;background:var(--g);box-shadow:0 0 14px rgba(251,191,36,.6)}
+.logo{display:flex;align-items:center;gap:14px;font-size:34px}.logo img{width:46px;height:46px}
+/* slide 1 */
+.s1 .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 250px}
+.s1 .hero{grid-column:1/3}
+.s1 .map{position:absolute;inset:0;background:url(map_dark.jpg) -900px -150px/2500px auto}
+.s1 .ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,8,.97) 0,rgba(6,6,8,.82) 28%,rgba(6,6,8,0) 58%),linear-gradient(180deg,rgba(6,6,8,.65),transparent 22%)}
+.s1 .big{position:absolute;left:46px;bottom:128px;font-size:132px;font-weight:300;letter-spacing:-.04em;line-height:.98}
+.s1 .big em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g);letter-spacing:-.02em}
+.s1 .sub{position:absolute;left:50px;bottom:62px;font-size:34px;color:#cfcabb;font-weight:300}
+.cnt b{display:block;font-size:112px;font-weight:300;letter-spacing:-.04em;line-height:1;color:#ffe08a;margin-top:20px}
+.cnt span{font-size:24px;color:var(--mut);font-weight:300}
+.cnt i{position:absolute;right:40px;top:44px;width:16px;height:16px;border-radius:50%;background:var(--g);box-shadow:0 0 24px 6px rgba(251,191,36,.7)}
+.sw{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.sw .arrow{width:74px;height:74px;border-radius:50%;background:radial-gradient(120% 220% at 30% 0%,#fff0b3 0,#fcd34d 38%,#fbbf24 62%,#e89a0c 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 34px rgba(251,191,36,.45)}
+.sw h4{font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1.1}.sw h4 em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g)}
+.pin{position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid var(--c);background:radial-gradient(circle,var(--c) 0 16%,transparent 18%),radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 68%);box-shadow:0 0 50px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.clu{position:absolute;width:84px;height:84px;border-radius:50%;border:3px solid rgba(251,191,36,.7);background:#0b0b0e;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:600;box-shadow:0 0 40px 8px rgba(251,191,36,.25)}
+/* slide 2 */
+.s2 .grid{grid-template-rows:210px 1fr 1fr 1fr 112px}
+.s2 .st .pad{display:flex;flex-direction:column;justify-content:space-between}
+.st .n{font-family:PM;font-size:19px;color:var(--g);letter-spacing:.2em}
+.st h4{font-weight:500;font-size:46px;letter-spacing:-.02em;margin-top:12px}
+.st small{font-size:25px;color:var(--mut);font-weight:300;display:block;margin-top:6px}
+.st .ic{position:absolute;right:44px;top:40px}
+.fld{position:absolute;right:44px;bottom:38px;left:44px;display:none}
+.vis{position:absolute;right:44px;top:50%;transform:translateY(-50%);width:430px;margin-top:20px}
+.field{height:78px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:16px;padding:0 26px;font-size:26px}
+.field span{color:var(--mut);font-weight:300}
+.cur{display:inline-block;width:2px;height:30px;background:var(--g);margin-left:2px;vertical-align:-6px}
+.note{border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:20px 24px;font-size:24px;line-height:1.35;font-weight:300;color:#e8e3d3}
+.s2 .foot{display:flex;align-items:center;justify-content:center;gap:16px;height:100%;font-size:27px;color:#cfcabb;font-weight:300}
+.s2 .foot b{color:var(--g);font-weight:500}
+/* slide 3 */
+.s3 .grid{grid-template-columns:1fr 1fr;grid-template-rows:790px 1fr 150px}
+.s3 .feat{position:absolute;inset:12px;border-radius:30px;border:2px solid rgba(251,191,36,.85);background:radial-gradient(90% 80% at 100% 100%,rgba(251,191,36,.22),transparent 70%),linear-gradient(160deg,rgba(251,191,36,.10),rgba(251,191,36,.02));box-shadow:0 0 50px rgba(251,191,36,.22),inset 0 0 40px rgba(251,191,36,.08)}
+.s3 .K{grid-column:1/3}
+.s3 .K .pad{inset:12px;padding:34px 38px}
+.qrb{position:absolute;left:50px;bottom:50px;width:330px;height:330px;padding:30px;border-radius:44px;background:#fff7e0;box-shadow:0 0 70px rgba(251,191,36,.35)}.qrb img{width:100%;height:100%}
+.lock{position:absolute;right:50px;top:470px;width:120px;height:120px;border-radius:38px;background:linear-gradient(135deg,#fcd34d,#d98a0b);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(251,191,36,.45)}
+.av{position:absolute;right:50px;bottom:56px;display:flex}.av i{width:80px;height:80px;border-radius:50%;border:6px solid #15130c;margin-left:-26px}
+.s3 .link{position:absolute;left:420px;bottom:62px;width:260px}
+.s3 .link div{font-family:PM;font-size:15px;letter-spacing:.14em;color:var(--g);text-transform:uppercase}
+.s3 .link span{display:block;margin-top:12px;font-size:23px;color:#e8e3d3;font-weight:300;word-break:break-all;line-height:1.3}
+.bub{border-radius:26px 26px 26px 8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:18px 22px;font-size:23px;line-height:1.35;color:#e8e3d3;font-weight:300;position:absolute;left:36px;right:36px;bottom:40px}
+.bub b{display:block;font-family:PM;font-size:13px;letter-spacing:.18em;color:var(--g);font-weight:500;margin-bottom:6px;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:22px;height:100%}
+.row h5{font-size:30px;font-weight:500;letter-spacing:-.015em;line-height:1.15}.row h5 em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g)}
+.row small{font-size:21px;color:var(--mut);font-weight:300;display:block;margin-top:4px}
+.ico{width:80px;height:80px;border-radius:26px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);display:flex;align-items:center;justify-content:center;flex:none}
+/* slide 4 */
+.s4 .grid{grid-template-rows:1fr 1fr}
+.pl{position:absolute;left:44px;right:44px;bottom:44px;height:230px;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;gap:28px;align-items:center;padding:28px}
+.cv{width:174px;height:174px;border-radius:24px;background:#d3425f;display:flex;align-items:center;justify-content:center;flex:none}.cv i{width:96px;height:96px;border-radius:50%;background:#1e1a3a}
+.sp{font-size:21px;color:#1ed760;font-weight:600;letter-spacing:.04em}
+.tt{font-size:40px;font-weight:500;margin-top:6px;letter-spacing:-.015em}.ar{font-size:23px;color:var(--mut);font-weight:300;margin-top:2px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:26px;position:relative}.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:3px;background:#fff}
+.play{width:78px;height:78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.pins{position:absolute;left:44px;right:44px;bottom:44px;display:flex;flex-wrap:wrap;gap:16px}
+.pins span{display:flex;align-items:center;gap:16px;font-size:31px;padding:16px 28px 16px 20px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.pins i{width:24px;height:24px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 18px 4px var(--c)}
+.o{width:104px;height:104px;border-radius:50%;border:3px solid var(--c);background:radial-gradient(circle,var(--c) 0 16%,transparent 18%),radial-gradient(circle,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);box-shadow:0 0 60px 14px color-mix(in srgb,var(--c) 38%,transparent)}
+/* slide 5 */
+.s5 .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.s5 .D{grid-row:1/3}
+.ph{position:absolute;left:50%;transform:translateX(-50%);top:335px;width:360px;height:628px;border-radius:50px;border:8px solid #2a2a31;background:#000 url(story_s.jpg) top center/100% auto no-repeat;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(251,191,36,.14)}
+.dl{position:absolute;left:36px;right:36px;bottom:40px;height:78px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:14px;justify-content:center;font-size:25px;font-weight:500}
+.s5 h3{font-size:50px}
+.orb{position:absolute;left:50%;top:360px;margin:-230px 0 0 -230px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.9) 0,rgba(251,191,36,.45) 12%,rgba(251,191,36,.14) 34%,rgba(251,191,36,0) 66%)}
+.core{position:absolute;left:50%;top:360px;margin:-60px 0 0 -60px;width:120px;height:120px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#fbbf24 60%,#d98a0b);box-shadow:inset -5px -5px 14px rgba(120,60,0,.4)}
+.btn{position:absolute;left:36px;right:36px;bottom:40px;height:92px;border-radius:99px;background:radial-gradient(120% 220% at 30% 0%,#fff0b3 0,#fcd34d 38%,#fbbf24 62%,#e89a0c 100%);color:#1a1204;box-shadow:0 0 50px rgba(251,191,36,.45),inset 0 1px 0 rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:28px}
+.nl{position:absolute;left:36px;right:36px;top:236px;display:flex;flex-direction:column;gap:10px}.nl div{display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 28px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:27px}.nl b{font-weight:500}.nl span{font-family:PM;font-size:18px;color:var(--g);letter-spacing:.1em}.nl div:first-child{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
+.nav{position:absolute;left:36px;right:36px;bottom:40px;display:flex;gap:14px}
+.nav div{flex:1;height:92px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;font-weight:500}
+/* slide 6 */
+.s6 .grid{grid-template-columns:1fr 1fr;grid-template-rows:1fr 250px}
+.s6 .C{grid-column:1/3}
+.s6 .waves{position:absolute;right:-300px;top:-100px;width:1000px;opacity:.5}
+.s6 .big{position:absolute;left:50px;bottom:470px;font-size:150px;font-weight:300;letter-spacing:-.045em;line-height:.96}
+.s6 .big em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g);letter-spacing:-.02em}
+.s6 .url{position:absolute;left:50px;bottom:300px;font-size:36px;font-weight:300;color:#cfcabb}
+.s6 .url b{color:var(--g);font-weight:500}
+.s6 .qrb{left:auto;right:50px;bottom:50px;width:290px;height:290px;padding:26px;border-radius:40px}
+.s6 .pill{position:absolute;left:50px;bottom:50px;display:flex;align-items:center;gap:14px;height:96px;padding:0 40px;border-radius:99px;background:radial-gradient(120% 220% at 30% 0%,#fff0b3 0,#fcd34d 38%,#fbbf24 62%,#e89a0c 100%);color:#1a1204;font-weight:600;font-size:34px;box-shadow:0 0 50px rgba(251,191,36,.45)}
+</style>
+
+<!-- ============ 1 ============ -->
+<div class="card s1" id=c1><div class=bg></div><div class=grid>
+ <div class="t hero"><div class=map></div><div class=ov></div>
+  <div class=pad style="padding:40px 44px"><div class="logo wm"><img src=logo.svg><span>After<b>glow</b></span></div></div>
+  <div class=pg><b>01</b> / 06</div>
+  <div class=big>Light a<br><em>memory.</em></div><div class=sub>Leave it on the map.</div></div>
+ <div class="t cnt"><div class=pad><div class="lab mono">Lights shining</div><b>74</b><span>memories, worldwide</span></div><i></i></div>
+ <div class=t><div class=pad><div class=sw><div class=dots><i class=on></i><i></i><i></i><i></i><i></i><i></i></div><div style="display:flex;align-items:flex-end;justify-content:space-between"><h4>See how<br>it <em>works</em></h4><div class=arrow><svg width=34 height=34 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div></div></div></div>
+</div><div class=grain style="background:url(grain.svg);opacity:.3"></div></div>
+
+<!-- ============ 2 ============ -->
+<div class="card s2" id=c2><div class=bg></div><div class=grid>
+ <div class=t><div class=pad><div class="lab mono">Add a memory</div><h3>Three steps. <em>One light.</em></h3></div><div class=pg><b>02</b> / 06</div></div>
+ <div class="t st"><div class=pad><div><div class=n>01</div><h4>Search a place</h4><small>Any city, street or landmark</small></div></div>
+  <svg class=ic width=54 height=54 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg>
+  <div class=vis><div class=field><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#a9a597" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M20 20l-4.200-4.200"/></svg>Paris<span style="margin-left:-12px">, France</span><i class=cur></i></div></div></div>
+ <div class="t st"><div class=pad><div><div class=n>02</div><h4>Place your pin</h4><small>Right where it happened</small></div></div>
+  <svg class=ic width=54 height=54 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-4.500 6.500-8 6.500-11a6.500 6.500 0 0 0-13 0c0 3 2.500 6.500 6.500 11z"/><circle cx="12" cy="10" r="2.200"/></svg>
+  <div class=vis style="right:60px;width:340px;height:200px"><div style="position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;background:radial-gradient(circle,rgba(251,191,36,.4),rgba(251,191,36,0) 62%)"></div><div class=pin style="--c:#fbbf24;left:138px;top:68px"></div></div></div>
+ <div class="t st"><div class=pad><div><div class=n>03</div><h4>Write your words</h4><small>Add their song, if you like</small></div></div>
+  <svg class=ic width=54 height=54 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19z"/></svg>
+  <div class=vis style="width:470px"><div class=note>“Under the Eiffel Tower where we promised forever.”</div></div></div>
+ <div class=t><div class=pad style="padding:0"><div class=foot><b>No account.</b> No sign-up. Just a place and your words.</div></div></div>
+</div><div class=grain style="background:url(grain.svg);opacity:.3"></div></div>
+
+<!-- ============ 3 ============ -->
+<div class="card s3" id=c3><div class=bg></div><div class=grid>
+ <div class="t K"><div class=feat></div><div class=pad><div class="lab mono">Key feature</div><h3 style="font-size:78px;line-height:1.02;margin-top:20px">Private<br><em>Memory Circles</em></h3><p style="font-size:31px;max-width:760px">A map just for your people. Share it by link or QR.</p></div><div class=pg><b>03</b> / 06</div>
+  <div class=qrb><img src=qr-dark.svg></div>
+  <div class=link><div>Scan to join</div><span style="font-size:34px;line-height:1.15;font-weight:500;color:#f4f1e8;margin-top:14px">the circle,<br><em style="font-family:LoraI;font-weight:400;color:#fbbf24">or open the link</em></span></div>
+  <div class=lock><svg width=58 height=58 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <div class=av style="bottom:56px"><i style="background:#2fd08a"></i><i style="background:#6f8cff"></i><i style="background:#a78bfa"></i><i style="background:#ff6b57"></i></div></div>
+ <div class=t><div class=pad><div class="lab mono">Comments</div><h3 style="font-size:44px">Only <em>inside</em> the circle</h3></div><div class=bub style="bottom:36px"><b>Claire</b>I still hear his laugh on this street.</div></div>
+ <div class=t><div class=pad><div class="lab mono">Privacy</div><h3 style="font-size:44px">Kept in <em>your</em> browser</h3><p style="font-size:23px;margin-top:12px">Never sent to a server.</p></div><div style="position:absolute;left:36px;bottom:40px;display:flex;align-items:center;gap:16px;height:84px;padding:0 30px 0 22px;border-radius:99px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.4);font-size:25px;font-weight:500"><svg width=34 height=34 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>This device only</div></div>
+ <div class="t" style="grid-column:1/3"><div class=pad style="padding:0 44px"><div class=row><div class=ico><svg width=40 height=40 viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg></div><div><h5>Whoever opens the link, <em>sees the circle.</em></h5></div></div></div></div>
+</div><div class=grain style="background:url(grain.svg);opacity:.3"></div></div>
+
+<!-- ============ 4 ============ -->
+<div class="card s4" id=c4><div class=bg></div><div class=grid>
+ <div class=t><div class=pad><div class="lab mono">Music</div><h3 style="font-size:76px;line-height:1.02;margin-top:20px">Dedicate<br><em>a song.</em></h3><p style="font-size:29px">Attach a Spotify track and press play inside the memory.</p></div><div class=pg><b>04</b> / 06</div>
+  <div class=pl><div class=cv><i></i></div><div style="flex:1;min-width:0"><div class=sp>● Spotify</div><div class=tt>The song they loved</div><div class=ar>Sunday Kitchen</div><div class=bar></div></div><div class=play><svg width=34 height=34 viewBox="0 0 24 24" fill="#07070a"><path d="M8 5v14l11-7z"/></svg></div></div></div>
+ <div class=t><div class=pad><div class="lab mono">Relations</div><h3 style="font-size:76px;line-height:1.02;margin-top:20px">Every bond,<br><em>its own colour.</em></h3></div>
+  <div style="position:absolute;left:44px;right:44px;top:266px;display:flex;justify-content:space-between"><i class=o style="--c:#ff6b57"></i><i class=o style="--c:#6f8cff"></i><i class=o style="--c:#2fd08a"></i><i class=o style="--c:#a78bfa"></i><i class=o style="--c:#ff8a3d"></i><i class=o style="--c:#fbbf24"></i></div>
+  <div class=pins><span style="--c:#ff6b57"><i></i>Mother</span><span style="--c:#6f8cff"><i></i>Father</span><span style="--c:#2fd08a"><i></i>Friend</span><span style="--c:#a78bfa"><i></i>Mentor</span><span style="--c:#ff8a3d"><i></i>Cousin</span><span style="--c:#fbbf24"><i></i>Teacher</span></div></div>
+</div><div class=grain style="background:url(grain.svg);opacity:.3"></div></div>
+
+<!-- ============ 5 ============ -->
+<div class="card s5" id=c5><div class=bg></div><div class=grid>
+ <div class="t D"><div class=pad><div class="lab mono">Share</div><h3>Save it as a <em>story</em></h3></div><div class=pg><b>05</b> / 06</div><div class=ph></div><div class=dl><svg width=30 height=30 viewBox="0 0 24 24" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>1080 × 1920 image</div></div>
+ <div class="t C"><div class=orb></div><div class=core><svg width=54 height=54 viewBox="0 0 24 24" fill="none" stroke="#1a1204" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.500 5 6 5 9a5 5 0 0 1-10 0c0-1.800.8-3 2-4 .2 1.500.8 2 1.500 2.300C10 8 10.500 5.500 12 3z" fill="#1a1204"/></svg></div><div class=pad><div class="lab mono">Together</div><h3>One tap.<br><em>One more</em> flame.</h3></div><div class=btn>Light it up · 33 lit</div></div>
+ <div class="t"><div class=pad><div class="lab mono">Explore</div><h3>Next, <em>and next.</em></h3><p style="font-size:24px">Nearest first, worldwide.</p></div><div class=nl><div><b>Berlin</b><span>2 km</span></div><div><b>Potsdam</b><span>26 km</span></div><div><b>Hamburg</b><span>255 km</span></div></div><div class=nav><div><svg width=28 height=28 viewBox="0 0 24 24" fill="none" stroke="#f4f1e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Prev</div><div>Next<svg width=28 height=28 viewBox="0 0 24 24" fill="none" stroke="#f4f1e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div></div>
+</div><div class=grain style="background:url(grain.svg);opacity:.3"></div></div>
+
+<!-- ============ 6 ============ -->
+<div class="card s6" id=c6><div class=bg></div><div class=grid>
+ <div class="t C"><img class=waves src=waves_post_dark.svg><div class=pad><div class="logo wm"><img src=logo.svg><span>After<b>glow</b></span></div></div><div class=pg><b>06</b> / 06</div>
+  <div class=big>Your turn.<br><em>Light one.</em></div><div class=url>Free · no sign-up · <b>EN</b> / <b>DE</b></div></div>
+ <div class="t" style="grid-column:1/3"><div class=pad style="padding:0"><div class=pill style="left:44px;bottom:auto;top:50%;transform:translateY(-50%)"><svg width=36 height=36 viewBox="0 0 24 24" fill="#1a1204"><path d="M12 21s-7-4.500-9.500-9A5.500 5.500 0 0 1 12 6.500 5.500 5.500 0 0 1 21.500 12C19 16.500 12 21 12 21z"/></svg>Link in bio</div>
+  <div class=qrb style="right:44px;top:50%;bottom:auto;transform:translateY(-50%);width:200px;height:200px;padding:18px;border-radius:30px"><img src=qr-site.svg></div>
+  <div style="position:absolute;left:384px;top:50%;transform:translateY(-50%);font-size:25px;white-space:nowrap;color:#cfcabb;font-weight:300;line-height:1.35">imfaiqahmd<b style="color:var(--g);font-weight:500">.github.io</b>/afterglow</div></div></div>
+</div><div class=grain style="background:url(grain.svg);opacity:.3"></div></div>
