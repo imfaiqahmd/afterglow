@@ -51,7 +51,7 @@ RAYS
 <div class="logo wm">LOGO<span>After<b>glow</b></span></div>
 RINGS
 QUOTES
-<div class=qr><div class=bx><img src=qr.svg></div><div class="l mono">Scan to<br>light a memory</div></div>
+<div class=qr><div class=bx><img src=qr.svg></div><div class="l mono">Light a memory</div></div>
 <div class=cap>CAP</div>
 <div class=grain style="background:url(../grain.svg);opacity:.35"></div>
 </div>'''
