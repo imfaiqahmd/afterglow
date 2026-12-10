@@ -47,13 +47,5 @@ skin=np.clip((skin>.45).astype(np.float32),0,1);skin=cv2.GaussianBlur(cv2.morpho
 thumb=poly([(318,606),(346,590),(372,596),(396,624),(402,690),(380,712),(340,700),(322,660)])
 occ=np.clip(phone+skin+thumb,0,1)
 img=card(img,front,[(317,461),(716,367),(779,599),(384,703)],occl=occ)
-# new notification
-n=cv2.imread('/tmp/nfc/notif.png',cv2.IMREAD_UNCHANGED)
-nh,nw=n.shape[:2]
-q=[(640,484),(814,431),(842,481),(668,534)]
-M=cv2.getPerspectiveTransform(np.float32([[0,0],[nw,0],[nw,nh],[0,nh]]),np.float32(q))
-Nw=cv2.warpPerspective(n,M,(W,H),flags=cv2.INTER_AREA)
-a=(Nw[...,3:4].astype(np.float32)/255)
-img=(img.astype(np.float32)*(1-a)+Nw[...,:3].astype(np.float32)*a).clip(0,255).astype(np.uint8)
 cv2.imwrite('/tmp/nfc/out.jpg',img,[cv2.IMWRITE_JPEG_QUALITY,94])
 cv2.imwrite('/tmp/nfc/outz.jpg',cv2.resize(img[330:756,580:900],None,fx=2,fy=2))
