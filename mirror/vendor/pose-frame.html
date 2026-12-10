@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>pose</title>
+<script src="pose/pose.js"></script>
+<script>
+/* The pose model runs in its own page so it cannot clash with the hand model. */
+var P=new Pose({locateFile:function(f){return "pose/"+f}});
+P.setOptions({modelComplexity:0,smoothLandmarks:true,enableSegmentation:false,minDetectionConfidence:.5,minTrackingConfidence:.5});
+P.onResults(function(r){parent.postMessage({type:"pose",lm:r.poseLandmarks||null},"*")});
+var busy=false;
+addEventListener("message",function(e){var d=e.data||{};
+  if(d.type==="init"){P.initialize().then(function(){parent.postMessage({type:"ready"},"*")}).catch(function(err){parent.postMessage({type:"fail",msg:String(err)},"*")})}
+  else if(d.type==="frame"&&!busy){busy=true;P.send({image:d.bm}).catch(function(){}).then(function(){try{d.bm.close()}catch(x){}busy=false;parent.postMessage({type:"done"},"*")})}
+  else if(d.type==="frame"){try{d.bm.close()}catch(x){}}
+});
+parent.postMessage({type:"loaded"},"*");
+</script>

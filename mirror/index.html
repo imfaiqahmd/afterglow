@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Afterglow · Mirror</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Hanken;font-weight:200;src:url(fonts/hanken-grotesk-latin-200-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:300;src:url(fonts/hanken-grotesk-latin-300-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;font-weight:400;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;font-style:italic;font-weight:400 700;src:url(fonts/Lora-Italic-Variable.ttf) format("truetype");font-display:swap}
+:root{--bg:#07070a;--gold:#fbbf24;--gold2:#fcd34d;--cream:#f3e2ad;--ink:#f6f2e6;--mute:#b9b4a4;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Hanken,system-ui,sans-serif;font-weight:300;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.045;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .4  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(7,7,10,.75))}
+#v{position:fixed;left:-9999px;top:0;width:640px;height:480px}
+.mono{font-family:Plex,ui-monospace,monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:400}
+.top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(22px + env(safe-area-inset-top)) 28px 0;z-index:5;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:300;font-size:24px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand img{width:30px;height:30px}.brand .wm{white-space:nowrap}.brand b{font-weight:300;color:var(--gold)}
+.tr{display:flex;align-items:center;gap:18px}
+.seg{display:flex;border:1px solid rgba(251,191,36,.35);border-radius:999px;overflow:hidden;background:rgba(251,191,36,.05);backdrop-filter:blur(8px)}
+.seg button{padding:8px 14px;font-family:Plex,monospace;font-size:11px;letter-spacing:.2em;color:var(--mute);transition:all .5s var(--ease)}
+.seg button.on{background:linear-gradient(180deg,#fcd34d,#f5ad1d);color:#1a1204}
+.back{color:var(--mute);text-decoration:none;transition:color .5s var(--ease)}.back:hover{color:var(--gold)}
+#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 28px 40px;gap:26px;transition:opacity 1.2s var(--ease),visibility 1.2s}
+#start.out{opacity:0;visibility:hidden}
+#start .k{color:var(--gold);opacity:0;animation:rise 1.4s .2s var(--ease) forwards}
+#start h1{font-weight:200;font-size:clamp(46px,9vw,118px);line-height:1.02;letter-spacing:-.03em;opacity:0;animation:rise 1.5s .45s var(--ease) forwards}
+#start h1 em{font-family:Lora,serif;font-style:italic;font-weight:400;color:var(--gold);letter-spacing:-.01em}
+#start p{max-width:36em;font-size:clamp(17px,2vw,22px);line-height:1.5;color:var(--mute);opacity:0;animation:rise 1.5s .8s var(--ease) forwards}
+.go{position:relative;margin-top:8px;padding:19px 56px;border-radius:999px;font-family:Plex,monospace;font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:#1a1204;background:radial-gradient(120% 220% at 30% 0%,#fff0b3 0,#fcd34d 38%,#fbbf24 62%,#e89a0c 100%);box-shadow:0 0 54px rgba(251,191,36,.5),inset 0 1px 0 rgba(255,255,255,.55);opacity:0;animation:rise 1.5s 1.15s var(--ease) forwards;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.go:hover{transform:translateY(-2px);box-shadow:0 0 84px rgba(251,191,36,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.go:disabled{opacity:.6;cursor:wait}
+#start .priv{font-family:Plex,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a8574;max-width:46em;line-height:1.7;animation-delay:1.5s}
+@keyframes rise{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#hud{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 28px calc(26px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity 1.2s var(--ease) .4s,visibility 0s .4s;pointer-events:none}
+#hud.on{opacity:1;visibility:visible}
+#hud>*{pointer-events:auto}
+.hl{display:flex;flex-direction:column;gap:12px}
+.stat{display:flex;align-items:center;gap:10px;color:var(--cream)}
+.dot{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c9,#fbbf24 60%,#e89a0c);box-shadow:0 0 14px rgba(251,191,36,.9);animation:pulse 2.4s ease-in-out infinite}
+.dot.off{background:#4a4636;box-shadow:none;animation:none}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
+.hint{color:var(--mute);max-width:34em;line-height:1.7;font-size:11px}
+.hc{text-align:center;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:4px}
+.hc .n{font-weight:300;font-size:46px;line-height:1;color:var(--ink);letter-spacing:-.02em;text-shadow:0 0 30px rgba(251,191,36,.5)}
+.hc .n b{font-weight:300;color:var(--gold)}
+.hc .mono{color:var(--mute);font-size:11px}
+.hr{display:flex;gap:10px}
+.pill{padding:11px 20px;border-radius:999px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.06);backdrop-filter:blur(10px);font-family:Plex,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);transition:all .5s var(--ease)}
+.pill:hover{background:rgba(251,191,36,.18);border-color:var(--gold)}
+#msg{position:fixed;left:50%;top:calc(88px + env(safe-area-inset-top));transform:translateX(-50%);z-index:6;padding:12px 22px;border-radius:999px;border:1px solid rgba(251,191,36,.4);background:rgba(7,7,10,.7);backdrop-filter:blur(12px);color:var(--cream);font-family:Plex,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .8s var(--ease);max-width:92vw;text-align:center;line-height:1.6}
+#msg.on{opacity:1}
+@media(max-width:700px){.top{padding-left:18px;padding-right:18px}.brand{font-size:21px}.back{display:none}#hud{flex-direction:column;align-items:stretch;padding:0 18px calc(20px + env(safe-area-inset-bottom))}.hc{position:static;transform:none;order:-1;margin-bottom:6px}.hr{justify-content:space-between}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){#start .k,#start h1,#start p,.go,#start .priv{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vig"></div><div class="grain"></div>
+<video id="v" playsinline muted></video>
+
+<div class="top">
+  <a class="brand" href="../" aria-label="Afterglow"><img src="logo.svg" alt=""><span class="wm">After<b>glow</b></span></a>
+  <div class="tr">
+    <a class="back mono" href="../" id="tBack">The map</a>
+    <div class="seg" role="group" aria-label="Language"><button id="lEN" class="on">EN</button><button id="lDE">DE</button></div>
+  </div>
+</div>
+
+<section id="start">
+  <div class="k mono" id="tK"></div>
+  <h1 id="tH"></h1>
+  <p id="tP"></p>
+  <button class="go" id="go"></button>
+  <div class="priv" id="tPriv"></div>
+</section>
+
+<div id="msg"></div>
+
+<div id="hud">
+  <div class="hl">
+    <div class="stat mono"><span class="dot" id="dot"></span><span id="tStat"></span></div>
+    <div class="hint mono" id="tHint"></div>
+  </div>
+  <div class="hc"><div class="n" id="cnt">0</div><div class="mono" id="tLit"></div></div>
+  <div class="hr"><button class="pill" id="bFs"></button><button class="pill" id="bStop"></button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- text (EN / DE) ---------- */
+var T={
+EN:{k:"An interactive mirror",h:"Step into the <em>light.</em>",p:"Your hands and your voice light up the network. Bring your thumb and finger together to leave a light. Speak, and it glows.",go:"Begin",priv:"Camera and microphone stay in your browser. Nothing is recorded or uploaded.",stat:"Camera on · Mic on",statCam:"Camera on · Mic off",statMic:"Camera off · Mic on",statNone:"Mouse mode",hint:"Raise your hands · Pinch to light a memory · Speak to make it glow",lit:"lights lit",fs:"Fullscreen",stop:"Stop",back:"The map",wake:"Waking the lights…",noCam:"No camera found. Move your mouse, click to light a memory.",modelsOff:"Motion mode. Hand tracking could not start.",denied:"Camera blocked. Allow it in the address bar, or use your mouse."},
+DE:{k:"Ein interaktiver Spiegel",h:"Tritt ins <em>Licht.</em>",p:"Deine Hände und deine Stimme bringen das Netz zum Leuchten. Führe Daumen und Finger zusammen, um ein Licht zu setzen. Sprich, und es glüht.",go:"Beginnen",priv:"Kamera und Mikrofon bleiben in deinem Browser. Nichts wird aufgenommen oder hochgeladen.",stat:"Kamera an · Mikro an",statCam:"Kamera an · Mikro aus",statMic:"Kamera aus · Mikro an",statNone:"Mausmodus",hint:"Hebe deine Hände · Zwicke zusammen für ein Licht · Sprich, damit es glüht",lit:"Lichter entzündet",fs:"Vollbild",stop:"Beenden",back:"Die Karte",wake:"Lichter werden geweckt…",noCam:"Keine Kamera gefunden. Bewege die Maus, klicke für ein Licht.",modelsOff:"Bewegungsmodus. Handerkennung konnte nicht starten.",denied:"Kamera blockiert. Erlaube sie in der Adressleiste oder nutze die Maus."}
+};
+var lang=(localStorage.getItem("afterglow_mirror_lang")||((navigator.language||"").slice(0,2)==="de"?"DE":"EN"));
+var $=function(s){return document.querySelector(s)};
+function applyLang(){
+  var t=T[lang];document.documentElement.lang=lang.toLowerCase();
+  $("#tK").textContent=t.k;$("#tH").innerHTML=t.h;$("#tP").textContent=t.p;$("#go").textContent=t.go;$("#tPriv").textContent=t.priv;
+  $("#tHint").textContent=t.hint;$("#tLit").textContent=t.lit;$("#bFs").textContent=t.fs;$("#bStop").textContent=t.stop;$("#tBack").textContent=t.back;
+  $("#lEN").classList.toggle("on",lang==="EN");$("#lDE").classList.toggle("on",lang==="DE");setStat();
+}
+function setLang(l){lang=l;try{localStorage.setItem("afterglow_mirror_lang",l)}catch(e){}applyLang()}
+$("#lEN").onclick=function(){setLang("EN")};$("#lDE").onclick=function(){setLang("DE")};
+
+/* ---------- canvas ---------- */
+var cv=$("#c"),ctx=cv.getContext("2d"),W=0,H=0,dpr=1;
+var GOLDS=[[251,191,36],[252,211,77],[255,226,130],[245,173,29]],SILVER=[236,232,222],CREAM=[255,244,214];
+function sprite(c){var s=document.createElement("canvas");s.width=s.height=128;var x=s.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,"rgba("+c+",1)");g.addColorStop(.22,"rgba("+c+",.55)");g.addColorStop(.55,"rgba("+c+",.14)");g.addColorStop(1,"rgba("+c+",0)");x.fillStyle=g;x.fillRect(0,0,128,128);return s}
+var SG=GOLDS.map(sprite),SS=sprite(SILVER),SC=sprite(CREAM);
+function glow(spr,x,y,r,a){ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.drawImage(spr,x-r,y-r,r*2,r*2)}
+var nodes=[],LD=150,PD=240;
+function size(){
+  dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  LD=W<700?120:170;PD=W<700?150:230;
+  var n=Math.max(60,Math.min(150,Math.round(W*H/9500)));nodes=[];
+  for(var i=0;i<n;i++){var big=Math.random()<.16;nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:big?2.8:1.2+Math.random()*.9,big:big,s:SG[(Math.random()*SG.length)|0],ph:Math.random()*6.28})}
+}
+size();addEventListener("resize",size);
+
+/* ---------- state ---------- */
+var running=false,hasCam=false,hasMic=false,modelsOn=false,stream=null,lastT=0;
+var ptr={x:-999,y:-999,on:false};
+var vol=0,volRaw=0,floor=.01,peak=.08,lastBurst=0,rings=[];
+var lights=[],lastPinch=[0,0];
+var pose={p:[],a:0,seen:0},hands={};  // hands[label]={p:[21],a:0,seen:0,pinch:false}
+var motion={x:W/2,y:H/2,a:0,v:0};
+var src=$("#v"),vw=640,vh=480;
+var CONN_HAND=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+var CONN_POSE=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+var JOINTS=[11,12,13,14,15,16,23,24,25,26,27,28];
+var TIPS=[4,8,12,16,20];
+
+function map(l){ // landmark (0..1) -> screen, mirrored, cover-fit
+  var s=Math.max(W/vw,H/vh),ox=(W-vw*s)/2,oy=(H-vh*s)/2;
+  return {x:W-(l.x*vw*s+ox),y:l.y*vh*s+oy,v:l.visibility==null?1:l.visibility};
+}
+function sm(arr,tgt,k){for(var i=0;i<tgt.length;i++){var t=tgt[i];if(!arr[i])arr[i]={x:t.x,y:t.y,v:t.v};else{arr[i].x+=(t.x-arr[i].x)*k;arr[i].y+=(t.y-arr[i].y)*k;arr[i].v=t.v}}}
+
+/* ---------- results from models ---------- */
+var cntH=0,cntP=0,lastLm=null;
+function onHands(r){cntH++;lastLm=r.multiHandLandmarks&&r.multiHandLandmarks.length;
+  var now=performance.now(),got={};
+  if(r.multiHandLandmarks){for(var i=0;i<r.multiHandLandmarks.length;i++){
+    var lab=(r.multiHandedness&&r.multiHandedness[i]&&r.multiHandedness[i].label)||(i?"Left":"Right");
+    if(got[lab])lab=lab==="Left"?"Right":"Left";got[lab]=1;
+    var h=hands[lab]||(hands[lab]={p:[],a:0,seen:0,pinch:false,id:lab});
+    sm(h.p,r.multiHandLandmarks[i].map(map),h.seen&&now-h.seen<500?.55:1);h.seen=now}}
+}
+function onPose(r){cntP++;
+  if(r.poseLandmarks){var now=performance.now();sm(pose.p,r.poseLandmarks.map(map),pose.seen&&now-pose.seen<600?.45:1);pose.seen=now}
+}
+function loadScript(u){return new Promise(function(res,rej){var s=document.createElement("script");s.src=u;s.onload=res;s.onerror=function(){rej(new Error(u))};document.head.appendChild(s)})}
+var H_,pf=null,poseReady=false,poseBusy=false;
+function initPose(){return new Promise(function(res){
+  var f=document.createElement("iframe");f.style.cssText="position:fixed;left:-9999px;width:2px;height:2px;border:0";f.src="vendor/pose-frame.html";document.body.appendChild(f);pf=f;
+  var to=setTimeout(function(){res(false)},45000);
+  addEventListener("message",function(e){if(e.source!==f.contentWindow)return;var d=e.data||{};
+    if(d.type==="loaded")f.contentWindow.postMessage({type:"init"},"*");
+    else if(d.type==="ready"){poseReady=true;clearTimeout(to);res(true)}
+    else if(d.type==="fail"){clearTimeout(to);res(false)}
+    else if(d.type==="pose"){onPose({poseLandmarks:d.lm})}
+    else if(d.type==="done"){poseBusy=false}});
+})}
+function initModels(){
+  return loadScript("vendor/hands/hands.js").then(function(){
+    H_=new Hands({locateFile:function(f){return "vendor/hands/"+f}});
+    H_.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.55,minTrackingConfidence:.5});H_.onResults(onHands);window.__H=H_;
+    return H_.initialize();
+  }).then(function(){modelsOn=true;runModels();return initPose()}).then(function(ok){if(!ok)console.warn("pose model off")}).catch(function(e){console.warn("models",e);modelsOn=false;toast(T[lang].modelsOff,5000)});
+}
+var frameN=0;
+function runModels(){
+  if(!running||!modelsOn)return;
+  if(document.hidden||src.readyState<2){setTimeout(runModels,120);return}
+  if(poseReady&&!poseBusy&&(frameN&1)===0&&window.createImageBitmap){poseBusy=true;createImageBitmap(src).then(function(bm){pf.contentWindow.postMessage({type:"frame",bm:bm},"*",[bm])}).catch(function(){poseBusy=false})}
+  frameN++;
+  H_.send({image:src}).catch(function(){}).then(function(){setTimeout(runModels,0)});
+}
+
+/* ---------- Level 1: motion from the video (works without any model) ---------- */
+var mc=document.createElement("canvas");mc.width=64;mc.height=48;var mx=mc.getContext("2d",{willReadFrequently:true}),prev=null,lastM=0;
+function sense(now){
+  if(!hasCam||src.readyState<2||now-lastM<60)return;lastM=now;
+  mx.drawImage(src,0,0,64,48);var d=mx.getImageData(0,0,64,48).data,g=new Uint8Array(64*48),sx=0,sy=0,n=0;
+  for(var i=0,j=0;i<d.length;i+=4,j++){g[j]=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)|0;if(prev){var df=Math.abs(g[j]-prev[j]);if(df>26){sx+=j%64;sy+=(j/64)|0;n++}}}
+  prev=g;
+  if(n>14){var p=map({x:(sx/n)/64,y:(sy/n)/48});motion.x+=(p.x-motion.x)*.4;motion.y+=(p.y-motion.y)*.4;motion.v=Math.min(1,n/260)}else motion.v*=.8;
+}
+
+/* ---------- audio ---------- */
+var AC,an,ad;
+function initAudio(s){
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();var m=AC.createMediaStreamSource(s);an=AC.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;m.connect(an);ad=new Uint8Array(an.fftSize)}catch(e){an=null}
+}
+function listen(){
+  if(!an)return;an.getByteTimeDomainData(ad);var s=0;for(var i=0;i<ad.length;i++){var v=(ad[i]-128)/128;s+=v*v}
+  volRaw=Math.sqrt(s/ad.length);floor=Math.min(floor*.999+volRaw*.001,.04);peak=Math.max(peak*.9985,volRaw,.05);
+  var t=Math.max(0,Math.min(1,(volRaw-floor*1.6)/(peak-floor*1.6)));vol+=(t-vol)*(t>vol?.35:.07);
+}
+
+/* ---------- lights ---------- */
+function addLight(x,y){
+  if(lights.length>=40)lights.shift();lights.push({x:x,y:y,t:performance.now(),ph:Math.random()*6.28,s:SG[1]});
+  rings.push({x:x,y:y,t:performance.now(),a:.9,r0:6,sp:.2});setCount();
+}
+function setCount(){$("#cnt").innerHTML="<b>"+lights.length+"</b>"}
+cv.addEventListener("pointerdown",function(e){if(!running)return;addLight(e.clientX,e.clientY)});
+addEventListener("pointermove",function(e){ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},{passive:true});
+document.documentElement.addEventListener("mouseleave",function(){ptr.on=false});
+
+/* ---------- start / stop ---------- */
+var tm;function toast(s,ms){var m=$("#msg");m.textContent=s;m.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){m.classList.remove("on")},ms||4000)}
+function setStat(){var t=T[lang];$("#tStat").textContent=hasCam&&hasMic?t.stat:hasCam?t.statCam:hasMic?t.statMic:t.statNone;$("#dot").classList.toggle("off",!hasCam&&!hasMic)}
+function begin(){
+  var b=$("#go");b.disabled=true;b.textContent=T[lang].wake;
+  var md=navigator.mediaDevices,p;
+  if(!md||!md.getUserMedia){p=Promise.reject(new Error("nomedia"))}
+  else p=md.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:"user"},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).catch(function(){
+    return md.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:"user"}}).catch(function(){return md.getUserMedia({audio:true})})});
+  function live(){running=true;setStat();$("#start").classList.add("out");$("#hud").classList.add("on");setCount()}
+  p.then(function(s){stream=s;hasCam=s.getVideoTracks().length>0;hasMic=s.getAudioTracks().length>0;
+    if(hasMic)initAudio(s);
+    if(hasCam){src.srcObject=s;return src.play().then(function(){vw=src.videoWidth||640;vh=src.videoHeight||480;live();initModels()})}
+    live();
+  }).catch(function(e){toast(e&&e.name==="NotAllowedError"?T[lang].denied:T[lang].noCam,6000);live()});
+}
+$("#go").onclick=begin;
+function stop(){
+  running=false;modelsOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;hasCam=hasMic=false;vol=0;
+  if(AC)try{AC.close()}catch(e){}an=null;pose.p=[];pose.seen=0;hands={};
+  $("#hud").classList.remove("on");var s=$("#start");s.classList.remove("out");$("#go").disabled=false;$("#go").textContent=T[lang].go;setStat();
+}
+$("#bStop").onclick=stop;
+$("#bFs").onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()};
+addEventListener("keydown",function(e){if(e.key==="Escape"&&running&&!document.fullscreenElement)stop();if(e.key==="f"||e.key==="F")$("#bFs").click()});
+
+/* ---------- drawing ---------- */
+function line(a,b,al,w,col){ctx.globalAlpha=al;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+var GOLDL="rgb(252,211,77)",CREAML="rgb(255,244,214)",SILL="rgb(236,232,222)";
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function frame(tm){
+  requestAnimationFrame(frame);
+  var now=performance.now(),dt=Math.min(50,now-(lastT||now));lastT=now;
+  if(running){sense(now);listen()}
+  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.fillStyle="#07070a";ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation="lighter";
+
+  /* presence fades */
+  var poseOn=pose.seen&&now-pose.seen<700&&pose.p.length>28;pose.a+=((poseOn?1:0)-pose.a)*.12;
+  var hl=[];for(var k in hands){var h=hands[k],on=h.seen&&now-h.seen<500&&h.p.length===21;h.a+=((on?1:0)-h.a)*.2;if(h.a>.03)hl.push(h)}
+
+  /* big aura: follows torso / pointer / bottom centre, breathes with the voice */
+  var ax=W/2,ay=H*1.02,ar=Math.max(W,H)*.55,aa=.05+vol*.08;
+  if(pose.a>.05){var P=pose.p;ax=(P[11].x+P[12].x+P[23].x+P[24].x)/4;ay=(P[11].y+P[12].y+P[23].y+P[24].y)/4;ar=Math.max(W,H)*.42;aa=.06+vol*.1}
+  else if(ptr.on&&!hasCam){ax=ptr.x;ay=ptr.y;ar=Math.max(W,H)*.3;aa=.06}
+  glow(SG[1],ax,ay,ar*(1+vol*.18),aa);
+
+  /* attractors */
+  var at=[];
+  if(ptr.on)at.push({x:ptr.x,y:ptr.y,s:1,c:CREAML});
+  if(poseOn){var P2=pose.p;for(var j=0;j<JOINTS.length;j++){var q=P2[JOINTS[j]];if(q.v>.5)at.push({x:q.x,y:q.y,s:.7*pose.a,c:GOLDL})}if(P2[0].v>.5)at.push({x:P2[0].x,y:P2[0].y,s:1*pose.a,c:GOLDL})}
+  for(var hi=0;hi<hl.length;hi++){var hh=hl[hi],col=hh.id==="Left"?SILL:GOLDL;for(var t=0;t<TIPS.length;t++)at.push({x:hh.p[TIPS[t]].x,y:hh.p[TIPS[t]].y,s:.85*hh.a,c:col})}
+  if(motion.v>.12&&(!modelsOn||(!poseOn&&!hl.length)))at.push({x:motion.x,y:motion.y,s:motion.v,c:GOLDL});
+  for(var li=0;li<lights.length;li++)at.push({x:lights[li].x,y:lights[li].y,s:.45,c:GOLDL,pull:1});
+
+  /* ambient network */
+  var boost=1+vol*1.4;
+  if(!still)for(var i=0;i<nodes.length;i++){var n=nodes[i];n.x+=n.vx*(1+vol*2);n.y+=n.vy*(1+vol*2);
+    if(n.x<-20)n.x=W+20;else if(n.x>W+20)n.x=-20;if(n.y<-20)n.y=H+20;else if(n.y>H+20)n.y=-20;
+    for(var a=0;a<at.length;a++){var A=at[a],dx=A.x-n.x,dy=A.y-n.y,d=Math.hypot(dx,dy);if(d<PD&&d>1){if(d>54){var f=(1-d/PD)*.022*A.s;n.x+=dx*f;n.y+=dy*f}else{var pf2=(54-d)*.06;n.x-=dx/d*pf2;n.y-=dy/d*pf2}}}}
+  ctx.lineCap="round";
+  for(var i2=0;i2<nodes.length;i2++){var p1=nodes[i2];for(var j2=i2+1;j2<nodes.length;j2++){var p2=nodes[j2],d2=Math.hypot(p1.x-p2.x,p1.y-p2.y);if(d2<LD)line(p1,p2,Math.min(1,(1-d2/LD)*.38*boost),.8,GOLDL)}}
+  for(var a2=0;a2<at.length;a2++){var A2=at[a2];for(var i3=0;i3<nodes.length;i3++){var n3=nodes[i3],d3=Math.hypot(A2.x-n3.x,A2.y-n3.y);if(d3<PD)line(A2,n3,(1-d3/PD)*.62*A2.s*boost,1,A2.c)}}
+  for(var i4=0;i4<nodes.length;i4++){var n4=nodes[i4],tw=.55+.45*Math.sin(tm/900+n4.ph),R=(n4.big?n4.r*7:n4.r*4)*(1+vol*.5);glow(n4.s,n4.x,n4.y,R,.9*tw*Math.min(1,boost*.8));glow(SC,n4.x,n4.y,n4.r*1.5,.9*tw)}
+
+  /* lights the visitor has left */
+  for(var l=0;l<lights.length;l++){var L=lights[l],age=(now-L.t)/1000,bl=Math.min(1,age*1.6),br=.7+.3*Math.sin(tm/700+L.ph);
+    glow(L.s,L.x,L.y,(34+vol*26)*bl*br+8,.95*bl);glow(SC,L.x,L.y,9*bl,1);
+    for(var m=l+1;m<lights.length;m++){var M=lights[m],dd=dist(L,M);if(dd<Math.max(W,H)*.34)line(L,M,(1-dd/(Math.max(W,H)*.34))*.5,1,GOLDL)}}
+
+  /* person: body constellation */
+  if(pose.a>.03){var P3=pose.p,pa=pose.a;
+    for(var c=0;c<CONN_POSE.length;c++){var u=P3[CONN_POSE[c][0]],w=P3[CONN_POSE[c][1]];if(u&&w&&u.v>.5&&w.v>.5)line(u,w,.55*pa,1.4,GOLDL)}
+    for(var j3=0;j3<JOINTS.length;j3++){var q3=P3[JOINTS[j3]];if(q3.v>.5){glow(SG[1],q3.x,q3.y,16+vol*10,.9*pa);glow(SC,q3.x,q3.y,3.4,pa)}}
+    var nose=P3[0],sw=dist(P3[11],P3[12])||120;
+    if(nose.v>.5){var hr=Math.max(26,sw*.34);glow(SG[2],nose.x,nose.y,hr*2.4*(1+vol*.25),.75*pa);
+      ctx.globalAlpha=.9*pa;ctx.strokeStyle=GOLDL;ctx.lineWidth=2;var rot=tm/2600;
+      for(var q4=0;q4<4;q4++){ctx.globalAlpha=pa*[.18,.38,.66,1][q4];ctx.beginPath();ctx.arc(nose.x,nose.y,hr,rot+q4*.62-1.6,rot+q4*.62-1.6+.62);ctx.stroke()} // logo-ring trail
+      glow(SC,nose.x,nose.y,7,pa)}
+  }
+
+  /* hands */
+  var tipsOut={};
+  for(var hi2=0;hi2<hl.length;hi2++){var hd=hl[hi2],pts=hd.p,ha=hd.a,isS=hd.id==="Left",lc=isS?SILL:GOLDL,spr=isS?SC:SG[1];
+    for(var c2=0;c2<CONN_HAND.length;c2++){var a1=pts[CONN_HAND[c2][0]],b1=pts[CONN_HAND[c2][1]];line(a1,b1,.62*ha,1.3,lc)}
+    var pc={x:(pts[0].x+pts[5].x+pts[9].x+pts[13].x+pts[17].x)/5,y:(pts[0].y+pts[5].y+pts[9].y+pts[13].y+pts[17].y)/5},hs=dist(pts[0],pts[9])||60;
+    glow(spr,pc.x,pc.y,hs*.8*(1+vol*.3),(isS?.28:.5)*ha);
+    for(var s=1;s<21;s++){glow(spr,pts[s].x,pts[s].y,TIPS.indexOf(s)>=0?16+vol*8:6,(TIPS.indexOf(s)>=0?.95:.55)*ha);if(TIPS.indexOf(s)>=0)glow(SC,pts[s].x,pts[s].y,3,ha)}
+    tipsOut[hd.id]=pts[8];
+    /* pinch = leave a light */
+    var pd=dist(pts[4],pts[8])/hs,pin=pd<.36&&ha>.6;
+    if(pin&&!hd.pinch&&now-(lastPinch[isS?1:0])>800){lastPinch[isS?1:0]=now;addLight((pts[4].x+pts[8].x)/2,(pts[4].y+pts[8].y)/2)}
+    hd.pinch=pin;
+    if(pin){var mid={x:(pts[4].x+pts[8].x)/2,y:(pts[4].y+pts[8].y)/2};glow(SC,mid.x,mid.y,26+10*Math.sin(tm/120),.9)}
+  }
+  /* the touch: two index fingers meet */
+  if(tipsOut.Left&&tipsOut.Right){var g=dist(tipsOut.Left,tipsOut.Right),lim=Math.min(W,H)*.2;
+    if(g<lim){var k2=1-g/lim,mid2={x:(tipsOut.Left.x+tipsOut.Right.x)/2,y:(tipsOut.Left.y+tipsOut.Right.y)/2};
+      line(tipsOut.Left,tipsOut.Right,.9*k2,1.6,CREAML);glow(SG[2],mid2.x,mid2.y,40+k2*190,.35+k2*.65);glow(SC,mid2.x,mid2.y,10+k2*22,k2);
+      if(k2>.82&&now-lastBurst>900){lastBurst=now;rings.push({x:mid2.x,y:mid2.y,t:now,a:1,r0:10,sp:.3});rings.push({x:mid2.x,y:mid2.y,t:now+140,a:.7,r0:10,sp:.2})}}}
+
+  /* voice rings (from the head, or the bottom centre) */
+  if(vol>.4&&now-lastBurst>700){lastBurst=now;var ox=W/2,oy=H*.92;if(pose.a>.3&&pose.p[0].v>.5){ox=pose.p[0].x;oy=pose.p[0].y}rings.push({x:ox,y:oy,t:now,a:.3+vol*.4,r0:20,sp:.12+vol*.1})}
+  for(var r=rings.length-1;r>=0;r--){var R2=rings[r],ag=(now-R2.t);if(ag<0)continue;var rad=R2.r0+ag*R2.sp,al=R2.a*(1-ag/2200);if(al<=0){rings.splice(r,1);continue}
+    ctx.globalAlpha=al*.8;ctx.strokeStyle=GOLDL;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(R2.x,R2.y,rad,0,6.283);ctx.stroke();
+    ctx.globalAlpha=al*.14;ctx.lineWidth=6;ctx.beginPath();ctx.arc(R2.x,R2.y,rad,0,6.283);ctx.stroke()}
+
+  /* mouse pointer glow (no camera) */
+  if(ptr.on&&running){glow(SG[2],ptr.x,ptr.y,44,.7);glow(SC,ptr.x,ptr.y,6,1)}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+}
+applyLang();requestAnimationFrame(frame);
+window.__mirror={state:function(){return{cH:cntH,cP:cntP,lastLm:lastLm,vw:vw,vh:vh,rs:src.readyState,pr:poseReady,running:running,hasCam:hasCam,hasMic:hasMic,modelsOn:modelsOn,pose:pose.a,hands:Object.keys(hands).map(function(k){return[k,+hands[k].a.toFixed(2)]}),vol:+vol.toFixed(2),lights:lights.length,motion:+motion.v.toFixed(2)}}};
+})();
+</script>
+</body>
+</html>
