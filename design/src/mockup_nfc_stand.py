@@ -31,10 +31,18 @@ img=base.copy()
 # erase the old notification first (inpaint smooth dark screen)
 nm=np.zeros((H,W),np.uint8);cv2.fillPoly(nm,[np.int32([(619,470),(802,419),(822,462),(646,546)])],255)
 img=cv2.inpaint(img,nm,6,cv2.INPAINT_TELEA)
+# remove back2 card: patch wood from above
+rm=np.zeros((H,W),np.uint8);cv2.fillPoly(rm,[np.int32([(748,196),(830,192),(1000,222),(1145,252),(1240,300),(1240,372),(1105,372),(930,380),(752,342)])],255)
+rm=cv2.GaussianBlur(rm,(0,0),3).astype(np.float32)[...,None]/255
+dy=-175
+src=np.roll(img,-dy,axis=0)  # src[y]=img[y+dy]
+src=np.roll(img,-dy,axis=0)
+mean_t=img[150:200,760:1140].reshape(-1,3).mean(0);mean_s=src[330:380,760:1140].reshape(-1,3).mean(0)
+src=np.clip(src.astype(np.float32)+(mean_t-mean_s)*0,0,255)
+img=(img*(1-rm)+src*rm).astype(np.uint8)
 # card 1 stand (back)
 img=card(img,back,[(247,125),(615,64),(640,275),(282,339)])
 # card 2 back (under card 4)
-img=card(img,back,[(807,202),(1136,265),(1086,389),(757,326)])
 # card 4 front
 img=card(img,front,[(933,336),(1298,380),(1273,551),(901,470)])
 # card 3 front: occluded by phone + thumb/fingers
