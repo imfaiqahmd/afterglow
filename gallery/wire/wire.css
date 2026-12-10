@@ -282,3 +282,7 @@
 
 .wb{--kk:var(--k)}
 .dev-d .wb[class*="t-sg"]{--kk:calc(var(--k)*.4)}
+
+/* one logo everywhere: real mark, wordmark never split */
+.t-logo i,.t-sgbrand i{border:0!important;border-radius:0!important;background:url(../img/logo.svg) center/contain no-repeat!important}
+.t-logo>span,.t-sgbrand>span{display:inline;white-space:nowrap}

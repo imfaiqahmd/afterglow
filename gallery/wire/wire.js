@@ -150,7 +150,7 @@ M.share=[B(null,'map',0,0,390,844),P('pins',80,230,26,'#a78bfa'),P('pins',296,20
  B(null,'meta',21,269,348,20,'Memory Circle by Mia'),B('sseg','seg',21,300,348,46,SEG),B(null,'hint',21,356,348,38,'Anyone with this link or QR code can view this circle. Nobody else can see it.'),
  B('sqr','qr',21,408,348,274,'<i></i>'),B('sdl','btn ghostb',21,723,168,50,'Download QR'),B('scopy','cta',201,723,168,50,'Copy link'),B('shint','hint',21,785,348,35,'The link contains the whole map, so only share it with people you trust.')];
 function SG(sx,ox,oy){function q(id,t,x,y,w,h,html){return B(id,t,ox+x*sx,oy+y*sx,w*sx,h*sx,html)}
- return[q('sgout','sgbg',0,0,1080,1920),q('sgbrand','sgbrand',300,90,480,150,'<i></i>After<b>glow</b><small>Their memory still shines</small>'),q('sgperson','sgperson',80,410,920,350,'<div class="r1"><u></u><span>● Wife</span></div><div class="nm">Arthur &amp; Claire</div><div class="mt">Paris, France · June 2021</div>'),
+ return[q('sgout','sgbg',0,0,1080,1920),q('sgbrand','sgbrand',300,90,480,150,'<i></i><span>After<b>glow</b></span><small>Their memory still shines</small>'),q('sgperson','sgperson',80,410,920,350,'<div class="r1"><u></u><span>● Wife</span></div><div class="nm">Arthur &amp; Claire</div><div class="mt">Paris, France · June 2021</div>'),
  q('sgquote','sgquote',80,785,920,288,'“Under the Eiffel Tower where we promised forever. Always my greatest adventure.”'),q('sgsong','sgsong',80,1133,920,280,'<i></i><div><span>Spotify</span><b>Sunday Kitchen</b><small>The song they loved</small></div>'),
  q('sgcoords','sgcoords',330,1485,420,44,'48.86°N, 2.35°E'),q('sglit','sglit',380,1725,320,66,'41 lights lit')]}
 D.story=[B(null,'map',0,0,1440,900),P('pins',640,330,44,'#ff6b57',1),P('pins',900,300,34,'#fbbf24'),
@@ -192,7 +192,7 @@ TABS.forEach(function(t){var b=document.createElement('button');b.textContent=t[
 function fkey(){return st.dev==='d'?'d':(st.scr==='form'?'f':(st.scr==='story'?'s':'m'))}
 function boxes(){return(st.dev==='d'?D:M)[st.scr]}
 function ids(){var seen={},o=[];boxes().forEach(function(b){if(b.id&&!seen[b.id]){seen[b.id]=1;o.push(b.id)}});return o}
-function html(b){if(b.t.indexOf('logo')===0)return'<i></i>After<b>glow</b>';if(b.t==='srchc')return'';
+function html(b){if(b.t.indexOf('logo')===0)return'<i></i><span>After<b>glow</b></span>';if(b.t==='srchc')return'';
  if(b.sw)return SW.map(function(c,i){return'<s class="'+(i===0?'sel':'')+'" style="--c:'+c+'"></s>'}).join('');return b.html||''}
 function render(){
  wf.className='wframe dev-'+st.dev+' '+st.mode;var fr=FR[fkey()];wf.style.aspectRatio=fr[0]+'/'+fr[1];var n=0,num={};
