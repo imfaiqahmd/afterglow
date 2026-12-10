@@ -40,11 +40,18 @@ src=np.roll(img,-dy,axis=0)
 mean_t=img[150:200,760:1140].reshape(-1,3).mean(0);mean_s=src[330:380,760:1140].reshape(-1,3).mean(0)
 src=np.clip(src.astype(np.float32)+(mean_t-mean_s)*0,0,255)
 img=(img*(1-rm)+src*rm).astype(np.uint8)
+# remove front4 card: patch wood from already-cleaned area above
+rm2=np.zeros((H,W),np.uint8);cv2.fillPoly(rm2,[np.int32([(885,325),(1330,350),(1335,600),(1100,600),(1000,540),(890,490)])],255)
+rm2=cv2.GaussianBlur(rm2,(0,0),3).astype(np.float32)[...,None]/255
+for lo,hi in [(0,515),(515,760)]:
+    mk=rm2.copy();mk[:lo]=0;mk[hi:]=0
+    mk=cv2.GaussianBlur(mk,(0,0),3)[...,None] if mk.ndim==2 else mk
+    src2=np.roll(img,175,axis=0)
+    img=(img*(1-mk)+src2*mk).astype(np.uint8)
 # card 1 stand (back)
 img=card(img,back,[(247,125),(615,64),(640,275),(282,339)])
 # card 2 back (under card 4)
-# card 4 front
-img=card(img,front,[(933,336),(1298,380),(1273,551),(901,470)])
+img=card(img,back,[(807,202),(1136,265),(1086,389),(757,326)])
 # card 3 front: occluded by phone + thumb/fingers
 phone=poly([(592,478),(606,440),(640,416),(700,394),(770,384),(806,391),(832,420),(900,520),(1000,660),(1060,756),(700,756),(688,700),(650,615),(612,535)])
 hsv=cv2.cvtColor(base,cv2.COLOR_BGR2HSV)
@@ -55,5 +62,12 @@ skin=np.clip((skin>.45).astype(np.float32),0,1);skin=cv2.GaussianBlur(cv2.morpho
 thumb=poly([(318,606),(346,590),(372,596),(396,624),(402,690),(380,712),(340,700),(322,660)])
 occ=np.clip(phone+skin+thumb,0,1)
 img=card(img,front,[(317,461),(716,367),(779,599),(384,703)],occl=occ)
+n=cv2.imread('/tmp/nfc/notif.png',cv2.IMREAD_UNCHANGED)
+nh,nw=n.shape[:2]
+q=[(645.7,500.3),(799.7,434.3),(829,475.3),(675,541.3)]
+M=cv2.getPerspectiveTransform(np.float32([[0,0],[nw,0],[nw,nh],[0,nh]]),np.float32(q))
+Nw=cv2.warpPerspective(n,M,(W,H),flags=cv2.INTER_AREA)
+a=(Nw[...,3:4].astype(np.float32)/255)
+img=(img.astype(np.float32)*(1-a)+Nw[...,:3].astype(np.float32)*a).clip(0,255).astype(np.uint8)
 cv2.imwrite('/tmp/nfc/out.jpg',img,[cv2.IMWRITE_JPEG_QUALITY,94])
 cv2.imwrite('/tmp/nfc/outz.jpg',cv2.resize(img[330:756,580:900],None,fx=2,fy=2))
