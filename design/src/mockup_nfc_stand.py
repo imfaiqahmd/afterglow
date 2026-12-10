@@ -1,0 +1,59 @@
+import cv2,numpy as np
+R='/home/claude/afterglow/'
+base=cv2.imread(R+'gallery/img/mock-cards-stand-tap.jpg') if False else cv2.imread('/mnt/user-data/uploads/281535d6-image.png')
+H,W=base.shape[:2]
+front=cv2.imread(R+'design/nfc-cards/landscape/front.png');back=cv2.imread(R+'design/nfc-cards/landscape/back-together-remember.png')
+def rr_mask(w,h,r):
+    m=np.zeros((h,w),np.uint8);cv2.rectangle(m,(r,0),(w-r,h),255,-1);cv2.rectangle(m,(0,r),(w,h-r),255,-1)
+    for cx,cy in [(r,r),(w-r,r),(r,h-r),(w-r,h-r)]:cv2.circle(m,(cx,cy),r,255,-1)
+    return m
+def card(img,face,quad,occl=None,gain=1.0):
+    ph,pw=face.shape[:2];S=2
+    w,h=pw//S,ph//S;f=cv2.resize(face,(w,h),interpolation=cv2.INTER_AREA)
+    f=np.clip(f.astype(np.float32)*gain,0,255).astype(np.uint8)
+    # light edge rim
+    rm=rr_mask(w,h,int(w*.036));rim=rm-cv2.erode(rm,np.ones((3,3),np.uint8),iterations=2)
+    f=np.where(rim[...,None]>0,np.clip(f.astype(np.int32)+22,0,255),f).astype(np.uint8)
+    M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),np.float32(quad))
+    Wp=cv2.warpPerspective(f,M,(W,H),flags=cv2.INTER_AREA)
+    m=cv2.warpPerspective(rm,M,(W,H),flags=cv2.INTER_AREA).astype(np.float32)/255
+    m=cv2.GaussianBlur(m,(0,0),.6)
+    if occl is not None:m=m*(1-occl)
+    # slight softness + shadow under card
+    Wp=cv2.GaussianBlur(Wp,(0,0),.7)
+    sh=cv2.GaussianBlur(m,(0,0),4);sh=np.roll(sh,3,0)
+    out=img.astype(np.float32)*(1-.25*sh[...,None]*(1-m[...,None]))
+    out=out*(1-m[...,None])+Wp.astype(np.float32)*m[...,None]
+    return out.clip(0,255).astype(np.uint8)
+def poly(pts):
+    m=np.zeros((H,W),np.float32);cv2.fillPoly(m,[np.int32(pts)],1);return cv2.GaussianBlur(m,(0,0),1.0)
+img=base.copy()
+# erase the old notification first (inpaint smooth dark screen)
+nm=np.zeros((H,W),np.uint8);cv2.fillPoly(nm,[np.int32([(619,470),(828,410),(852,458),(646,546)])],255)
+img=cv2.inpaint(img,nm,6,cv2.INPAINT_TELEA)
+# card 1 stand (back)
+img=card(img,back,[(247,125),(615,64),(640,275),(282,339)])
+# card 2 back (under card 4)
+img=card(img,back,[(807,202),(1136,265),(1086,389),(757,326)])
+# card 4 front
+img=card(img,front,[(933,336),(1298,380),(1273,551),(901,470)])
+# card 3 front: occluded by phone + thumb/fingers
+phone=poly([(592,478),(606,440),(640,416),(700,394),(770,384),(806,391),(832,420),(900,520),(1000,660),(1060,756),(700,756),(688,700),(650,615),(612,535)])
+hsv=cv2.cvtColor(base,cv2.COLOR_BGR2HSV)
+skin=((hsv[...,0]>=2)&(hsv[...,0]<=17)&(hsv[...,1]>40)&(hsv[...,1]<135)&(hsv[...,2]>95)).astype(np.float32)
+reg=np.zeros((H,W),np.float32);cv2.rectangle(reg,(300,560),(440,756),1,-1)
+skin=cv2.GaussianBlur(skin*reg,(0,0),1.2)
+skin=np.clip((skin>.45).astype(np.float32),0,1);skin=cv2.GaussianBlur(cv2.morphologyEx(skin,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)),(0,0),1)
+thumb=poly([(318,606),(346,590),(372,596),(396,624),(402,690),(380,712),(340,700),(322,660)])
+occ=np.clip(phone+skin+thumb,0,1)
+img=card(img,front,[(317,461),(716,367),(779,599),(384,703)],occl=occ)
+# new notification
+n=cv2.imread('/tmp/nfc/notif.png',cv2.IMREAD_UNCHANGED)
+nh,nw=n.shape[:2]
+q=[(640,484),(808,436),(836,486),(668,538)]
+M=cv2.getPerspectiveTransform(np.float32([[0,0],[nw,0],[nw,nh],[0,nh]]),np.float32(q))
+Nw=cv2.warpPerspective(n,M,(W,H),flags=cv2.INTER_AREA)
+a=(Nw[...,3:4].astype(np.float32)/255)
+img=(img.astype(np.float32)*(1-a)+Nw[...,:3].astype(np.float32)*a).clip(0,255).astype(np.uint8)
+cv2.imwrite('/tmp/nfc/out.jpg',img,[cv2.IMWRITE_JPEG_QUALITY,94])
+cv2.imwrite('/tmp/nfc/outz.jpg',cv2.resize(img[330:756,580:900],None,fx=2,fy=2))
