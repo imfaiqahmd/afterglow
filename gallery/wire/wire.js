@@ -202,11 +202,11 @@ function render(){
   var cls='wb t-'+b.t.split(' ').join(' t-');
   if(b.t==='pin'){st2+='--c:'+b.c+';';if(b.big)cls+=' big'}
   if(b.id&&!num[b.id]){num[b.id]=++n}
-  var badge=b.id&&b.t!=='pin'&&b.t!=='mh'?'<span class="n">'+num[b.id]+'</span>':(b.t==='pin'&&!b.big&&b.id&&!num['_p'+b.id]?(num['_p'+b.id]=1,'<span class="n">'+num[b.id]+'</span>'):'');
+  var badge='';
   if(b.id){out+='<button type="button" class="'+cls+'" data-id="'+b.id+'" style="'+st2+'" aria-label="'+(R[b.id]?R[b.id].n:b.id)+'">'+html(b)+badge+'</button>'}
   else out+='<div class="'+cls+'" style="'+st2+';pointer-events:none">'+html(b)+'</div>'});
  wf.innerHTML=out;
- var lg='';ids().forEach(function(id,i){lg+='<button type="button" data-id="'+id+'"><b>'+(i+1)+'</b>'+R[id].n+'</button>'});$('#wleg').innerHTML=lg;
+ var lg='';ids().forEach(function(id,i){lg+='<button type="button" data-id="'+id+'">'+R[id].n+'</button>'});$('#wleg').innerHTML=lg;
  root.querySelectorAll('.seg [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===st.mode)});
  root.querySelectorAll('.seg [data-d]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===st.dev)});
  tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===st.scr)});
@@ -219,7 +219,7 @@ function select(id){
  var k=$('#wk'),h=$('#wh'),p=$('#wp'),pr=$('#wpr'),tk=$('#wtk');pr.innerHTML='';tk.innerHTML='';
  if(!id){k.textContent=st.mode.toUpperCase()+' · '+(st.dev==='d'?'Desktop':'Mobile');
   h.textContent=st.mode==='ux'?'Structure first':'Then the finish';
-  p.textContent=st.mode==='ux'?'This wireframe shows only structure: what is on the screen, how big it is and where it sits. Hover (or tap) any numbered box to see the reasoning behind it.':'The same layout with colour, type and glow applied. Hover (or tap) any element to see why it looks the way it does, and scroll down for the full colour and type reasoning.';return}
+  p.textContent=st.mode==='ux'?'This wireframe shows only structure: what is on the screen, how big it is and where it sits. Hover (or tap) any box to see the reasoning behind it.':'The same layout with colour, type and glow applied. Hover (or tap) any element to see why it looks the way it does, and scroll down for the full colour and type reasoning.';return}
  var r=R[id],d=r[st.mode];k.textContent=st.mode.toUpperCase()+' · '+r.n;h.textContent=r.n;p.textContent=d.w;
  if(st.mode==='ux')pr.innerHTML=d.p.map(function(x){return'<span>'+x+'</span>'}).join('');
  else{var t=(d.tk||[]).map(function(c){return'<i><u style="--c:'+c[0]+'"></u>'+c[1]+'</i>'});if(d.f)t.push('<i><u style="--c:transparent"></u>'+d.f+'</i>');tk.innerHTML=t.join('')}}
