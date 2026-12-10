@@ -206,7 +206,7 @@ function sense(now){
 /* ---------- audio ---------- */
 var AC,an,ad;
 function initAudio(s){
-  try{AC=new (window.AudioContext||window.webkitAudioContext)();var m=AC.createMediaStreamSource(s);an=AC.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;m.connect(an);ad=new Uint8Array(an.fftSize)}catch(e){an=null}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var m=AC.createMediaStreamSource(s);an=AC.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.6;m.connect(an);ad=new Uint8Array(an.fftSize)}catch(e){an=null}
 }
 function listen(){
   if(!an)return;an.getByteTimeDomainData(ad);var s=0;for(var i=0;i<ad.length;i++){var v=(ad[i]-128)/128;s+=v*v}
