@@ -8,6 +8,30 @@ close:{n:'Close',ux:{w:'Always visible in the top-right corner with a target of 
 coords:{n:'Coordinates',ux:{w:'The exact coordinates in a small mono stamp: a precise, quiet detail that anchors the memory to a real point on earth.',p:['Context','Precision']},ui:{w:'Small monospaced type in muted ink, like a map reference. The technical tone balances the emotional words above it.',tk:[['#a9a597','Muted']],f:'Mono 400 · 11px'}},
 nav:{n:'Previous / next',ux:{w:'Arrows on the edge of the card let people read one memory after another without going back to the map. The first memory has no previous arrow, so the end of the list is obvious.',p:['Flow','Browse mode']},ui:{w:'Two small glass buttons in a pill, mirroring the other glass controls. The unavailable arrow fades back.',tk:[['#18181e','Glass fill']]}},
 spot:{n:'Chosen spot',ux:{w:'Shows exactly where on the map the light will be placed, with a "Change spot" action. People can see the location is already handled and still correct it.',p:['Visibility of status','Easy correction']},ui:{w:'A dashed gold outline says "set by the map, but editable". The gold link is the single accent in the row.',tk:[['#fbbf24','Gold']]}},
+banner:{n:'Circle banner',ux:{w:'Inside a private circle a banner tells you where you are: "Memory Circle · Private", whose circle it is and the place. It sits just above the bottom buttons so the map stays free.',p:['Visibility of status','Context']},ui:{w:'A glass panel like the other controls: a small gold mono label, a bold title and a muted place line. "Private" sits in the label so the person always knows this is not the public map.',tk:[['#fbbf24','Gold label'],['#a9a597','Muted']],f:'Inter 700 · title'}},
+pshare:{n:'Share the circle',ux:{w:'Share is one tap away inside the banner, because the whole point of a circle is to invite family and friends.',p:['Core task','Shortcut']},ui:{w:'A small glass icon button, quiet next to the title.',tk:[['#18181e','Glass fill']]}},
+pclose:{n:'Leave the circle',ux:{w:'Leaving returns to the public world map. The cross is always visible so people never feel trapped.',p:['Easy exit']},ui:{w:'A cross in muted ink with no fill.',tk:[['#a9a597','Muted']]}},
+ccount:{n:'Circle counter',ux:{w:'The counter changes meaning here: "5 Memories in this circle" instead of worldwide lights, so the number always matches what is on screen.',p:['Visibility of status']},ui:{w:'Same glass pill as the public counter, so it is recognised instantly.',tk:[['#f4f1e8','Ink'],['#a9a597','Muted']]}},
+ccta:{n:'Add to this circle',ux:{w:'Same main button in the same place, but now it adds a memory to this circle. Photos can be attached only here.',p:['Consistency','One primary action']},ui:{w:'The same gold button as everywhere, so gold keeps meaning the main action.',tk:[['#fbbf24','Gold #FBBF24']]}},
+cmodal:{n:'Create a circle',ux:{w:'A step-by-step sheet instead of one long form: four small steps (who, title, your name, places), one question at a time. It slides up from the bottom on a phone and sits centred on desktop.',p:['Progressive disclosure','One question at a time']},ui:{w:'Dark glass card with a faint gold edge and the same radius as the memory form.',tk:[['#fbbf24','Gold edge']]}},
+cdots:{n:'Progress',ux:{w:'Four segments show how far along the person is and how little is left.',p:['Visibility of status']},ui:{w:'Gold for done, grey for still to do.',tk:[['#fbbf24','Gold'],['#3a3a44','Grey']]}},
+relgrid:{n:'Who is it for?',ux:{w:'The first question is who the circle is for. A grid of relationships with the same icons as the map pins (Mother, Father, Wife, Friend, Pet, Teacher and more). Choosing an icon is faster and gentler than typing a label for someone you lost.',p:['Recognition over recall','Emotional tone']},ui:{w:'Tile buttons with gold line icons; the chosen tile gets a gold outline.',tk:[['#fbbf24','Gold icons']]}},
+cnext:{n:'Next',ux:{w:'One clear button. On the last step it becomes "Create circle".',p:['One primary action']},ui:{w:'The gold gradient button with dark text.',tk:[['#fbbf24','Gold #FBBF24'],['#1a1204','Text']]}},
+smodal:{n:'Share a circle',ux:{w:'Sharing is a single sheet: choose what people may do, show a QR code, copy the link. The circle travels inside the link, so nothing needs an account.',p:['Few choices','Privacy by design']},ui:{w:'Dark glass card, centred text, one gold action.',tk:[['#fbbf24','Gold edge']]}},
+sseg:{n:'View only or can add',ux:{w:'The one decision that matters: can people only look, or also add their own memories? Two options, no settings maze.',p:['Few choices','Clear labels']},ui:{w:'A segmented control; the selected side is solid gold.',tk:[['#fbbf24','Gold #FBBF24']]}},
+sqr:{n:'QR code',ux:{w:'A QR code makes sharing work in person: at a funeral, on a card or a sticker, someone scans it and the circle opens.',p:['Bridge to the real world']},ui:{w:'A white tile with rounded corners so cameras read it easily on the dark screen.',tk:[['#ffffff','White']]}},
+sdl:{n:'Download QR',ux:{w:'Save the QR as an image, for example to print it on a card or a sticker.',p:['Secondary action']},ui:{w:'Ghost button with a hairline border, quieter than the gold action.',tk:[['#ffffff','Hairline']]}},
+scopy:{n:'Copy link',ux:{w:'The main action of the sheet: copy the private link and send it in a message.',p:['One primary action']},ui:{w:'The gold button, same as elsewhere.',tk:[['#fbbf24','Gold #FBBF24']]}},
+shint:{n:'Privacy note',ux:{w:'A short, honest line: the link contains the whole map, so only share it with people you trust.',p:['Honesty','Privacy']},ui:{w:'Small muted text under the buttons.',tk:[['#a9a597','Muted']]}},
+sbtn:{n:'Save as story',ux:{w:'Turns any memory into a vertical 1080 × 1920 picture for Instagram or a WhatsApp status. One tap, no editor.',p:['One tap','Shareable output']},ui:{w:'A quiet glass icon next to Share, because it is secondary to "Light it up".',tk:[['#18181e','Glass fill']]}},
+stoast:{n:'Feedback toast',ux:{w:'Tells the person the picture is being made ("Creating your story…") and when it is saved ("Story saved"), so they know it worked.',p:['Visibility of status']},ui:{w:'A small glass toast near the bottom that disappears by itself.',tk:[['#18181e','Glass fill']]}},
+sgout:{n:'Exported image',ux:{w:'The exported picture is what people will actually share, so it has to work alone: brand at the top, the memory in the middle, song and count at the bottom.',p:['Designed output']},ui:{w:'The same dark red-tinted glass look as the memory card, as a full-bleed vertical image.',tk:[['#ff6b57','Memory colour'],['#07070a','Night']]}},
+sgbrand:{n:'Brand line',ux:{w:'Logo, name and the line "Their memory still shines", so anyone who sees the story knows where it comes from.',p:['Recognition']},ui:{w:'Hanken light wordmark with gold "glow", tagline in muted ink.',tk:[['#fbbf24','Gold']],f:'Inter / Hanken'}},
+sgperson:{n:'Who it is for',ux:{w:'The person comes first, exactly as on the card: relationship icon, chip and the name as the big headline.',p:['Hierarchy']},ui:{w:'A tinted disc and pill in the memory colour, then the name in bold white.',tk:[['#ff6b57','Coral']]}},
+sgquote:{n:'The words',ux:{w:'The words people wrote, large enough to read on a phone and the biggest block of the image.',p:['Emotional core first']},ui:{w:'Soft glass panel with light text.',tk:[['#e9e5d8','Soft white']]}},
+sgsong:{n:'The song',ux:{w:'The Spotify cover and title, so the song is remembered even if it cannot be played from an image.',p:['Context']},ui:{w:'A second glass panel with the cover art and the Spotify green label.',tk:[['#1ed760','Spotify green']]}},
+sgcoords:{n:'Coordinates',ux:{w:'The exact place as a quiet mono line.',p:['Context']},ui:{w:'Monospaced muted type.',tk:[['#a9a597','Muted']]}},
+sglit:{n:'Lights lit',ux:{w:'"41 lights lit": how many people lit this memory, a small proof that it is not alone.',p:['Social proof']},ui:{w:'A candle glyph and a short white label.',tk:[['#f4f1e8','Ink']]}},
 logo:{n:'Logo',ux:{w:'Top-left is where people look first and expect a brand. It stays small so the map remains the hero, and tapping it can always bring you back home.',p:['Convention','Visual hierarchy']},ui:{w:'The wordmark is Inter 600 in warm white with "glow" in gold, so the brand colour appears once, at rest, in the corner. The ring mark echoes the comet-ring logo used on the cards and posters.',tk:[['#f4f1e8','Ink #F4F1E8'],['#fbbf24','Gold #FBBF24']],f:'Inter 600'}},
 tools:{n:'Utility toolbar',ux:{w:'Rarely used actions are grouped away from the main flow: reset view (globe), memory circles (map), dark/light, About (heart) and language EN/DE. On desktop they form a pill top-right; on a phone they become a slim vertical rail on the right edge, within thumb reach and clear of the bottom buttons. Icons only, because they are familiar and take little space.',p:['Progressive disclosure','Grouping','Thumb zone']},ui:{w:'One glass pill holds all round ghost buttons, with a hairline border, so they sit on the map without competing with it. They stay neutral; gold appears only when active, so gold keeps meaning "the main action". The heart is the only coloured icon: it is the emotional entry to the story.',tk:[['#18181e','Glass fill'],['#ffffff','Hairline 10%'],['#e11d48','Heart']]}},
 search:{n:'Search',ux:{w:'Visitors arrive with a place in mind: where they lived, or where it happened. Search is always one tap away: a single round button (top-centre on desktop, top-right on a phone) that expands into a full search bar with quick jumps by relationship and country. Collapsed, it protects the map view.',p:['User goal first','Recognition over recall','Progressive disclosure']},ui:{w:'A round glass button with a line magnifier; opened, it becomes a wide glass pill with a quiet placeholder in muted #A9A597, which keeps AA contrast on the dark glass.',tk:[['#a9a597','Muted #A9A597']],f:'Inter 400 · 13px'}},
@@ -92,7 +116,52 @@ form:[B(null,'map',0,0,390,1024),P('pins',80,230,26,'#fbbf24'),P('pins',296,205,
 };
 D.home=conv(FR.d,D.home);D.memory=conv(FR.d,D.memory);D.form=conv(FR.d,D.form);
 M.home=conv(FR.m,M.home);M.memory=conv(FR.m,M.memory);M.form=conv(FR.f,M.form);
-var TABS=[['home','Map'],['memory','Memory card'],['form','Add a memory']];
+
+/* ---------- private circle + story screens (measured on the live site) ---------- */
+FR.s=[1080,1920];
+function T(id,t,x,y,w,h,html){return B(id,t,x,y,w,h,html)}
+var BNK='<div class="bk">MEMORY CIRCLE · PRIVATE</div><div class="bt">In loving memory of Oma Rosa</div><div class="bs">Germany</div>';
+var CNT5='<b>5</b><span class="dv"></span><small>Memories In<br>This Circle</small>';
+var SEG='<span class="on">View only</span><span>Can add memories</span>';
+var RELS=['Mother','Father','Brother','Sister','Girlfriend','Husband','Wife','Partner','Friend','Child','Grandparent','Pet','Mentor','Teacher','Cousin','Uncle / Aunt','Colleague'];
+var RGRID=RELS.map(function(x,i){return'<span class="'+(i===0?'on':'')+'"><i></i>'+x+'</span>'}).join('');
+D.circle=[B(null,'map',0,0,1440,900),B('logo','logo glass',16,16,146,52),B('search','srchc',694,16,52,52),B('tools','tools',1076,16,348,52,TOOLD),
+ P('pins',360,260,36,'#a78bfa'),P('pins',640,360,40,'#ff6b57',1),P('pins',900,300,34,'#fbbf24'),P('pins',520,540,30,'#2fd08a'),P('pins',1040,520,30,'#6f8cff'),
+ B('banner','banner',500,727,440,87,BNK),B('pshare','ibtn',855,754,34,34,'⇪'),B('pclose','ibtn',897,754,34,34,'✕'),
+ B('ccount','count glass',500,822,190,56,CNT5),B('ccta','cta',698,822,242,56,CTA)];
+M.circle=[B(null,'map',0,0,390,844),B('logo','logo glass',12,12,146,52),B('search','srchc',326,12,52,52),B('tools','tools rail',320,282,58,280,TOOLM),
+ P('pins',80,230,26,'#a78bfa'),P('pins',200,330,34,'#ff6b57',1),P('pins',120,470,22,'#fbbf24'),P('pins',250,540,24,'#2fd08a'),
+ B('banner','banner',12,658,366,108,BNK),B('pshare','ibtn',293,695,34,34,'⇪'),B('pclose','ibtn',335,695,34,34,'✕'),
+ B('ccount','count glass',12,774,158,56,CNT5),B('ccta','cta',178,774,200,56,CTA)];
+D.create=[B(null,'map',0,0,1440,900),P('pins',320,300,40,'#fbbf24'),P('pins',1100,500,34,'#ff6b57'),B(null,'scrim',0,0,1440,900),
+ B('cmodal','modal',461,88,518,740),B('pclose','ibtn',924,98,44,44,'✕'),B(null,'kick',490,116,460,16,'Memory circle'),B('cmodal','mh',490,135,416,30,'Who is this circle for?'),
+ B('cdots','cdots',490,181,460,4,'<i class="on"></i><i></i><i></i><i></i>'),B(null,'hint',490,196,460,19,'Pick the person you are remembering.'),
+ B('relgrid','relgrid',490,221,460,500,RGRID),B('cnext','cta',490,742,460,50,'Next')];
+M.create=[B(null,'map',0,0,390,844),P('pins',80,230,26,'#fbbf24'),P('pins',296,205,34,'#ff6b57'),B(null,'scrim',0,0,390,844),
+ B('cmodal','modal',1,124,387,720),B('pclose','ibtn',334,135,44,44,'✕'),B(null,'kick',22,147,346,16,'Memory circle'),B('cmodal','mh',22,165,302,30,'Who is this circle for?'),
+ B('cdots','cdots',22,211,346,4,'<i class="on"></i><i></i><i></i><i></i>'),B(null,'hint',22,222,346,19,'Pick the person you are remembering.'),
+ B('relgrid','relgrid',22,252,346,505,RGRID),B('cnext','cta',22,769,346,50,'Next')];
+D.share=[B(null,'map',0,0,1440,900),P('pins',360,260,36,'#a78bfa'),P('pins',900,300,34,'#fbbf24'),B(null,'scrim',0,0,1440,900),
+ B('smodal','modal',490,124,460,652),B('pclose','ibtn',895,135,44,44,'✕'),B(null,'kick',519,153,402,17,'Share your map'),B('smodal','mh sm',519,172,402,30,'In loving memory of Oma Rosa'),
+ B(null,'meta',519,214,402,20,'Memory Circle by Mia'),B('sseg','seg',519,245,402,46,SEG),B(null,'hint',519,301,402,38,'Anyone with this link or QR code can view this circle. Nobody else can see it.'),
+ B('sqr','qr',519,353,402,274,'<i></i>'),B('sdl','btn ghostb',519,668,195,50,'Download QR'),B('scopy','cta',726,668,195,50,'Copy link'),B('shint','hint',519,730,402,17,'The link contains the whole map, so only share it with people you trust.')];
+M.share=[B(null,'map',0,0,390,844),P('pins',80,230,26,'#a78bfa'),P('pins',296,205,34,'#fbbf24'),B(null,'scrim',0,0,390,844),
+ B('smodal','modal',0,185,390,659),B('pclose','ibtn',335,196,44,44,'✕'),B(null,'kick',21,208,348,17,'Share your map'),B('smodal','mh sm',21,227,348,30,'In loving memory of Oma Rosa'),
+ B(null,'meta',21,269,348,20,'Memory Circle by Mia'),B('sseg','seg',21,300,348,46,SEG),B(null,'hint',21,356,348,38,'Anyone with this link or QR code can view this circle. Nobody else can see it.'),
+ B('sqr','qr',21,408,348,274,'<i></i>'),B('sdl','btn ghostb',21,723,168,50,'Download QR'),B('scopy','cta',201,723,168,50,'Copy link'),B('shint','hint',21,785,348,35,'The link contains the whole map, so only share it with people you trust.')];
+function SG(sx,ox,oy){function q(id,t,x,y,w,h,html){return B(id,t,ox+x*sx,oy+y*sx,w*sx,h*sx,html)}
+ return[q('sgout','sgbg',0,0,1080,1920),q('sgbrand','sgbrand',300,90,480,150,'<i></i>After<b>glow</b><small>Their memory still shines</small>'),q('sgperson','sgperson',80,410,920,350,'<div class="r1"><u></u><span>● Wife</span></div><div class="nm">Arthur &amp; Claire</div><div class="mt">Paris, France · June 2021</div>'),
+ q('sgquote','sgquote',80,785,920,288,'“Under the Eiffel Tower where we promised forever. Always my greatest adventure.”'),q('sgsong','sgsong',80,1133,920,280,'<i></i><div><span>Spotify</span><b>Sunday Kitchen</b><small>The song they loved</small></div>'),
+ q('sgcoords','sgcoords',330,1485,420,44,'48.86°N, 2.35°E'),q('sglit','sglit',380,1725,320,66,'41 lights lit')]}
+D.story=[B(null,'map',0,0,1440,900),P('pins',640,330,44,'#ff6b57',1),P('pins',900,300,34,'#fbbf24'),
+ B('card','card',16,420,340,464),B('avatar','avatar',35,441,52,52),B('chip','chip',101,444,70,22,'● WIFE'),B('title','title',101,470,200,24,'Arthur &amp; Claire'),B('close','close',309,427,40,40,'✕'),
+ B('meta','meta',35,505,302,19,'Paris, France · June 2021 · last year'),B('quote','quote',35,533,302,87,QT),B('song','song',35,631,302,152,SONG),B('coords','coords',35,796,170,14,'48.86°N, 2.35°E'),
+ B('iconrow','iconrow',35,821,44,44,'<s></s>'),B('sbtn','iconrow',87,821,44,44,'<s></s>'),B('light','light',139,822,198,42,'Light it up · 41 lit'),
+ B('stoast','toast',560,760,250,44,'Story saved ✨'),B(null,'lbl',984,22,432,22,'Exported image · 1080 × 1920')].concat(SG(.4,984,56));
+M.story=SG(1,0,0);
+D.circle=conv(FR.d,D.circle);D.create=conv(FR.d,D.create);D.share=conv(FR.d,D.share);D.story=conv(FR.d,D.story);
+M.circle=conv(FR.m,M.circle);M.create=conv(FR.m,M.create);M.share=conv(FR.m,M.share);M.story=conv(FR.s,M.story);
+var TABS=[['home','Map'],['memory','Memory card'],['form','Add a memory'],['circle','Memory Circle'],['create','Create a circle'],['share','Share a circle'],['story','Story download']];
 var COL=[
 ['#07070a','Night','#07070A','The base of everything. Near-black reads as a night sky, makes every light glow, lowers glare for an emotional product, and saves battery on OLED phones.'],
 ['#fbbf24','Gold','#FBBF24','The candle flame, and the only action colour. Used for the primary button, the logo accent and selection. Because it is rare, it always means "this matters".'],
@@ -120,7 +189,7 @@ root.innerHTML='<div class="mono">Design process</div><h2>From wireframe <em>to 
 var $=function(s){return root.querySelector(s)};
 var wf=$('#wf'),tabs=$('.wtabs');
 TABS.forEach(function(t){var b=document.createElement('button');b.textContent=t[1];b.dataset.s=t[0];b.type='button';tabs.appendChild(b)});
-function fkey(){return st.dev==='d'?'d':(st.scr==='form'?'f':'m')}
+function fkey(){return st.dev==='d'?'d':(st.scr==='form'?'f':(st.scr==='story'?'s':'m'))}
 function boxes(){return(st.dev==='d'?D:M)[st.scr]}
 function ids(){var seen={},o=[];boxes().forEach(function(b){if(b.id&&!seen[b.id]){seen[b.id]=1;o.push(b.id)}});return o}
 function html(b){if(b.t.indexOf('logo')===0)return'<i></i>After<b>glow</b>';if(b.t==='srchc')return'';
