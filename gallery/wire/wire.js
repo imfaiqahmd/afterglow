@@ -3,7 +3,6 @@ var root=document.getElementById('design');if(!root)return;
 var SW=['#fbbf24','#ff8a3d','#ff6b57','#2fd08a','#a78bfa','#6f8cff'];
 /* ---------- reasoning ---------- */
 var R={
-map:{n:'Full-bleed map',ux:{w:'The map is the product, so it fills the whole screen. There is no landing page and no sign-up wall: a visitor sees real lights within a second and understands the idea without reading.',p:['Content first','Zero friction']},ui:{w:'Near-black map tiles (#07070A) turn the world into a night sky. Every memory becomes a light that glows against it, and the dark keeps the mood quiet and respectful instead of bright and busy.',tk:[['#07070a','Night #07070A']]}},
 logo:{n:'Logo',ux:{w:'Top-left is where people look first and expect a brand. It stays small so the map remains the hero, and tapping it can always bring you back home.',p:['Convention','Visual hierarchy']},ui:{w:'The wordmark is Inter 600 in warm white with "glow" in gold, so the brand colour appears once, at rest, in the corner. The ring mark echoes the comet-ring logo used on the cards and posters.',tk:[['#f4f1e8','Ink #F4F1E8'],['#fbbf24','Gold #FBBF24']],f:'Inter 600'}},
 tools:{n:'Utility toolbar',ux:{w:'Rarely used actions live together, top-right, away from the main flow: language (EN/DE), light/dark, reset view and "create your own memory circle". Icons only, because they are familiar and take little space.',p:['Progressive disclosure','Grouping']},ui:{w:'Round ghost buttons with a glass fill and a hairline border sit on the map without competing with it. They stay neutral; gold appears only on hover or when active, so gold keeps meaning "the main action".',tk:[['#18181e','Glass fill'],['#ffffff','Hairline 10%']]}},
 search:{n:'Search',ux:{w:'Visitors arrive with a place in mind: where they lived, or where it happened. So search comes first, sits top-centre and is always reachable. It starts collapsed to protect the map view.',p:['User goal first','Recognition over recall']},ui:{w:'A glass pill with a quiet placeholder in muted #A9A597, which keeps AA contrast on the dark glass. Inter 13 to 14px is large enough to read without shouting.',tk:[['#a9a597','Muted #A9A597']],f:'Inter 400 · 13px'}},
@@ -34,32 +33,32 @@ submit:{n:'Light the candle',ux:{w:'One clear primary button, the same gold as t
 function P(id,x,y,w,c,big){return{id:id,t:'pin',x:x,y:y,w:w,c:c,big:big}}
 var D={
 home:[
-{id:'map',t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:2,y:3.5,w:13,h:6.5},{id:'search',t:'search glass',x:39,y:3.5,w:22,h:7.5},{id:'tools',t:'tools',x:77,y:3.5,w:21,h:7.5},
+{t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:2,y:3.5,w:13,h:6.5},{id:'search',t:'search glass',x:39,y:3.5,w:22,h:7.5},{id:'tools',t:'tools',x:77,y:3.5,w:21,h:7.5},
 P('pins',22,32,2.8,'#fbbf24'),P('pins',45,50,2.4,'#ff6b57'),P('pins',62,38,3.6,'#2fd08a',1),P('pins',73,63,2.6,'#a78bfa'),P('pins',33,66,2.2,'#6f8cff'),P('pins',52,27,2.2,'#ff8a3d'),
 {id:'count',t:'count glass',x:2,y:86,w:17,h:7,html:'<b>74</b><small>lights glowing</small>'},{id:'cta',t:'cta',x:37,y:85.5,w:26,h:9,html:'Share Memory'},{id:'zoom',t:'zoom',x:95,y:78,w:3,h:14,html:'<span>+</span><span>−</span>'},{id:'attr',t:'attr',x:76,y:96.3,w:22,h:2.6,html:'© OpenStreetMap · CARTO'}],
 memory:[
-{id:'map',t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:2,y:3.5,w:13,h:6.5},{id:'tools',t:'tools',x:77,y:3.5,w:21,h:7.5},P('pins',58,34,3,'#ff6b57',1),P('pins',75,52,2.4,'#fbbf24'),P('pins',66,70,2.2,'#6f8cff'),
+{t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:2,y:3.5,w:13,h:6.5},{id:'tools',t:'tools',x:77,y:3.5,w:21,h:7.5},P('pins',58,34,3,'#ff6b57',1),P('pins',75,52,2.4,'#fbbf24'),P('pins',66,70,2.2,'#6f8cff'),
 {id:'card',t:'card',x:3,y:28,w:33,h:66},{id:'chip',t:'chip',x:5.5,y:31,w:9,h:5.5,html:'● Wife'},{id:'title',t:'title',x:5.5,y:38,w:28,h:6,html:'Arthur &amp; Claire'},{id:'meta',t:'meta',x:5.5,y:44.5,w:28,h:4,html:'Paris, France · June 2021'},
 {id:'quote',t:'quote',x:5.5,y:50,w:28,h:17,html:'“Under the Eiffel Tower where we promised forever. Always my greatest adventure.”'},{id:'song',t:'song',x:5.5,y:69,w:28,h:10,html:'<i></i><div><span>Sunday Kitchen</span><small>Spotify</small></div>'},
 {id:'light',t:'light',x:5.5,y:81.5,w:17,h:8.5,html:'Light it · 42'},{id:'iconrow',t:'iconrow',x:24,y:81.5,w:10,h:8.5,html:'<s></s><s></s>'}],
 form:[
-{id:'map',t:'map',x:0,y:0,w:100,h:100},{id:'modal',t:'modal',x:27,y:6,w:46,h:88},{id:'modal',t:'mh',x:30,y:9,w:35,h:6,html:'Dedicate a memory'},
+{t:'map',x:0,y:0,w:100,h:100},{id:'modal',t:'modal',x:27,y:6,w:46,h:88},{id:'modal',t:'mh',x:30,y:9,w:35,h:6,html:'Dedicate a memory'},
 {t:'lbl',x:30,y:17,w:18,h:3,html:'Relationship'},{id:'rel',t:'field',x:30,y:20.5,w:19,h:7,html:'Mother ▾'},{t:'lbl',x:52,y:17,w:18,h:3,html:'Loved one’s name'},{id:'name',t:'field',x:52,y:20.5,w:19,h:7,html:'e.g. For Mom'},
 {id:'place',t:'field',x:30,y:30,w:19,h:7,html:'Neukölln, Germany'},{id:'when',t:'field',x:52,y:30,w:19,h:7,html:'e.g. Summer 2018'},{id:'note',t:'field ta',x:30,y:40,w:41,h:14,html:'Write an unforgettable moment…'},
 {t:'lbl',x:30,y:56.5,w:18,h:3,html:'Flame colour'},{id:'colour',t:'sw',x:30,y:60,w:41,h:6,sw:1},{id:'spotify',t:'field',x:30,y:69,w:41,h:7,html:'Paste a Spotify link'},{id:'submit',t:'cta',x:30,y:80,w:41,h:9,html:'Light the candle'}]
 };
 var M={
 home:[
-{id:'map',t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:5,y:3,w:38,h:4.2},{id:'tools',t:'tools',x:55,y:2.6,w:40,h:5.2},{id:'search',t:'search glass',x:5,y:9.5,w:90,h:6.5},
+{t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:5,y:3,w:38,h:4.2},{id:'tools',t:'tools',x:55,y:2.6,w:40,h:5.2},{id:'search',t:'search glass',x:5,y:9.5,w:90,h:6.5},
 P('pins',20,30,6,'#fbbf24'),P('pins',52,43,5,'#ff6b57'),P('pins',72,26,7.5,'#2fd08a',1),P('pins',28,57,4.5,'#6f8cff'),P('pins',66,62,5.5,'#a78bfa'),
 {id:'count',t:'count glass',x:5,y:83,w:46,h:5,html:'<b>74</b><small>lights glowing</small>'},{id:'cta',t:'cta',x:5,y:89.5,w:90,h:6.5,html:'Share Memory'},{id:'attr',t:'attr',x:42,y:97.2,w:55,h:1.8,html:'© OpenStreetMap · CARTO'}],
 memory:[
-{id:'map',t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:5,y:3,w:38,h:4.2},{id:'tools',t:'tools',x:55,y:2.6,w:40,h:5.2},P('pins',60,18,7,'#ff6b57',1),P('pins',22,28,5,'#fbbf24'),
+{t:'map',x:0,y:0,w:100,h:100},{id:'logo',t:'logo',x:5,y:3,w:38,h:4.2},{id:'tools',t:'tools',x:55,y:2.6,w:40,h:5.2},P('pins',60,18,7,'#ff6b57',1),P('pins',22,28,5,'#fbbf24'),
 {id:'card',t:'card',x:3,y:36,w:94,h:61},{id:'chip',t:'chip',x:7,y:38.6,w:24,h:3.8,html:'● Wife'},{id:'title',t:'title',x:7,y:44,w:86,h:4.6,html:'Arthur &amp; Claire'},{id:'meta',t:'meta',x:7,y:48.8,w:86,h:3,html:'Paris, France · June 2021'},
 {id:'quote',t:'quote',x:7,y:53,w:86,h:15,html:'“Under the Eiffel Tower where we promised forever. Always my greatest adventure.”'},{id:'song',t:'song',x:7,y:70,w:86,h:8.4,html:'<i></i><div><span>Sunday Kitchen</span><small>Spotify</small></div>'},
 {id:'light',t:'light',x:7,y:81,w:56,h:6.6,html:'Light it · 42'},{id:'iconrow',t:'iconrow',x:66,y:81,w:27,h:6.6,html:'<s></s><s></s>'}],
 form:[
-{id:'map',t:'map',x:0,y:0,w:100,h:100},{id:'modal',t:'modal',x:3,y:5,w:94,h:78},{id:'modal',t:'mh',x:7,y:7,w:86,h:4.4,html:'Dedicate a memory'},
+{t:'map',x:0,y:0,w:100,h:100},{id:'modal',t:'modal',x:3,y:5,w:94,h:78},{id:'modal',t:'mh',x:7,y:7,w:86,h:4.4,html:'Dedicate a memory'},
 {id:'rel',t:'field',x:7,y:13,w:86,h:4.8,html:'Relationship: Mother ▾'},{id:'name',t:'field',x:7,y:19,w:86,h:4.8,html:'Loved one’s name'},{id:'place',t:'field',x:7,y:25,w:52,h:4.8,html:'Neukölln, Germany'},{id:'when',t:'field',x:62,y:25,w:31,h:4.8,html:'When'},
 {id:'note',t:'field ta',x:7,y:31,w:86,h:12,html:'Write an unforgettable moment…'},{id:'colour',t:'sw',x:7,y:45,w:86,h:4.6,sw:1},{id:'spotify',t:'field',x:7,y:51,w:86,h:4.8,html:'Paste a Spotify link'},{id:'submit',t:'cta',x:7,y:58,w:86,h:6.5,html:'Light the candle'}]
 };

@@ -14,7 +14,7 @@
 .wframe.dev-d{aspect-ratio:16/10;max-width:900px;--t:calc(var(--u)*1)}
 .wframe.dev-m{aspect-ratio:9/19;max-width:300px;--t:calc(var(--u)*2.45);border-radius:26px}
 .wb{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:outline-color .15s,box-shadow .2s,filter .2s;outline:2px solid transparent;outline-offset:2px;font-size:calc(var(--t)*1.5);line-height:1.25;border:0;background:none;padding:0;margin:0;color:inherit;text-align:left}
-.wb:focus-visible,.wb.on{outline-color:#fbbf24;z-index:20}
+.wb:focus-visible,.wb.on{outline-color:#fbbf24}
 .wb .n{display:none}
 .wframe.dim .wb:not(.on):not(.bg){filter:brightness(.55)}
 /* ---------- UI skin ---------- */
@@ -54,7 +54,7 @@
 .ux .wb{font-size:calc(var(--t)*1.25);letter-spacing:.02em}
 .ux .wb:not(.t-pin):not(.t-sw){border:1.5px solid #6c6c78;background:#fff;border-radius:calc(var(--t)*.6);color:#3a3a44}
 .ux .t-map{background:repeating-linear-gradient(45deg,#e4e4e9 0 1px,transparent 1px 12px),#f4f4f7;border-style:dashed!important;border-radius:0!important}
-.ux .t-map::after{content:"MAP · full bleed";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9a9aa6;font-size:calc(var(--t)*1.5)}
+.ux .t-map::after{content:"MAP";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#9a9aa6;font-size:calc(var(--t)*1.5)}
 .ux .t-pin{border:1.5px solid #3a3a44;border-radius:50%;background:#fff}
 .ux .t-pin::after{content:"";width:34%;height:34%;border-radius:50%;background:#3a3a44}
 .ux .t-pin.big{background:#dcdce2}
