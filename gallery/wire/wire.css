@@ -286,3 +286,35 @@
 /* one logo everywhere: real mark, wordmark never split */
 .t-logo i,.t-sgbrand i{border:0!important;border-radius:0!important;background:url(../img/logo.svg) center/contain no-repeat!important}
 .t-logo>span,.t-sgbrand>span{display:inline;white-space:nowrap}
+
+/* ---------- hover tooltip + click popover ---------- */
+.wstage{position:relative}
+.wb.hov{outline-color:rgba(251,191,36,.75)}
+.wtip,.wpop{position:absolute;z-index:20;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s;background:rgba(12,12,16,.94);border:1px solid rgba(251,191,36,.45);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.55),0 0 24px rgba(251,191,36,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:Inter,system-ui,sans-serif;color:#f4f1e8}
+.wtip.on,.wpop.on{opacity:1;visibility:visible}
+.wtip{padding:10px 14px 11px;max-width:270px}
+.wtip b{display:block;font-weight:600;font-size:14px;color:#fbbf24;margin-bottom:3px}
+.wtip span{display:block;font-size:12.5px;line-height:1.45;color:#d9d6cb}
+.wtip em{display:block;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#a9a597;margin-top:7px}
+.wpop{pointer-events:auto;width:min(360px,calc(100% - 16px));padding:18px 20px 18px}
+.wpop .k{font-size:10.5px;color:#fbbf24;padding-right:28px}
+.wpop h4{font-weight:300;font-size:22px;letter-spacing:-.02em;margin:6px 0 8px}
+.wpop p{font-size:14px;line-height:1.6;color:#d9d6cb;margin:0}
+.wpop .pr{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.wpop .pr span{font-size:11px;color:#fbbf24;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.wpop .tk{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.wpop .tk i{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-size:12px;color:#cfcdc4;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 5px}
+.wpop .tk i u{width:13px;height:13px;border-radius:50%;background:var(--c);display:block;border:1px solid rgba(255,255,255,.25)}
+.wpop .x{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#d9d6cb;cursor:pointer;font-size:12px}
+.wpop .x:hover{color:#fbbf24;border-color:#fbbf24}
+/* bigger screen: desktop preview takes the full width, the notes sit underneath */
+.wgrid.gd{grid-template-columns:minmax(0,1fr)}
+.wgrid.gd .wframe.dev-d{max-width:1200px}
+.wgrid.gd .wpanel{position:static;max-height:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 36px;align-items:start}
+.wgrid.gd .wpanel>.k,.wgrid.gd .wpanel>h3,.wgrid.gd .wpanel>p,.wgrid.gd .wpanel>.pr,.wgrid.gd .wpanel>.tk{grid-column:1}
+.wgrid.gd .wpanel .wleg{grid-column:2;grid-row:1/span 5;margin-top:0;flex-direction:row;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.wgrid.gd .wpanel .wleg button{border:1px solid var(--line);border-radius:99px;padding:5px 13px}
+.wgrid.gd .wpanel .wleg button.on{border-color:#fbbf24;color:#fbbf24}
+.wgrid.gm{grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr)}
+.wgrid.gm .wframe.dev-m{max-width:400px}
+@media(max-width:900px){.wgrid.gd .wpanel{display:block}.wgrid.gd .wpanel .wleg{margin-top:14px}.wgrid.gm{grid-template-columns:1fr}}

@@ -182,7 +182,7 @@ var FNT=[
 var mq=window.matchMedia('(max-width:700px), (orientation:portrait) and (max-width:900px)');
 var st={mode:'ux',dev:mq.matches?'m':'d',scr:'home',manual:false,sel:null};
 try{var sm=localStorage.getItem('wmode');if(sm==='ux'||sm==='ui')st.mode=sm}catch(e){}
-root.innerHTML='<div class="mono">Design process</div><h2>From wireframe <em>to interface.</em></h2><p class="lead">Switch between the structure (UX) and the finished look (UI). Hover or tap any box to see why it is there.</p>'+
+root.innerHTML='<div class="mono">Design process</div><h2>From wireframe <em>to interface.</em></h2><p class="lead">Switch between the structure (UX) and the finished look (UI). Hover any box for its name, click it for the full reasoning.</p>'+
 '<div class="wctl"><div class="seg big" role="group" aria-label="UX or UI"><button data-m="ux">UX</button><button data-m="ui">UI</button></div><div class="seg" role="group" aria-label="Device"><button data-d="d">Desktop</button><button data-d="m">Mobile</button></div><div class="wtabs" role="group" aria-label="Screen"></div></div>'+
 '<div class="wgrid"><div class="wstage"><div class="wframe" id="wf"></div></div><aside class="wpanel" aria-live="polite"><div class="mono k" id="wk"></div><h3 id="wh"></h3><p id="wp"></p><div class="pr" id="wpr"></div><div class="tk" id="wtk"></div><div class="mono wlegtitle">All elements</div><div class="wleg" id="wleg"></div></aside></div>'+
 '<div id="wcolor"><div class="mono">Colour</div><div class="wsw" id="wsw"></div><div class="mono">Typography</div><div class="wfonts" id="wfonts" style="margin-top:14px"></div><div class="wreason" id="wreason">Tap a colour or a typeface to see why it was chosen.</div></div>';
@@ -195,7 +195,7 @@ function ids(){var seen={},o=[];boxes().forEach(function(b){if(b.id&&!seen[b.id]
 function html(b){if(b.t.indexOf('logo')===0)return'<i></i><span>After<b>glow</b></span>';if(b.t==='srchc')return'';
  if(b.sw)return SW.map(function(c,i){return'<s class="'+(i===0?'sel':'')+'" style="--c:'+c+'"></s>'}).join('');return b.html||''}
 function render(){
- wf.className='wframe dev-'+st.dev+' '+st.mode;var fr=FR[fkey()];wf.style.aspectRatio=fr[0]+'/'+fr[1];var n=0,num={};
+ wf.className='wframe dev-'+st.dev+' '+st.mode;var gr=root.querySelector('.wgrid');if(gr)gr.className='wgrid g'+st.dev;if(typeof pop!=='undefined'){pop.classList.remove('on');tip.classList.remove('on')}var fr=FR[fkey()];wf.style.aspectRatio=fr[0]+'/'+fr[1];var n=0,num={};
  var out='';boxes().forEach(function(b){
   var h=b.h,w=b.w;
   var st2='left:'+b.x+'%;top:'+b.y+'%;width:'+w+'%;height:'+h+'%;';
@@ -219,18 +219,42 @@ function select(id){
  var k=$('#wk'),h=$('#wh'),p=$('#wp'),pr=$('#wpr'),tk=$('#wtk');pr.innerHTML='';tk.innerHTML='';
  if(!id){k.textContent=st.mode.toUpperCase()+' · '+(st.dev==='d'?'Desktop':'Mobile');
   h.textContent=st.mode==='ux'?'Structure first':'Then the finish';
-  p.textContent=st.mode==='ux'?'This wireframe shows only structure: what is on the screen, how big it is and where it sits. Hover (or tap) any box to see the reasoning behind it.':'The same layout with colour, type and glow applied. Hover (or tap) any element to see why it looks the way it does, and scroll down for the full colour and type reasoning.';return}
+  p.textContent=st.mode==='ux'?'This wireframe shows only structure: what is on the screen, how big it is and where it sits. Hover any box for its name, click it for the full reasoning.':'The same layout with colour, type and glow applied. Hover (or tap) any element to see why it looks the way it does, and scroll down for the full colour and type reasoning.';return}
  var r=R[id],d=r[st.mode];k.textContent=st.mode.toUpperCase()+' · '+r.n;h.textContent=r.n;p.textContent=d.w;
  if(st.mode==='ux')pr.innerHTML=d.p.map(function(x){return'<span>'+x+'</span>'}).join('');
  else{var t=(d.tk||[]).map(function(c){return'<i><u style="--c:'+c[0]+'"></u>'+c[1]+'</i>'});if(d.f)t.push('<i><u style="--c:transparent"></u>'+d.f+'</i>');tk.innerHTML=t.join('')}}
-wf.addEventListener('mouseover',function(e){var b=e.target.closest('.wb[data-id]');if(b&&b.dataset.id!==st.sel)select(b.dataset.id)});
-wf.addEventListener('click',function(e){var b=e.target.closest('.wb[data-id]');if(b)select(b.dataset.id)});
-wf.addEventListener('focusin',function(e){var b=e.target.closest('.wb[data-id]');if(b&&b.dataset.id!==st.sel)select(b.dataset.id)});
+var stage=$('.wstage'),tip=document.createElement('div'),pop=document.createElement('div');
+tip.className='wtip';tip.setAttribute('role','tooltip');pop.className='wpop';pop.setAttribute('role','dialog');stage.appendChild(tip);stage.appendChild(pop);
+function short(id){var w=R[id][st.mode].w,m=w.match(/^(.*?[.!?])(\s|$)/),s=m?m[1]:w;return s.length>120?s.slice(0,117)+'…':s}
+function place(el,target,order){var sr=stage.getBoundingClientRect(),tr=target.getBoundingClientRect();el.style.left='0px';el.style.top='0px';var ew=el.offsetWidth,eh=el.offsetHeight,g=12;
+ var T={x:tr.left-sr.left,y:tr.top-sr.top,w:tr.width,h:tr.height},pos={
+  above:[T.x+T.w/2-ew/2,T.y-eh-g],below:[T.x+T.w/2-ew/2,T.y+T.h+g],right:[T.x+T.w+g,T.y+T.h/2-eh/2],left:[T.x-ew-g,T.y+T.h/2-eh/2]};
+ var pick=null;for(var i=0;i<order.length;i++){var p=pos[order[i]];if(p[0]>=4&&p[1]>=4&&p[0]+ew<=sr.width-4&&p[1]+eh<=sr.height-4){pick=p;break}}
+ if(!pick)pick=pos[order[0]];
+ el.style.left=Math.max(6,Math.min(sr.width-ew-6,pick[0]))+'px';el.style.top=Math.max(6,Math.min(sr.height-eh-6,pick[1]))+'px'}
+function hideTip(){tip.classList.remove('on');wf.querySelectorAll('.wb.hov').forEach(function(b){b.classList.remove('hov')})}
+function showTip(b){var id=b.dataset.id;if(!R[id]||pop.classList.contains('on'))return;
+ wf.querySelectorAll('.wb.hov').forEach(function(x){x.classList.remove('hov')});b.classList.add('hov');
+ tip.innerHTML='<b>'+R[id].n+'</b><span>'+short(id)+'</span><em>Click for more</em>';tip.classList.add('on');place(tip,b,['above','below','right','left'])}
+function closePop(){pop.classList.remove('on')}
+function openPop(id){var b=wf.querySelector('.wb[data-id="'+id+'"]');if(!b||!R[id])return;hideTip();var r=R[id],d=r[st.mode],extra='';
+ if(st.mode==='ux')extra='<div class="pr">'+d.p.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>';
+ else{var t=(d.tk||[]).map(function(c){return'<i><u style="--c:'+c[0]+'"></u>'+c[1]+'</i>'});if(d.f)t.push('<i><u style="--c:transparent"></u>'+d.f+'</i>');extra='<div class="tk">'+t.join('')+'</div>'}
+ pop.innerHTML='<button type="button" class="x" aria-label="Close">✕</button><div class="mono k">'+st.mode.toUpperCase()+' · '+r.n+'</div><h4>'+r.n+'</h4><p>'+d.w+'</p>'+extra;
+ pop.classList.add('on');place(pop,b,['right','left','below','above'])}
+wf.addEventListener('mouseover',function(e){var b=e.target.closest('.wb[data-id]');if(b)showTip(b)});
+wf.addEventListener('mouseleave',hideTip);
+wf.addEventListener('focusin',function(e){var b=e.target.closest('.wb[data-id]');if(b)showTip(b)});
+wf.addEventListener('focusout',hideTip);
+wf.addEventListener('click',function(e){var b=e.target.closest('.wb[data-id]');if(b){select(b.dataset.id);openPop(b.dataset.id)}else closePop()});
+pop.addEventListener('click',function(e){if(e.target.closest('.x'))closePop()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePop();hideTip()}});
+document.addEventListener('click',function(e){if(!e.target.closest('.wpop')&&!e.target.closest('#wf'))closePop()});
 root.addEventListener('click',function(e){var m=e.target.closest('[data-m]'),d=e.target.closest('[data-d]'),s=e.target.closest('[data-s]'),l=e.target.closest('#wleg [data-id]');
  if(m){st.mode=m.dataset.m;try{localStorage.setItem('wmode',st.mode)}catch(x){}render()}
  else if(d){st.dev=d.dataset.d;st.manual=true;render()}
  else if(s){st.scr=s.dataset.s;st.sel=null;render()}
- else if(l)select(l.dataset.id)});
+ else if(l){select(l.dataset.id);openPop(l.dataset.id)}});
 mq.addEventListener?mq.addEventListener('change',function(){if(!st.manual){st.dev=mq.matches?'m':'d';render()}}):mq.addListener(function(){if(!st.manual){st.dev=mq.matches?'m':'d';render()}});
 if(window.ResizeObserver)new ResizeObserver(size).observe(wf);addEventListener('resize',size);
 /* colour and type */
