@@ -122,12 +122,10 @@ function sprite(c){var s=document.createElement("canvas");s.width=s.height=128;v
   g.addColorStop(0,"rgba("+c+",1)");g.addColorStop(.22,"rgba("+c+",.55)");g.addColorStop(.55,"rgba("+c+",.14)");g.addColorStop(1,"rgba("+c+",0)");x.fillStyle=g;x.fillRect(0,0,128,128);return s}
 var SG=GOLDS.map(sprite),SS=sprite(SILVER),SC=sprite(CREAM);
 function glow(spr,x,y,r,a){ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.drawImage(spr,x-r,y-r,r*2,r*2)}
-var nodes=[],LD=150,PD=240;
+var parts=[],last={},acc={},CAP=260,total=0,LD=150,PD=240;
 function size(){
   dpr=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   LD=W<700?120:170;PD=W<700?150:230;
-  var n=Math.max(60,Math.min(150,Math.round(W*H/9500)));nodes=[];
-  for(var i=0;i<n;i++){var big=Math.random()<.16;nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:big?2.8:1.2+Math.random()*.9,big:big,s:SG[(Math.random()*SG.length)|0],ph:Math.random()*6.28})}
 }
 size();addEventListener("resize",size);
 
@@ -216,10 +214,10 @@ function listen(){
 
 /* ---------- lights ---------- */
 function addLight(x,y){
-  if(lights.length>=40)lights.shift();lights.push({x:x,y:y,t:performance.now(),ph:Math.random()*6.28,s:SG[1]});
+  total++;lights.push({x:x,y:y,t:performance.now(),ph:Math.random()*6.28,s:SG[1]});
   rings.push({x:x,y:y,t:performance.now(),a:.9,r0:6,sp:.2});setCount();
 }
-function setCount(){$("#cnt").innerHTML="<b>"+lights.length+"</b>"}
+function setCount(){$("#cnt").innerHTML="<b>"+total+"</b>"}
 cv.addEventListener("pointerdown",function(e){if(!running)return;addLight(e.clientX,e.clientY)});
 addEventListener("pointermove",function(e){ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=true},{passive:true});
 document.documentElement.addEventListener("mouseleave",function(){ptr.on=false});
@@ -243,7 +241,7 @@ function begin(){
 $("#go").onclick=begin;
 function stop(){
   running=false;modelsOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;hasCam=hasMic=false;vol=0;
-  if(AC)try{AC.close()}catch(e){}an=null;pose.p=[];pose.seen=0;hands={};
+  if(AC)try{AC.close()}catch(e){}an=null;pose.p=[];pose.seen=0;hands={};parts.length=0;lights.length=0;total=0;rings.length=0;
   $("#hud").classList.remove("on");var s=$("#start");s.classList.remove("out");$("#go").disabled=false;$("#go").textContent=T[lang].go;setStat();
 }
 $("#bStop").onclick=stop;
@@ -264,7 +262,7 @@ function frame(tm){
   var kh=1-Math.exp(-dt/42),kp=1-Math.exp(-dt/80),sc=dt/16.7;
   for(var hk in hands){var hx=hands[hk];if(hx.tgt&&hx.p.length===21)for(var q=0;q<21;q++){var pp=hx.p[q],tt=hx.tgt[q];pp.x+=(tt.x-pp.x)*kh;pp.y+=(tt.y-pp.y)*kh;pp.v=tt.v}}
   if(pose.tgt&&pose.p.length===pose.tgt.length)for(var q2=0;q2<pose.p.length;q2++){var pp2=pose.p[q2],tt2=pose.tgt[q2];pp2.x+=(tt2.x-pp2.x)*kp;pp2.y+=(tt2.y-pp2.y)*kp;pp2.v=tt2.v}
-  ema+=(dt-ema)*.05;if(now-lastAdapt>2500){lastAdapt=now;if(ema>24&&nodes.length>56)nodes.length=Math.floor(nodes.length*.82)}
+  ema+=(dt-ema)*.05;if(now-lastAdapt>2500){lastAdapt=now;CAP=ema>24?140:260}
   ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.fillStyle="#07070a";ctx.fillRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
 
@@ -272,34 +270,32 @@ function frame(tm){
   var poseOn=pose.seen&&now-pose.seen<700&&pose.p.length>28;pose.a+=((poseOn?1:0)-pose.a)*.12;
   var hl=[];for(var k in hands){var h=hands[k],on=h.seen&&now-h.seen<500&&h.p.length===21;h.a+=((on?1:0)-h.a)*.2;if(h.a>.03)hl.push(h)}
 
-  /* big aura: follows torso / pointer / bottom centre, breathes with the voice */
-  var ax=W/2,ay=H*1.02,ar=Math.max(W,H)*.55,aa=.05+vol*.08;
-  if(pose.a>.05){var P=pose.p;ax=(P[11].x+P[12].x+P[23].x+P[24].x)/4;ay=(P[11].y+P[12].y+P[23].y+P[24].y)/4;ar=Math.max(W,H)*.42;aa=.06+vol*.1}
-  else if(ptr.on&&!hasCam){ax=ptr.x;ay=ptr.y;ar=Math.max(W,H)*.3;aa=.06}
-  glow(SG[1],ax,ay,ar*(1+vol*.18),aa);
+  /* aura: only while a person is tracked */
+  if(pose.a>.05){var P=pose.p;glow(SG[1],(P[11].x+P[12].x+P[23].x+P[24].x)/4,(P[11].y+P[12].y+P[23].y+P[24].y)/4,Math.max(W,H)*.4*(1+vol*.18),(.05+vol*.1)*pose.a)}
 
-  /* attractors */
-  var at=[];
-  if(ptr.on)at.push({x:ptr.x,y:ptr.y,s:1,c:CREAML});
-  if(poseOn){var P2=pose.p;for(var j=0;j<JOINTS.length;j++){var q=P2[JOINTS[j]];if(q.v>.5)at.push({x:q.x,y:q.y,s:.7*pose.a,c:GOLDL})}if(P2[0].v>.5)at.push({x:P2[0].x,y:P2[0].y,s:1*pose.a,c:GOLDL})}
-  for(var hi=0;hi<hl.length;hi++){var hh=hl[hi],col=hh.id==="Left"?SILL:GOLDL;for(var t=0;t<TIPS.length;t++)at.push({x:hh.p[TIPS[t]].x,y:hh.p[TIPS[t]].y,s:.85*hh.a,c:col})}
-  if(motion.v>.12&&(!modelsOn||(!poseOn&&!hl.length)))at.push({x:motion.x,y:motion.y,s:motion.v,c:GOLDL});
-  for(var li=0;li<lights.length;li++)at.push({x:lights[li].x,y:lights[li].y,s:.45,c:GOLDL,pull:1});
+  /* attractors: the points that leave a trail (fingertips, joints, motion, pointer) */
+  var at=[];function add(k,x,y,s,c){at.push({k:k,x:x,y:y,s:s,c:c})}
+  if(ptr.on)add("ptr",ptr.x,ptr.y,1,CREAML);
+  if(poseOn){var P2=pose.p;for(var j=0;j<JOINTS.length;j++){var q=P2[JOINTS[j]];if(q.v>.5)add("j"+j,q.x,q.y,.7*pose.a,GOLDL)}if(P2[0].v>.5)add("nose",P2[0].x,P2[0].y,pose.a,GOLDL)}
+  for(var hi=0;hi<hl.length;hi++){var hh=hl[hi],col=hh.id==="Left"?SILL:GOLDL;for(var t=0;t<TIPS.length;t++)add(hh.id+t,hh.p[TIPS[t]].x,hh.p[TIPS[t]].y,.85*hh.a,col)}
+  if(motion.v>.12&&(!modelsOn||(!poseOn&&!hl.length)))add("mot",motion.x,motion.y,motion.v,GOLDL);
 
-  /* ambient network */
-  var boost=1+vol*1.4;
-  if(!still)for(var i=0;i<nodes.length;i++){var n=nodes[i];n.x+=n.vx*(1+vol*2)*sc;n.y+=n.vy*(1+vol*2)*sc;
-    if(n.x<-20)n.x=W+20;else if(n.x>W+20)n.x=-20;if(n.y<-20)n.y=H+20;else if(n.y>H+20)n.y=-20;
-    for(var a=0;a<at.length;a++){var A=at[a],dx=A.x-n.x,dy=A.y-n.y,d=Math.hypot(dx,dy);if(d<PD&&d>1){if(d>54){var f=(1-d/PD)*.022*A.s;n.x+=dx*f;n.y+=dy*f}else{var pf2=(54-d)*.06;n.x-=dx/d*pf2;n.y-=dy/d*pf2}}}}
-  ctx.lineCap="round";var LD2=LD*LD;
-  for(var i2=0;i2<nodes.length;i2++){var p1=nodes[i2];for(var j2=i2+1;j2<nodes.length;j2++){var p2=nodes[j2],ddx=p1.x-p2.x,ddy=p1.y-p2.y,dd2=ddx*ddx+ddy*ddy;if(dd2<LD2){var d2=Math.sqrt(dd2);line(p1,p2,Math.min(1,(1-d2/LD)*.38*boost),.8,GOLDL)}}}
-  for(var a2=0;a2<at.length;a2++){var A2=at[a2];for(var i3=0;i3<nodes.length;i3++){var n3=nodes[i3],d3=Math.hypot(A2.x-n3.x,A2.y-n3.y);if(d3<PD)line(A2,n3,(1-d3/PD)*.62*A2.s*boost,1,A2.c)}}
-  for(var i4=0;i4<nodes.length;i4++){var n4=nodes[i4],tw=.55+.45*Math.sin(tm/900+n4.ph),R=(n4.big?n4.r*7:n4.r*4)*(1+vol*.5);glow(n4.s,n4.x,n4.y,R,.9*tw*Math.min(1,boost*.8));glow(SC,n4.x,n4.y,n4.r*1.5,.9*tw)}
+  /* emit short-lived network points where things move; they fade in about three seconds */
+  for(var a0=0;a0<at.length;a0++){var A0=at[a0],pv=last[A0.k],spd=pv&&now-pv.t<200?Math.hypot(A0.x-pv.x,A0.y-pv.y)/Math.max(1,now-pv.t)*1000:0;last[A0.k]={x:A0.x,y:A0.y,t:now};
+    acc[A0.k]=(acc[A0.k]||0)+Math.min(80,spd/30)*A0.s*dt/1000;
+    while(acc[A0.k]>=1){acc[A0.k]--;if(parts.length<CAP&&!still)parts.push({x:A0.x+(Math.random()-.5)*10,y:A0.y+(Math.random()-.5)*10,vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55,t:now,life:2500+Math.random()*700,r:1.2+Math.random()*1.1,big:Math.random()<.18,s:SG[(Math.random()*SG.length)|0]})}}
+  var boost=1+vol*1.2;ctx.lineCap="round";var LD2=LD*LD;
+  for(var pi=parts.length-1;pi>=0;pi--){var pt=parts[pi],age=now-pt.t;if(age>=pt.life){parts.splice(pi,1);continue}
+    pt.x+=pt.vx*sc*(1+vol*2);pt.y+=pt.vy*sc*(1+vol*2);var f1=1-age/pt.life;pt.a=Math.min(1,age/160)*Math.pow(f1,1.3)}
+  for(var i2=0;i2<parts.length;i2++){var p1=parts[i2];for(var j2=i2+1;j2<parts.length;j2++){var p2=parts[j2],ddx=p1.x-p2.x,ddy=p1.y-p2.y,dd2=ddx*ddx+ddy*ddy;if(dd2<LD2){var d2=Math.sqrt(dd2);line(p1,p2,Math.min(1,(1-d2/LD)*.5*Math.min(p1.a,p2.a)*boost),.9,GOLDL)}}}
+  for(var a2=0;a2<at.length;a2++){var A2=at[a2];for(var i3=0;i3<parts.length;i3++){var n3=parts[i3],d3=Math.hypot(A2.x-n3.x,A2.y-n3.y);if(d3<PD)line(A2,n3,(1-d3/PD)*.6*A2.s*n3.a*boost,1,A2.c)}}
+  for(var i4=0;i4<parts.length;i4++){var n4=parts[i4],R=(n4.big?n4.r*7:n4.r*4)*(1+vol*.5);glow(n4.s,n4.x,n4.y,R,.9*n4.a*Math.min(1,boost*.85));glow(SC,n4.x,n4.y,n4.r*1.5,.9*n4.a)}
 
-  /* lights the visitor has left */
-  for(var l=0;l<lights.length;l++){var L=lights[l],age=(now-L.t)/1000,bl=Math.min(1,age*1.6),br=.7+.3*Math.sin(tm/700+L.ph);
-    glow(L.s,L.x,L.y,(34+vol*26)*bl*br+8,.95*bl);glow(SC,L.x,L.y,9*bl,1);
-    for(var m=l+1;m<lights.length;m++){var M=lights[m],dd=dist(L,M);if(dd<Math.max(W,H)*.34)line(L,M,(1-dd/(Math.max(W,H)*.34))*.5,1,GOLDL)}}
+  /* lights the visitor has left: they glow, then fade after three seconds */
+  for(var l=lights.length-1;l>=0;l--){var L=lights[l],lage=now-L.t;if(lage>3000){lights.splice(l,1);continue}
+    var bl=Math.min(1,lage/500)*(lage>1800?1-(lage-1800)/1200:1),br=.75+.25*Math.sin(tm/600+L.ph);
+    glow(L.s,L.x,L.y,(34+vol*26)*Math.min(1,.4+bl)*br+8,.95*bl);glow(SC,L.x,L.y,9*bl,bl)}
+  for(var l1=0;l1<lights.length;l1++)for(var m=l1+1;m<lights.length;m++){var L1=lights[l1],M=lights[m],dd=dist(L1,M),lim=Math.max(W,H)*.34;if(dd<lim){var fa=function(o){var g=now-o.t;return Math.min(1,g/500)*(g>1800?1-(g-1800)/1200:1)};line(L1,M,(1-dd/lim)*.5*Math.min(fa(L1),fa(M)),1,GOLDL)}}
 
   /* person: body constellation */
   if(pose.a>.03){var P3=pose.p,pa=pose.a;
@@ -343,7 +339,7 @@ function frame(tm){
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
 }
 applyLang();requestAnimationFrame(frame);
-window.__mirror={state:function(){return{cH:cntH,cP:cntP,lastLm:lastLm,vw:vw,vh:vh,rs:src.readyState,pr:poseReady,running:running,hasCam:hasCam,hasMic:hasMic,modelsOn:modelsOn,pose:pose.a,hands:Object.keys(hands).map(function(k){return[k,+hands[k].a.toFixed(2)]}),vol:+vol.toFixed(2),lights:lights.length,motion:+motion.v.toFixed(2)}}};
+window.__mirror={state:function(){return{cH:cntH,cP:cntP,lastLm:lastLm,vw:vw,vh:vh,rs:src.readyState,pr:poseReady,running:running,hasCam:hasCam,hasMic:hasMic,modelsOn:modelsOn,pose:pose.a,hands:Object.keys(hands).map(function(k){return[k,+hands[k].a.toFixed(2)]}),vol:+vol.toFixed(2),lights:total,motion:+motion.v.toFixed(2)}}};
 })();
 </script>
 </body>
