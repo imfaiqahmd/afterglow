@@ -56,10 +56,13 @@ QUOTES
 <div class=grain style="background:url(../grain.svg);opacity:.35"></div>
 </div>'''
 os.makedirs('../../posters-sil',exist_ok=True)
+TALL=os.environ.get('TALL')
+DY=232 if TALL else 0
 for i,(k,d) in enumerate(P.items()):
     i=i
     random.seed(40+i)
-    s=d['sil'];lx,ly=d['light'];lr=d['lr']
+    s=dict(d['sil']);lx,ly=d['light'];lr=d['lr']
+    if TALL: s['t']+=110;ly+=110
     rays=''
     if d['rays']:
         rays=f'<div class=rays style="background:repeating-conic-gradient(from 0deg at {lx}px {ly}px,rgba(255,226,140,.0) 0deg,rgba(255,226,140,.10) 5deg,rgba(255,226,140,0) 10deg);-webkit-mask-image:radial-gradient(circle at {lx}px {ly}px,#000 0,transparent 560px);mask-image:radial-gradient(circle at {lx}px {ly}px,#000 0,transparent 560px);mix-blend-mode:screen"></div>'
@@ -79,6 +82,7 @@ for i,(k,d) in enumerate(P.items()):
     for n,t in enumerate(d['top']):  # fades away upwards, right aligned
         qs+=f'<div class="q r" style="right:56px;top:{60+n*34}px;filter:blur({[6,3,.6][n]}px);opacity:{[.35,.55,.85][n]}">“{t}”</div>'
     for n,t in enumerate(d['bot']):
-        qs+=f'<div class=q style="left:56px;top:{788+n*42}px;filter:blur({[0,2.4,5.5][n]}px);opacity:{[.95,.6,.35][n]}">“{t}”</div>'
+        qs+=f'<div class=q style="left:56px;top:{788+DY+n*42}px;filter:blur({[0,2.4,5.5][n]}px);opacity:{[.95,.6,.35][n]}">“{t}”</div>'
     h=h.replace('RINGS',rg).replace('QUOTES',qs)
-    open(f'{k}.html','w').write(h)
+    if TALL: h=h.replace('height:1123px','height:1355px')
+    open(f'{k}_tall.html' if TALL else f'{k}.html','w').write(h)
