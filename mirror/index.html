@@ -122,10 +122,10 @@ function sprite(c){var s=document.createElement("canvas");s.width=s.height=128;v
   g.addColorStop(0,"rgba("+c+",1)");g.addColorStop(.22,"rgba("+c+",.55)");g.addColorStop(.55,"rgba("+c+",.14)");g.addColorStop(1,"rgba("+c+",0)");x.fillStyle=g;x.fillRect(0,0,128,128);return s}
 var SG=GOLDS.map(sprite),SS=sprite(SILVER),SC=sprite(CREAM);
 function glow(spr,x,y,r,a){ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.drawImage(spr,x-r,y-r,r*2,r*2)}
-var parts=[],last={},acc={},CAP=260,total=0,LD=150,PD=240;
+var parts=[],last={},acc={},CAP=150,total=0,LD=150,PD=240;
 function size(){
   dpr=Math.min(1.5,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  LD=W<700?120:170;PD=W<700?150:230;
+  LD=W<700?95:125;PD=W<700?110:150;
 }
 size();addEventListener("resize",size);
 
@@ -262,7 +262,7 @@ function frame(tm){
   var kh=1-Math.exp(-dt/42),kp=1-Math.exp(-dt/80),sc=dt/16.7;
   for(var hk in hands){var hx=hands[hk];if(hx.tgt&&hx.p.length===21)for(var q=0;q<21;q++){var pp=hx.p[q],tt=hx.tgt[q];pp.x+=(tt.x-pp.x)*kh;pp.y+=(tt.y-pp.y)*kh;pp.v=tt.v}}
   if(pose.tgt&&pose.p.length===pose.tgt.length)for(var q2=0;q2<pose.p.length;q2++){var pp2=pose.p[q2],tt2=pose.tgt[q2];pp2.x+=(tt2.x-pp2.x)*kp;pp2.y+=(tt2.y-pp2.y)*kp;pp2.v=tt2.v}
-  ema+=(dt-ema)*.05;if(now-lastAdapt>2500){lastAdapt=now;CAP=ema>24?140:260}
+  ema+=(dt-ema)*.05;if(now-lastAdapt>2500){lastAdapt=now;CAP=ema>24?90:150}
   ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.fillStyle="#07070a";ctx.fillRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
 
@@ -271,24 +271,24 @@ function frame(tm){
   var hl=[];for(var k in hands){var h=hands[k],on=h.seen&&now-h.seen<500&&h.p.length===21;h.a+=((on?1:0)-h.a)*.2;if(h.a>.03)hl.push(h)}
 
   /* aura: only while a person is tracked */
-  if(pose.a>.05){var P=pose.p;glow(SG[1],(P[11].x+P[12].x+P[23].x+P[24].x)/4,(P[11].y+P[12].y+P[23].y+P[24].y)/4,Math.max(W,H)*.4*(1+vol*.18),(.05+vol*.1)*pose.a)}
+  if(pose.a>.05){var P=pose.p;glow(SG[1],(P[11].x+P[12].x+P[23].x+P[24].x)/4,(P[11].y+P[12].y+P[23].y+P[24].y)/4,Math.max(W,H)*.4*(1+vol*.18),(.03+vol*.06)*pose.a)}
 
   /* attractors: the points that leave a trail (fingertips, joints, motion, pointer) */
   var at=[];function add(k,x,y,s,c){at.push({k:k,x:x,y:y,s:s,c:c})}
   if(ptr.on)add("ptr",ptr.x,ptr.y,1,CREAML);
-  if(poseOn){var P2=pose.p;for(var j=0;j<JOINTS.length;j++){var q=P2[JOINTS[j]];if(q.v>.5)add("j"+j,q.x,q.y,.7*pose.a,GOLDL)}if(P2[0].v>.5)add("nose",P2[0].x,P2[0].y,pose.a,GOLDL)}
+  if(poseOn){var P2=pose.p;for(var j=0;j<JOINTS.length;j++){var q=P2[JOINTS[j]];if(q.v>.5)add("j"+j,q.x,q.y,.18*pose.a,GOLDL)}}
   for(var hi=0;hi<hl.length;hi++){var hh=hl[hi],col=hh.id==="Left"?SILL:GOLDL;for(var t=0;t<TIPS.length;t++)add(hh.id+t,hh.p[TIPS[t]].x,hh.p[TIPS[t]].y,.85*hh.a,col)}
   if(motion.v>.12&&(!modelsOn||(!poseOn&&!hl.length)))add("mot",motion.x,motion.y,motion.v,GOLDL);
 
   /* emit short-lived network points where things move; they fade in about three seconds */
   for(var a0=0;a0<at.length;a0++){var A0=at[a0],pv=last[A0.k],spd=pv&&now-pv.t<200?Math.hypot(A0.x-pv.x,A0.y-pv.y)/Math.max(1,now-pv.t)*1000:0;last[A0.k]={x:A0.x,y:A0.y,t:now};
-    acc[A0.k]=(acc[A0.k]||0)+Math.min(80,spd/30)*A0.s*dt/1000;
-    while(acc[A0.k]>=1){acc[A0.k]--;if(parts.length<CAP&&!still)parts.push({x:A0.x+(Math.random()-.5)*10,y:A0.y+(Math.random()-.5)*10,vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55,t:now,life:2500+Math.random()*700,r:1.2+Math.random()*1.1,big:Math.random()<.18,s:SG[(Math.random()*SG.length)|0]})}}
+    acc[A0.k]=(acc[A0.k]||0)+Math.min(40,spd/45)*A0.s*dt/1000;
+    while(acc[A0.k]>=1){acc[A0.k]--;if(parts.length<CAP&&!still)parts.push({x:A0.x+(Math.random()-.5)*10,y:A0.y+(Math.random()-.5)*10,vx:(Math.random()-.5)*.55,vy:(Math.random()-.5)*.55,t:now,life:1900+Math.random()*600,r:1.2+Math.random()*1.1,big:Math.random()<.1,s:SG[(Math.random()*SG.length)|0]})}}
   var boost=1+vol*1.2;ctx.lineCap="round";var LD2=LD*LD;
   for(var pi=parts.length-1;pi>=0;pi--){var pt=parts[pi],age=now-pt.t;if(age>=pt.life){parts.splice(pi,1);continue}
     pt.x+=pt.vx*sc*(1+vol*2);pt.y+=pt.vy*sc*(1+vol*2);var f1=1-age/pt.life;pt.a=Math.min(1,age/160)*Math.pow(f1,1.3)}
-  for(var i2=0;i2<parts.length;i2++){var p1=parts[i2];for(var j2=i2+1;j2<parts.length;j2++){var p2=parts[j2],ddx=p1.x-p2.x,ddy=p1.y-p2.y,dd2=ddx*ddx+ddy*ddy;if(dd2<LD2){var d2=Math.sqrt(dd2);line(p1,p2,Math.min(1,(1-d2/LD)*.5*Math.min(p1.a,p2.a)*boost),.9,GOLDL)}}}
-  for(var a2=0;a2<at.length;a2++){var A2=at[a2];for(var i3=0;i3<parts.length;i3++){var n3=parts[i3],d3=Math.hypot(A2.x-n3.x,A2.y-n3.y);if(d3<PD)line(A2,n3,(1-d3/PD)*.6*A2.s*n3.a*boost,1,A2.c)}}
+  for(var i2=0;i2<parts.length;i2++){var p1=parts[i2];for(var j2=i2+1;j2<parts.length;j2++){var p2=parts[j2],ddx=p1.x-p2.x,ddy=p1.y-p2.y,dd2=ddx*ddx+ddy*ddy;if(dd2<LD2){var d2=Math.sqrt(dd2);line(p1,p2,Math.min(1,(1-d2/LD)*.32*Math.min(p1.a,p2.a)*boost),.9,GOLDL)}}}
+  for(var a2=0;a2<at.length;a2++){var A2=at[a2];for(var i3=0;i3<parts.length;i3++){var n3=parts[i3],d3=Math.hypot(A2.x-n3.x,A2.y-n3.y);if(d3<PD)line(A2,n3,(1-d3/PD)*.4*A2.s*n3.a*boost,1,A2.c)}}
   for(var i4=0;i4<parts.length;i4++){var n4=parts[i4],R=(n4.big?n4.r*7:n4.r*4)*(1+vol*.5);glow(n4.s,n4.x,n4.y,R,.9*n4.a*Math.min(1,boost*.85));glow(SC,n4.x,n4.y,n4.r*1.5,.9*n4.a)}
 
   /* lights the visitor has left: they glow, then fade after three seconds */
@@ -299,13 +299,8 @@ function frame(tm){
 
   /* person: body constellation */
   if(pose.a>.03){var P3=pose.p,pa=pose.a;
-    for(var c=0;c<CONN_POSE.length;c++){var u=P3[CONN_POSE[c][0]],w=P3[CONN_POSE[c][1]];if(u&&w&&u.v>.5&&w.v>.5)line(u,w,.55*pa,1.4,GOLDL)}
-    for(var j3=0;j3<JOINTS.length;j3++){var q3=P3[JOINTS[j3]];if(q3.v>.5){glow(SG[1],q3.x,q3.y,16+vol*10,.9*pa);glow(SC,q3.x,q3.y,3.4,pa)}}
-    var nose=P3[0],sw=dist(P3[11],P3[12])||120;
-    if(nose.v>.5){var hr=Math.max(26,sw*.34);glow(SG[2],nose.x,nose.y,hr*2.4*(1+vol*.25),.75*pa);
-      ctx.globalAlpha=.9*pa;ctx.strokeStyle=GOLDL;ctx.lineWidth=2;var rot=tm/2600;
-      for(var q4=0;q4<4;q4++){ctx.globalAlpha=pa*[.18,.38,.66,1][q4];ctx.beginPath();ctx.arc(nose.x,nose.y,hr,rot+q4*.62-1.6,rot+q4*.62-1.6+.62);ctx.stroke()} // logo-ring trail
-      glow(SC,nose.x,nose.y,7,pa)}
+    for(var c=0;c<CONN_POSE.length;c++){var u=P3[CONN_POSE[c][0]],w=P3[CONN_POSE[c][1]];if(u&&w&&u.v>.5&&w.v>.5)line(u,w,.22*pa,1.2,GOLDL)}
+    for(var j3=0;j3<JOINTS.length;j3++){var q3=P3[JOINTS[j3]];if(q3.v>.5){glow(SG[1],q3.x,q3.y,10+vol*6,.4*pa);glow(SC,q3.x,q3.y,2.4,.6*pa)}}
   }
 
   /* hands */
@@ -328,8 +323,8 @@ function frame(tm){
       line(tipsOut.Left,tipsOut.Right,.9*k2,1.6,CREAML);glow(SG[2],mid2.x,mid2.y,40+k2*190,.35+k2*.65);glow(SC,mid2.x,mid2.y,10+k2*22,k2);
       if(k2>.82&&now-lastBurst>900){lastBurst=now;rings.push({x:mid2.x,y:mid2.y,t:now,a:1,r0:10,sp:.3});rings.push({x:mid2.x,y:mid2.y,t:now+140,a:.7,r0:10,sp:.2})}}}
 
-  /* voice rings (from the head, or the bottom centre) */
-  if(vol>.4&&now-lastBurst>700){lastBurst=now;var ox=W/2,oy=H*.92;if(pose.a>.3&&pose.p[0].v>.5){ox=pose.p[0].x;oy=pose.p[0].y}rings.push({x:ox,y:oy,t:now,a:.3+vol*.4,r0:20,sp:.12+vol*.1})}
+  /* voice rings (from the bottom centre) */
+  if(vol>.4&&now-lastBurst>700){lastBurst=now;var ox=W/2,oy=H*.92;rings.push({x:ox,y:oy,t:now,a:.3+vol*.4,r0:20,sp:.12+vol*.1})}
   for(var r=rings.length-1;r>=0;r--){var R2=rings[r],ag=(now-R2.t);if(ag<0)continue;var rad=R2.r0+ag*R2.sp,al=R2.a*(1-ag/2200);if(al<=0){rings.splice(r,1);continue}
     ctx.globalAlpha=al*.8;ctx.strokeStyle=GOLDL;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(R2.x,R2.y,rad,0,6.283);ctx.stroke();
     ctx.globalAlpha=al*.14;ctx.lineWidth=6;ctx.beginPath();ctx.arc(R2.x,R2.y,rad,0,6.283);ctx.stroke()}
