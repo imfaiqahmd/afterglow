@@ -8,8 +8,8 @@ P={
    bot=['She hummed while she cooked.','The kitchen still smells of her.','She taught me how to stay.']),
  'man':dict(cap='What we loved,<br>we <em>light.</em>',key='man2',
    sil=dict(l=140,t=235,w=520),light=(165,430),lr=440,rim='l',rays=1,
-   top=['Dad jokes included.','We still say it his way.','Home is where he waited.'],
-   bot=['He always left the porch light on.','His chair still faces the window.','He never said goodbye. Only “see you.”']),
+   top=['Dad jokes included.','We still say it his way.','He was my first hero.'],
+   bot=['I still call, just to hear his voice.','His chair still faces the window.','He never said goodbye. Only “see you.”']),
 }
 T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 <style>
@@ -30,7 +30,7 @@ T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 .qr{position:absolute;right:56px;bottom:56px;width:104px;height:104px;z-index:5}
 .qr .bx{width:104px;height:104px;box-sizing:border-box;padding:9px;border-radius:14px;border:1.5px solid rgba(251,191,36,.55);background:rgba(7,7,10,.6);box-shadow:0 0 40px rgba(251,191,36,.18)}
 .qr img{width:100%;height:100%;display:block}
-.qr .l{position:absolute;left:50%;transform:translateX(-50%);bottom:116px;white-space:nowrap;text-align:center;line-height:1.7;font-size:9px;color:#fbbf24;letter-spacing:.26em}
+.qr .l{position:absolute;left:0;bottom:116px;white-space:nowrap;text-align:left;line-height:1.7;font-size:9px;color:#fbbf24;letter-spacing:.26em}
 .q.r{text-align:right}
 </style>
 <div class=card>
