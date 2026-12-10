@@ -30,7 +30,7 @@ T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 .qr{position:absolute;right:56px;bottom:56px;width:104px;height:104px;z-index:5}
 .qr .bx{width:104px;height:104px;box-sizing:border-box;padding:9px;border-radius:14px;border:1.5px solid rgba(251,191,36,.55);background:rgba(7,7,10,.6);box-shadow:0 0 40px rgba(251,191,36,.18)}
 .qr img{width:100%;height:100%;display:block}
-.qr .l{position:absolute;right:0;bottom:116px;white-space:nowrap;text-align:right;line-height:1.7;font-size:9px;color:#fbbf24;letter-spacing:.26em}
+.qr .l{position:absolute;left:50%;transform:translateX(-50%);bottom:116px;white-space:nowrap;text-align:center;line-height:1.7;font-size:9px;color:#fbbf24;letter-spacing:.26em}
 .q.r{text-align:right}
 </style>
 <div class=card>
@@ -45,8 +45,7 @@ T='''<!doctype html><meta charset=utf-8><link rel=stylesheet href=../common.css>
 RAYS
 <svg class=sil style="left:SLpx;top:STpx;width:SWpx" viewBox="VB">
 <defs><linearGradient id=rim x1=RX1 y1=0 x2=RX2 y2=0><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".45" stop-color="#fbbf24" stop-opacity=".25"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient></defs>
-<path d="SILD" fill="none" stroke="#fbbf24" stroke-width="12" stroke-opacity=".45" style="filter:blur(10px)"/>
-<path d="SILD" fill="#050507" stroke="url(#rim)" stroke-width="3" stroke-linejoin="round" style="filter:blur(.8px)"/>
+<path d="SILD" fill="#050507"/>
 </svg>
 <div class=dust>DUST</div>
 <div class="logo wm">LOGO<span>After<b>glow</b></span></div>
