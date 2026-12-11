@@ -117,7 +117,7 @@ footer{padding:40px 28px;text-align:center;color:var(--mut);font-size:12px;borde
 </section>
 <section id="story">
   <h2 style="margin-bottom:22px">What is <em>Afterglow?</em></h2>
-  <div class="film" id="fm"><video id="fv" controls playsinline preload="metadata"></video></div>
+  <div class="film" id="fm"><video id="fv" controls playsinline preload="none"></video></div>
   <div id="wk">
     <div class="mono" style="margin-top:34px">See it in action</div>
     <p class="lead" style="margin:6px 0 16px">A walkthrough of every feature.</p>
@@ -197,7 +197,7 @@ function enter(v,b){var p;
  if(b)b.blur();v.focus();if(p&&p.then)p.then(function(){v.focus()}).catch(function(){})}
 function exit(){if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen()}
 [].forEach.call(document.querySelectorAll('.film video'),function(v){
- v.setAttribute('tabindex','0');if(v.getAttribute('preload')==='none')v.setAttribute('preload','metadata');
+ v.setAttribute('tabindex','0');
  var f=v.closest('.film'),row=document.createElement('div');row.className='vfs';
  var b=document.createElement('button');b.className='fs-btn';b.type='button';b.textContent='\u26F6 Full screen';
  b.onclick=function(){fsOn(v)?exit():enter(v,b)};row.appendChild(b);f.parentNode.insertBefore(row,f.nextSibling)});
