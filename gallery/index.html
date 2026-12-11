@@ -240,8 +240,8 @@ const slides=[
 ['img/pair-dog-cat.jpg?v=20261210b','A4 posters · Dog and cat','What we love never leaves · Nine lives. Forever glowing']
 ];
 let i=0;const si=document.getElementById('si'),sc=document.getElementById('sc'),dl=document.getElementById('dl'),th=document.getElementById('th');
-slides.forEach((s,k)=>{const b=document.createElement('button');b.style.backgroundImage=`url(${s[0]})`;b.onclick=()=>go(k);th.appendChild(b)});
-function go(k){i=(k+slides.length)%slides.length;const s=slides[i];si.style.animation='none';si.offsetHeight;si.style.animation='';si.src=s[0];si.alt=s[1];
+slides.forEach((s,k)=>{const b=document.createElement('button');b.style.backgroundImage=`url(${s[0].replace(/img\/([^?]+?)\.(jpg|png)/,'img/t/$1.jpg')})`;b.onclick=()=>go(k);th.appendChild(b)});
+function go(k){i=(k+slides.length)%slides.length;const s=slides[i];si.style.animation='none';si.offsetHeight;si.style.animation='';si.decoding='async';si.src=s[0];si.alt=s[1];[i+1,i-1].forEach(n=>{const p=slides[(n+slides.length)%slides.length];if(p){const im=new Image();im.src=p[0]}});
  sc.innerHTML=`${s[1]}<small>${s[2]} · ${i+1}/${slides.length}</small>`;dl.href=s[0];dl.setAttribute('download',s[0].split('/').pop().split('?')[0]);
  [...th.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
 document.querySelector('.prev').onclick=()=>go(i-1);document.querySelector('.next').onclick=()=>go(i+1);
