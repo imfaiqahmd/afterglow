@@ -14,6 +14,12 @@ Afterglow is a memorial world map. Anyone can place a small light for someone th
 
 It runs as a single web page. There is nothing to install and no account to create.
 
+## Why I built it
+
+Grief is usually private and usually local. A grave is in one cemetery, a photo is on one phone, and the people who loved someone are often in different countries. Afterglow came out of the course "Redesign Death" with one question: what if remembering someone took three taps and left a small light on a map that anyone, anywhere, could find?
+
+It is deliberately quiet. No account, no feed, no likes. Public memories sit on one shared world map. Private Memory Circles are for family and friends, shared by link or QR code. Comments exist only inside circles.
+
 ## Features
 
 - **World map of lights.** Every memory is a glowing pin, grouped into clusters when you zoom out. A live counter shows how many lights are shining.
@@ -63,7 +69,11 @@ python3 -m http.server 8000
 
 ## Privacy
 
-Spotify embeds load content from Spotify when a memory with a song is opened. Map tiles come from CARTO and OpenStreetMap. Private circles stay in the browser and in the links you share.
+Spotify embeds load content from Spotify when a memory with a song is opened. Map tiles come from CARTO and OpenStreetMap. Public memories on the world map are stored in a small hosted database. Private circles stay in the browser and in the links you share.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The Afterglow name, logo, films, posters and other design assets in `media/`, `docs/` and `gallery/` are © 2026 Faiq Ahmed, all rights reserved, unless a file says otherwise.
 
 ---
 
