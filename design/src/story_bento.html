@@ -1,0 +1,76 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css>
+<style>
+:root{--g:#fbbf24;--ink:#f4f1e8;--mut:#a9a597;--tile:#101013}
+.card{width:1080px;height:1920px;background:#060608}
+.bg{position:absolute;inset:0;background:radial-gradient(70% 40% at 15% 8%,rgba(251,191,36,.13),transparent 70%),radial-gradient(60% 40% at 100% 95%,rgba(251,191,36,.09),transparent 70%)}
+/* Instagram story safe zone: top 270, bottom ends at 1570 (reply bar starts ~1580), sides 60 */
+.safe{position:absolute;left:60px;top:270px;width:960px;height:1300px;display:grid;gap:20px}
+.t{position:relative;overflow:hidden;border-radius:46px;background:var(--tile);border:1.5px solid rgba(255,255,255,.09)}
+.pad{position:absolute;inset:0;padding:46px 50px;display:flex;flex-direction:column}
+.lab{font-size:20px;color:var(--g)}
+.h{font-weight:300;letter-spacing:-.035em;line-height:1.03}
+.h em,.em{font-family:LoraI;font-style:italic;font-weight:400;color:var(--g);letter-spacing:-.02em}
+.p{font-weight:300;color:#cfcabb;line-height:1.35}
+.feat{border:2px solid rgba(251,191,36,.85);background:radial-gradient(90% 80% at 100% 100%,rgba(251,191,36,.22),transparent 70%),linear-gradient(160deg,#18140a,#0d0c09)}
+.logo{display:flex;align-items:center;gap:16px;font-size:46px}.logo img{width:54px;height:54px}
+.slot{position:relative;border-radius:30px;border:1.5px solid rgba(251,191,36,.35);background:rgba(251,191,36,.05)}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.3;background:url(grain.svg)}
+.dot{width:26px;height:26px;border-radius:50%;display:inline-block;margin-right:14px;vertical-align:middle;box-shadow:0 0 18px 4px currentColor;background:currentColor}
+.dbg .safe{outline:3px solid rgba(0,255,150,.9)}
+</style>
+
+<!-- STORY 1 -->
+<div class=card id=s1><div class=bg></div>
+<div class=safe style="grid-template-rows:130px 470px 300px 1fr">
+ <div class=t><div class=pad style="flex-direction:row;align-items:center;justify-content:space-between;padding:0 50px">
+   <div class="logo wm"><img src=logo.svg><span>After<b>glow</b></span></div>
+   <div class="mono" style="font-size:17px;color:#a9a597;text-align:right;line-height:1.7">Redesign Death<br>FH Dortmund</div></div></div>
+ <div class=t><div style="position:absolute;inset:0;background:radial-gradient(80% 70% at 0% 100%,rgba(251,191,36,.12),transparent 70%)"></div>
+   <div class=pad style="justify-content:space-between"><div class="lab mono">The story behind it</div>
+   <div class=h style="font-size:96px">Last year had its ups and downs.<br><em>I lost my father.</em></div></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+   <div class=t><div class=pad style="justify-content:space-between"><div class="lab mono">Next semester</div>
+     <div class=h style="font-size:56px">I got<br><em>Redesign Death.</em></div></div></div>
+   <div class="t feat"><div class=pad style="justify-content:flex-end"><div class=h style="font-size:68px">What a <em>coincidence.</em></div></div></div>
+ </div>
+ <div class=t><div style="position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 100%,rgba(251,191,36,.14),transparent 70%)"></div>
+   <div class=pad style="justify-content:space-between"><div class="h" style="font-size:60px">I felt this idea was <em>much needed.</em><br>I experienced it myself.</div>
+   <div class="mono gold" style="font-size:19px">Meet Afterglow &rarr;</div></div></div>
+</div><div class=grain></div></div>
+
+<!-- STORY 2 -->
+<div class=card id=s2><div class=bg></div>
+<div class=safe style="grid-template-rows:540px 250px 250px 1fr">
+ <div class=t><div style="position:absolute;inset:0;background:url(map_dark.jpg) -330px -170px/1900px auto"></div>
+   <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,8,.97) 0,rgba(6,6,8,.8) 34%,rgba(6,6,8,.05) 70%)"></div>
+   <div class=pad style="justify-content:space-between"><div class="logo wm" style="font-size:40px"><img src=logo.svg style="width:46px;height:46px"><span>After<b>glow</b></span></div>
+   <div><div class=h style="font-size:104px">Light a<br><em>memory.</em></div><div class=p style="font-size:34px;margin-top:14px">Leave it on the map.</div></div></div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+   <div class="t feat"><div class=pad style="justify-content:space-between"><div class="lab mono">Share</div><div><div class=h style="font-size:96px;line-height:.9">3</div><div class=p style="font-size:28px">steps to place a light</div></div></div></div>
+   <div class=t><div class=pad style="justify-content:space-between"><div class="lab mono">Music</div><div class=h style="font-size:44px">A <em>song</em> for every memory, on Spotify</div></div></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+   <div class=t><div class=pad style="justify-content:space-between"><div class="lab mono">Relations</div>
+     <div style="font-size:28px;line-height:1.75;font-weight:300"><span style="color:#ff8a3d"><i class=dot></i></span>Mother &nbsp;<span style="color:#2fd08a"><i class=dot></i></span>Father<br><span style="color:#6f8cff"><i class=dot></i></span>Friend &nbsp;<span style="color:#a78bfa"><i class=dot></i></span>Mentor</div></div></div>
+   <div class="t feat"><div class=pad style="justify-content:space-between"><div class="lab mono">Private circles</div><div class=h style="font-size:42px">Just for <em>your people.</em></div></div></div>
+ </div>
+ <div class=t><div class=pad style="flex-direction:row;align-items:center;justify-content:space-between;padding:0 50px">
+   <div class=h style="font-size:46px">No account. No feed.<br><em>No likes.</em></div>
+   <div class="mono" style="font-size:19px;color:#a9a597;text-align:right;line-height:1.8">English<br>Deutsch</div></div></div>
+</div><div class=grain></div></div>
+
+<!-- STORY 3 -->
+<div class=card id=s3><div class=bg></div>
+<div class=safe style="grid-template-rows:480px 340px 340px 1fr">
+ <div class=t><div style="position:absolute;inset:0;background:url(map_dark.jpg) -300px -420px/1900px auto;opacity:.55"></div>
+   <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,6,8,.95) 0,rgba(6,6,8,.6) 45%,rgba(6,6,8,.2) 100%)"></div>
+   <div class=pad style="justify-content:space-between"><div class="lab mono">Now it is your turn</div>
+   <div><div class=h style="font-size:112px">Come and<br><em>light one.</em></div></div></div></div>
+ <div class="t feat"><div class=pad style="justify-content:space-between"><div><div class="lab mono">Website</div><div class=h style="font-size:58px;margin-top:14px">Open the <em>live map</em> &rarr;</div></div>
+   <div class=slot style="height:120px"></div></div></div>
+ <div class=t><div class=pad style="justify-content:space-between"><div><div class="lab mono">Instagram</div><div class=h style="font-size:58px;margin-top:14px">Follow <em>the project</em></div></div>
+   <div class=slot style="height:120px"></div></div></div>
+ <div class=t><div class=pad style="flex-direction:row;align-items:center;justify-content:space-between;padding:0 50px">
+   <div class="logo wm" style="font-size:42px"><img src=logo.svg style="width:50px;height:50px"><span>After<b>glow</b></span></div>
+   <div class=p style="font-size:26px">Light a memory. <span class=em>Leave it on the map.</span></div></div></div>
+</div><div class=grain></div></div>
