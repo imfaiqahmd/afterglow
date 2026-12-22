@@ -1239,6 +1239,9 @@ nav#rail .rt{width:44px;height:44px}
 .dots{display:flex;gap:6px;margin:2px 0 14px}
 .dots i{height:4px;flex:1;border-radius:4px;background:var(--f2);transition:background .5s var(--ease)}
 .dots i.on{background:var(--grad)}
+#pm-go{transition:opacity .3s var(--ease),filter .3s var(--ease)}#pm-go.off{opacity:.38;filter:saturate(.35);cursor:not-allowed}
+#pm-req{color:#fbbf24;font-weight:600}[data-theme=light] #pm-req{color:#8a5a00}#pm-req.ok{display:none}#pm-req.nudge{display:inline-block;animation:pmnudge .4s var(--ease)}#pm-req.ok.nudge{display:none}
+@keyframes pmnudge{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}100%{transform:none}}
 .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .rlb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:78px;padding:10px 6px;border-radius:16px;background:var(--f1);border:1px solid transparent;font-size:12.5px;font-weight:600;color:var(--ink);transition:background .4s var(--ease),border-color .4s var(--ease),transform .4s var(--ease)}
 .rlb svg{color:color-mix(in srgb,var(--gold) 70%,var(--ink))}
@@ -2329,23 +2332,23 @@ function renderPM(){
   }
   const s=pw.step,dots='<div class="dots">'+Array.from({length:PMN},(_,i)=>'<i class="'+(i<s?'on':'')+'"></i>').join('')+'</div>';
   const back=s>1?`<button class="btn ghost" style="border:1px solid var(--line)" onclick="pmBack()">${t('pmBack')}</button>`:'';
-  const nxt=s===PMN?`<button class="btn gold" onclick="pmCreate()">${t('pmCreate')}</button>`:`<button class="btn gold" onclick="pmNext()">${t('pmNext')}</button>`;
+  const nxt=s===PMN?`<button class="btn gold" id="pm-go" onclick="pmCreate()">${t('pmCreate')}</button>`:`<button class="btn gold" onclick="pmNext()">${t('pmNext')}</button>`;
   const acts=`<div class="hact">${back}${nxt}</div>`;
   k.textContent=t('pcK');
-  if(s===1){
+  if(s===3){
     hd.textContent=t('pmTw');
     b.innerHTML=dots+`<p class="meta" style="margin:-8px 0 12px">${t('pmHw')}</p><div class="rg">`+Object.keys(REL).map(k=>`<button type="button" class="rlb${pw.who===k?' on':''}" onclick="pmWho('${k}')">${relIcon(k,24)}<span>${REL[k][lang==='EN'?1:2]}</span></button>`).join('')+'</div>'+acts;
-  }else if(s===2){
+  }else if(s===1){
     hd.textContent=t('pmTt');
     b.innerHTML=dots+`<input class="in" id="pm-title" maxlength="60" value="${esc(pw.title)}" placeholder="${esc(t('pmPh1'))}" oninput="pw.title=this.value" onkeydown="if(event.key==='Enter')pmNext()">`+acts;
     setTimeout(()=>{const i=$('#pm-title');if(i)i.focus({preventScroll:true})},60);
-  }else if(s===3){
+  }else if(s===2){
     hd.textContent=t('pmTy');
     b.innerHTML=dots+`<p class="meta" style="margin:-8px 0 12px">${t('pmHy')}</p><input class="in" id="pm-by" maxlength="40" value="${esc(pw.by)}" placeholder="${esc(t('pmPhY'))}" oninput="pw.by=this.value" onkeydown="if(event.key==='Enter')pmNext()">`+acts;
     setTimeout(()=>{const i=$('#pm-by');if(i)i.focus({preventScroll:true})},60);
   }else{
     hd.textContent=t('pmTp');
-    b.innerHTML=dots+`<p class="meta" style="margin:-8px 0 12px">${t('pmHp')}</p><input class="in" id="pm-q" placeholder="${esc(t('pmSearch'))}" oninput="pmSearch(this.value)" autocomplete="off"><div id="pm-sug" class="pms"></div><div id="pm-chips" class="pmc"></div><p class="qkt" style="padding:12px 2px 6px">${t('pmQuick')}</p><div class="pmq">${QUICK.map(i=>`<button type="button" class="qk" onclick="pmQuick(${i})">${flag(COUNTRIES[i][0],24,16)}<span>${COUNTRIES[i][lang==='EN'?1:2]}</span></button>`).join('')}</div>`+acts;
+    b.innerHTML=dots+`<p class="meta" style="margin:-8px 0 12px">${t('pmHp')} <span id="pm-req">${t('pmNeed')}</span></p><input class="in" id="pm-q" placeholder="${esc(t('pmSearch'))}" oninput="pmSearch(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();pmPick(0)}" autocomplete="off"><div id="pm-sug" class="pms"></div><div id="pm-chips" class="pmc"></div><p class="qkt" style="padding:12px 2px 6px">${t('pmQuick')}</p><div class="pmq">${QUICK.map(i=>`<button type="button" class="qk" onclick="pmQuick(${i})">${flag(COUNTRIES[i][0],24,16)}<span>${COUNTRIES[i][lang==='EN'?1:2]}</span></button>`).join('')}</div>`+acts;
     renderChips();
   }
 }
@@ -2373,11 +2376,17 @@ function addPlace(p){
 }
 function pmPick(i){const x=pmSug[i];if(!x)return;addPlace(x);pmSug=[];drawPmSug();const q=$('#pm-q');if(q){q.value='';q.focus({preventScroll:true})}}
 function pmQuick(i){const c=COUNTRIES[i];addPlace({n:c[lang==='EN'?1:2],lat:c[3],lng:c[4],z:c[5]})}
-function renderChips(){const e=$('#pm-chips');if(e)e.innerHTML=pw.places.map((p,i)=>`<span class="chp">${esc(p.n)}<button type="button" onclick="pmRemove(${i})" aria-label="Remove">✕</button></span>`).join('')}
+function renderChips(){const e=$('#pm-chips');if(e)e.innerHTML=pw.places.map((p,i)=>`<span class="chp">${esc(p.n)}<button type="button" onclick="pmRemove(${i})" aria-label="Remove">✕</button></span>`).join('');
+  const ok=pw.places.length>0,g=$('#pm-go'),q=$('#pm-req');
+  if(g){g.classList.toggle('off',!ok);g.setAttribute('aria-disabled',String(!ok))}
+  if(q)q.classList.toggle('ok',ok)}
 function pmRemove(i){pw.places.splice(i,1);renderChips()}
 function pmCreate(){
   pmSync();
-  if(!pw.places.length)return toast(t('pmNeed'));
+  if(!pw.places.length){
+    const q=$('#pm-req'),i=$('#pm-q');if(q){q.classList.remove('nudge');void q.offsetWidth;q.classList.add('nudge')}
+    if(i)i.focus({preventScroll:true});return;
+  }
   const by=String(pw.by||'').trim().slice(0,40);if(by)store.set('afterglow_by',by);
   const m={id:newId(),title:String(pw.title||'').trim().slice(0,60)||t('pmDefault'),who:pw.who||'',by,places:pw.places.slice(),mem:[],ts:Date.now()};
   const note=String(pw.note||'').trim();
