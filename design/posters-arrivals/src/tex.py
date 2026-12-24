@@ -1,0 +1,16 @@
+import asyncio
+from playwright.async_api import async_playwright
+F="""<style>@font-face{font-family:CG;src:url(../f/node_modules/@fontsource/covered-by-your-grace/files/covered-by-your-grace-latin-400-normal.woff2)}@font-face{font-family:NY;src:url(../f/node_modules/@fontsource/nothing-you-could-do/files/nothing-you-could-do-latin-400-normal.woff2)}@font-face{font-family:RB;src:url(../f/node_modules/@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2)}@font-face{font-family:HG;font-weight:500;src:url(../fonts/hanken-grotesk-latin-500-normal.woff2)}@font-face{font-family:HG;font-weight:300;src:url(../fonts/hanken-grotesk-latin-300-normal.woff2)}@font-face{font-family:LI;src:url(../fonts/Lora-Italic-Variable.ttf)}*{margin:0;box-sizing:border-box}body{width:900px;height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#15120e;background:%s;overflow:hidden}</style>"""
+S=[('CG',210,'Welcome<br>Lena'),('HG',130,'Mr. Okafor'),('RB',300,'Hi Tom!'),('HG',120,'Hotel<br>Transfer'),('NY',130,'Amira'),('CG',230,'JONAS'),('HG',118,'Dr. S. Weber'),('RB',260,'Finally<br>home'),('CG',190,'Team<br>Lisbon'),('HG',130,'Ms. Chen'),('NY',118,'Sofia'),('CG',220,'Yusuf ♥')]
+async def m():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files'])
+        async def shot(n,h,w,hh,bg='#d9cfb8'):
+            open('st/_.html','w').write('<!doctype html><meta charset=utf-8>'+F%bg+h);g=await b.new_page(viewport={'width':w,'height':hh});await g.goto('file:///home/claude/posters/st/_.html');await g.evaluate('document.fonts.ready');await g.wait_for_timeout(200);await g.screenshot(path=f'st/{n}.png');await g.close()
+        for i,(f,s,t) in enumerate(S):await shot(f's{i}',f'<div style="font:{500 if f=="HG" else 400} {s}px/.95 {f};{"letter-spacing:-.03em" if f=="HG" else ""}">{t}</div>',900,600,['#d9cfb8','#cfc6b2','#c4ab7d'][i%3])
+        await shot('arr','<style>body{width:1800px;height:400px;background:#0c0a08!important;color:#ffcf73!important}</style><div style="display:flex;align-items:center;gap:70px;font:500 190px/1 HG;letter-spacing:-.02em"><svg width=210 height=210 viewBox="0 0 24 24" fill="#ffcf73"><path d="M2.5 19h19v2h-19zM19.34 15.85c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l16.57 4.44z"/></svg>Arrivals</div>',1800,400)
+        await shot('lab','<style>body{width:1200px;height:420px;background:#d8c7a0!important}</style><div style="border:7px solid #4a3513;outline:2px solid #4a3513;outline-offset:-20px;width:1140px;height:370px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3a280c"><div style="font:italic 500 128px/1 LI">Apricot</div><div style="font:500 34px/1 HG;letter-spacing:.32em;margin-top:26px">HOMEMADE STYLE JAM</div></div>',1200,420)
+        await shot('mama','<div style="font:400 330px/.9 CG;letter-spacing:.02em;color:#2a1503">MAMA</div>',900,600,'#ffb95a')
+        await shot('tag','<style>body{width:600px;height:240px;background:#cdbb92!important}</style><div style="font:500 150px/1 HG;letter-spacing:-.03em;color:#2a1e0c">2,49 €</div>',600,240)
+        await b.close()
+asyncio.run(m())
